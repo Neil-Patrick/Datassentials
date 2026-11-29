@@ -1,10 +1,11 @@
-import { MAX_FILE_BYTES } from "@/lib/limits";
 import type { AnalysisPhase } from "@/lib/analyze";
+import { formatCount } from "@/lib/format";
+import { MAX_FILE_BYTES } from "@/lib/limits";
+import type { ColumnType, SourceFormat, ValueKind } from "@/lib/types";
 
 /** UI strings. Keep user-facing text here, not in components. */
 
 const maxMb = Math.round(MAX_FILE_BYTES / (1024 * 1024));
-const count = new Intl.NumberFormat("en");
 
 export const copy = {
   page: {
@@ -26,7 +27,7 @@ export const copy = {
     } satisfies Record<AnalysisPhase, string>,
     progressLabel: "Analysis progress",
     done: (fileName: string, rows: number, columns: number) =>
-      `Analyzed ${fileName}: ${count.format(rows)} ${rows === 1 ? "row" : "rows"}, ${count.format(columns)} ${
+      `Analyzed ${fileName}: ${formatCount(rows)} ${rows === 1 ? "row" : "rows"}, ${formatCount(columns)} ${
         columns === 1 ? "column" : "columns"
       }.`,
     cleared: "Cleared. No dataset is loaded.",
@@ -40,13 +41,64 @@ export const copy = {
     workerUnavailable: "This browser could not start the analysis. Try a recent version of Chrome, Firefox, Safari, or Edge.",
     multipleFiles: "Only one file can be analyzed at a time. The first file was used.",
   },
-  summary: {
-    heading: "Summary",
+  profile: {
+    summaryHeading: "Dataset summary",
+    file: "File",
+    format: "Format",
+    size: "Size",
+    delimiter: "Delimiter",
     rows: "Rows",
     columns: "Columns",
     duplicateRows: "Duplicate rows",
     missingCells: "Missing cells",
+    issuesHeading: "File structure notes",
+    issueRows: (rows: number[]) => `Rows: ${rows.join(", ")}`,
+    columnsHeading: "Columns",
+    tableCaption: "Profile of each column",
+    tableScrollLabel: "Column profile table, scrolls horizontally",
+    headers: {
+      column: "Column",
+      type: "Type",
+      missing: "Missing",
+      unique: "Unique",
+      examples: "Examples",
+      details: "Details",
+      nonMatching: "Values not matching type",
+    },
+    originalHeader: (name: string) => `Header in file: "${name}"`,
+    blankHeader: "Header in file is blank",
+    stats: {
+      min: "Min",
+      max: "Max",
+      mean: "Mean",
+      median: "Median",
+      std: "Std (n−1)",
+      earliest: "Earliest",
+      latest: "Latest",
+      top: "Most common",
+      kinds: "Value kinds",
+    },
+    notAvailable: "n/a",
+    none: "None",
+    typeLabels: {
+      integer: "Integer",
+      float: "Decimal",
+      boolean: "Boolean",
+      date: "Date",
+      categorical: "Categorical",
+      text: "Text",
+      mixed: "Mixed",
+      empty: "Empty (all missing)",
+    } satisfies Record<ColumnType, string>,
+    kindLabels: {
+      boolean: "boolean",
+      integer: "integer",
+      float: "decimal",
+      date: "date",
+      string: "text",
+    } satisfies Record<ValueKind, string>,
+    delimiterLabels: { ",": "Comma", ";": "Semicolon", "\t": "Tab", "|": "Pipe" } as Record<string, string>,
+    formatLabels: { csv: "CSV", tsv: "TSV", json: "JSON" } satisfies Record<SourceFormat, string>,
   },
   clear: "Clear",
-  formatCount: (n: number) => count.format(n),
 };

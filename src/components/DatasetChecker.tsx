@@ -4,6 +4,7 @@ import { useState } from "react";
 import { copy } from "@/content/copy";
 import { useAnalysisWorker } from "@/hooks/useAnalysisWorker";
 import { FileDropZone } from "./FileDropZone";
+import { ProfileView } from "./ProfileView";
 import { StatusRegion } from "./StatusRegion";
 
 /** The tool: file input, analysis status, results, and Clear. */
@@ -35,24 +36,7 @@ export function DatasetChecker() {
         </button>
       )}
 
-      {state.status === "done" && (
-        // Temporary summary; the full profile view comes next.
-        <section aria-labelledby="summary-heading">
-          <h2 id="summary-heading" className="text-lg font-semibold">
-            {copy.summary.heading}
-          </h2>
-          <dl className="mt-2 grid grid-cols-[auto_1fr] gap-x-4 gap-y-1">
-            <dt>{copy.summary.rows}</dt>
-            <dd>{copy.formatCount(state.profile.rowCount)}</dd>
-            <dt>{copy.summary.columns}</dt>
-            <dd>{copy.formatCount(state.profile.columnCount)}</dd>
-            <dt>{copy.summary.duplicateRows}</dt>
-            <dd>{copy.formatCount(state.profile.duplicateRowCount)}</dd>
-            <dt>{copy.summary.missingCells}</dt>
-            <dd>{copy.formatCount(state.profile.missingCellCount)}</dd>
-          </dl>
-        </section>
-      )}
+      {state.status === "done" && <ProfileView profile={state.profile} />}
     </div>
   );
 }
