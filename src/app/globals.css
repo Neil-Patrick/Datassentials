@@ -1,0 +1,19 @@
+@import "tailwindcss";
+
+/*
+ * Design tokens. PLACEHOLDER values only: the visual direction is chosen on
+ * Day 3. All colors, type, spacing, radii and shadows must come from here.
+ */
+@theme {
+  --color-background: #ffffff;
+  --color-foreground: #171717;
+  --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-mono: ui-monospace, "Cascadia Code", Menlo, Consolas, monospace;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --color-background: #0a0a0a;
+    --color-foreground: #ededed;
+  }
+}
