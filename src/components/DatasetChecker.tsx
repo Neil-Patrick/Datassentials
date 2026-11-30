@@ -3,7 +3,7 @@
 import { useState } from "react";
 import { copy } from "@/content/copy";
 import { useAnalysisWorker } from "@/hooks/useAnalysisWorker";
-import { hasRequirements } from "@/lib/evaluate";
+import { countByStatus, evaluate, hasRequirements } from "@/lib/evaluate";
 import {
   EMPTY_DRAFT,
   parseRequirements,
@@ -11,7 +11,9 @@ import {
   type FieldKey,
   type RequirementsDraft,
 } from "@/lib/requirements";
+import type { FitReport } from "@/lib/types";
 import { FileDropZone } from "./FileDropZone";
+import { FitReportView } from "./FitReportView";
 import { ProfileView } from "./ProfileView";
 import { RequirementsForm } from "./RequirementsForm";
 import { StatusRegion } from "./StatusRegion";
@@ -24,18 +26,30 @@ export function DatasetChecker() {
   const [errors, setErrors] = useState<Partial<Record<FieldKey, FieldError>>>({});
   const [formMessage, setFormMessage] = useState<string | null>(null);
   const [submitCount, setSubmitCount] = useState(0);
+  const [report, setReport] = useState<FitReport | null>(null);
 
   function checkFit() {
+    if (state.status !== "done") return;
     const result = parseRequirements(draft);
     setSubmitCount((n) => n + 1);
     if (!result.ok) {
       setErrors(result.errors);
       setFormMessage(null);
+      setReport(null);
       return;
     }
     setErrors({});
-    // The fit report is added in the next step.
-    setFormMessage(hasRequirements(result.requirements) ? null : copy.requirements.noRequirements);
+    if (!hasRequirements(result.requirements)) {
+      setFormMessage(copy.requirements.noRequirements);
+      setReport(null);
+      return;
+    }
+    const next = evaluate(state.profile, result.requirements, new Date().toISOString());
+    setReport(next);
+    // Announced once through the form's status message.
+    setFormMessage(
+      copy.report.announcement(copy.report.verdicts[next.verdict], copy.report.summary(countByStatus(next.checks))),
+    );
   }
 
   function clearAll() {
@@ -44,6 +58,7 @@ export function DatasetChecker() {
     setErrors({});
     setFormMessage(null);
     setSubmitCount(0);
+    setReport(null);
     clear();
   }
 
@@ -53,6 +68,7 @@ export function DatasetChecker() {
         onFile={(file, extraFilesIgnored) => {
           setNote(extraFilesIgnored ? copy.errors.multipleFiles : null);
           setFormMessage(null);
+          setReport(null);
           analyze(file);
         }}
       />
@@ -80,6 +96,7 @@ export function DatasetChecker() {
             onSubmit={checkFit}
             submitCount={submitCount}
           />
+          {report && <FitReportView report={report} />}
           <ProfileView profile={state.profile} />
         </>
       )}

@@ -1,7 +1,7 @@
 import type { AnalysisPhase } from "@/lib/analyze";
 import { formatCount } from "@/lib/format";
 import { MAX_FILE_BYTES } from "@/lib/limits";
-import type { ColumnType, SourceFormat, ValueKind } from "@/lib/types";
+import type { CheckStatus, ColumnType, SourceFormat, ValueKind, Verdict } from "@/lib/types";
 
 /** UI strings. Keep user-facing text here, not in components. */
 
@@ -151,6 +151,24 @@ export const copy = {
       ratio_needed: "Enter the maximum ratio.",
       duplicate_column: "This column already has an expected type.",
     },
+  },
+  report: {
+    heading: "Fit report",
+    verdicts: {
+      fits: "Fits",
+      fits_with_warnings: "Fits with warnings",
+      does_not_fit: "Does not fit",
+    } satisfies Record<Verdict, string>,
+    statuses: { pass: "Pass", warn: "Warn", fail: "Fail" } satisfies Record<CheckStatus, string>,
+    summary: (counts: Record<CheckStatus, number>) =>
+      [
+        `${formatCount(counts.pass)} passed`,
+        `${formatCount(counts.warn)} ${counts.warn === 1 ? "warning" : "warnings"}`,
+        `${formatCount(counts.fail)} failed`,
+      ].join(", "),
+    announcement: (verdict: string, summary: string) => `Fit report: ${verdict}. ${summary}.`,
+    checksHeading: "Checks",
+    notCheckedHeading: "Not checked (left blank)",
   },
   clear: "Clear",
 };

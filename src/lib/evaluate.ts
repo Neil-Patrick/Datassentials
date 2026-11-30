@@ -53,17 +53,60 @@ const TYPE_NAMES: Record<ColumnType, string> = {
 
 const MAX_LISTED_COLUMNS = 5;
 
+export type RequirementKey =
+  | "minRows"
+  | "requiredColumns"
+  | "expectedTypes"
+  | "maxMissingPctOverall"
+  | "maxMissingPctPerColumn"
+  | "target"
+  | "duplicates";
+
+/** Names of each kind of requirement, in check order. Shared by UI and exports. */
+export const REQUIREMENT_LABELS: Record<RequirementKey, string> = {
+  minRows: "Minimum rows",
+  requiredColumns: "Required columns",
+  expectedTypes: "Expected column types",
+  maxMissingPctOverall: "Missing values overall",
+  maxMissingPctPerColumn: "Missing values per column",
+  target: "Target class balance",
+  duplicates: "Duplicate rows",
+};
+
+function isSet(requirements: Requirements, key: RequirementKey): boolean {
+  switch (key) {
+    case "minRows":
+      return requirements.minRows !== undefined;
+    case "requiredColumns":
+      return (requirements.requiredColumns?.length ?? 0) > 0;
+    case "expectedTypes":
+      return (requirements.expectedTypes?.length ?? 0) > 0;
+    case "maxMissingPctOverall":
+      return requirements.maxMissingPctOverall !== undefined;
+    case "maxMissingPctPerColumn":
+      return requirements.maxMissingPctPerColumn !== undefined;
+    case "target":
+      return requirements.target !== undefined;
+    case "duplicates":
+      return requirements.allowDuplicates === false;
+  }
+}
+
 /** True when at least one requirement is set, i.e. a report is meaningful. */
 export function hasRequirements(requirements: Requirements): boolean {
-  return (
-    requirements.minRows !== undefined ||
-    (requirements.requiredColumns?.length ?? 0) > 0 ||
-    (requirements.expectedTypes?.length ?? 0) > 0 ||
-    requirements.maxMissingPctOverall !== undefined ||
-    requirements.maxMissingPctPerColumn !== undefined ||
-    requirements.target !== undefined ||
-    requirements.allowDuplicates === false
-  );
+  return (Object.keys(REQUIREMENT_LABELS) as RequirementKey[]).some((key) => isSet(requirements, key));
+}
+
+/** Requirements that were left blank and therefore not checked, in check order. */
+export function uncheckedRequirements(requirements: Requirements): RequirementKey[] {
+  return (Object.keys(REQUIREMENT_LABELS) as RequirementKey[]).filter((key) => !isSet(requirements, key));
+}
+
+/** How many checks have each status. */
+export function countByStatus(checks: readonly CheckResult[]): Record<CheckStatus, number> {
+  const counts: Record<CheckStatus, number> = { pass: 0, warn: 0, fail: 0 };
+  for (const check of checks) counts[check.status]++;
+  return counts;
 }
 
 export function evaluate(

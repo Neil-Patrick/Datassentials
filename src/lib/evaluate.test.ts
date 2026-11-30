@@ -1,5 +1,13 @@
 import { describe, expect, it } from "vitest";
-import { evaluate, hasRequirements, resolveColumn, verdictOf } from "@/lib/evaluate";
+import {
+  countByStatus,
+  evaluate,
+  hasRequirements,
+  REQUIREMENT_LABELS,
+  resolveColumn,
+  uncheckedRequirements,
+  verdictOf,
+} from "@/lib/evaluate";
 import { parseDelimited } from "@/lib/parse/delimited";
 import { profileTable } from "@/lib/profile";
 import type { CheckResult, DatasetProfile, Requirements } from "@/lib/types";
@@ -55,6 +63,45 @@ describe("hasRequirements", () => {
     { allowDuplicates: false },
   ])("is true for %j", (requirements) => {
     expect(hasRequirements(requirements)).toBe(true);
+  });
+});
+
+describe("uncheckedRequirements", () => {
+  it("lists everything for an empty object, in check order", () => {
+    expect(uncheckedRequirements({})).toEqual([
+      "minRows",
+      "requiredColumns",
+      "expectedTypes",
+      "maxMissingPctOverall",
+      "maxMissingPctPerColumn",
+      "target",
+      "duplicates",
+    ]);
+  });
+
+  it("omits requirements that are set", () => {
+    expect(
+      uncheckedRequirements({ minRows: 1, requiredColumns: ["a"], target: { column: "y", maxImbalanceRatio: 2 } }),
+    ).toEqual(["expectedTypes", "maxMissingPctOverall", "maxMissingPctPerColumn", "duplicates"]);
+  });
+
+  it("counts allowed duplicates and empty lists as unchecked", () => {
+    const unchecked = uncheckedRequirements({ allowDuplicates: true, requiredColumns: [], expectedTypes: [] });
+    expect(unchecked).toContain("duplicates");
+    expect(unchecked).toContain("requiredColumns");
+    expect(unchecked).toContain("expectedTypes");
+  });
+
+  it("has a label for every key", () => {
+    for (const key of uncheckedRequirements({})) expect(REQUIREMENT_LABELS[key]).toBeTruthy();
+  });
+});
+
+describe("countByStatus", () => {
+  it("counts each status", () => {
+    const c = (status: CheckResult["status"]): CheckResult => ({ id: "", label: "", reason: "", status });
+    expect(countByStatus([c("pass"), c("fail"), c("pass"), c("warn")])).toEqual({ pass: 2, warn: 1, fail: 1 });
+    expect(countByStatus([])).toEqual({ pass: 0, warn: 0, fail: 0 });
   });
 });
 
