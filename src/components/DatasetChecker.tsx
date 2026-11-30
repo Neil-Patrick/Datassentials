@@ -12,6 +12,7 @@ import {
   type RequirementsDraft,
 } from "@/lib/requirements";
 import type { FitReport } from "@/lib/types";
+import { ExportButtons } from "./ExportButtons";
 import { FileDropZone } from "./FileDropZone";
 import { FitReportView } from "./FitReportView";
 import { ProfileView } from "./ProfileView";
@@ -97,6 +98,7 @@ export function DatasetChecker() {
             submitCount={submitCount}
           />
           {report && <FitReportView report={report} />}
+          <ExportButtons profile={state.profile} report={report} />
           <ProfileView profile={state.profile} />
         </>
       )}

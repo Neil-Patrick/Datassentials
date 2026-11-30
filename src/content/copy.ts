@@ -170,5 +170,12 @@ export const copy = {
     checksHeading: "Checks",
     notCheckedHeading: "Not checked (left blank)",
   },
+  export: {
+    heading: "Export",
+    withReport: "Downloads include the dataset profile and the fit report.",
+    withoutReport: "Downloads include the dataset profile. Press Check fit first to include a fit report.",
+    markdown: "Download Markdown",
+    json: "Download JSON",
+  },
   clear: "Clear",
 };
