@@ -25,7 +25,7 @@ Run in order and stop on the first failure to report it.
    - `npm run test` (Vitest unit tests)
 2. **Build**: `npm run build`. Note any warnings, not only errors.
 3. **UI tests**: `npm run test:ui`. Record passed, failed, skipped, and flaky counts per project.
-4. **Targeted checks** for the change being verified. If no spec covers them, write or extend one in `e2e/` (ask first if the change is beyond the task's scope):
+4. **Targeted checks** for the change being verified. `e2e/ui-checks.spec.ts` already automates widths, touch targets, section overlap, keyboard order and focus rings, reduced motion, console errors and screenshots (light and dark) on the full tool; it runs as part of `npm run test:ui`. Extend it when a change adds a new state or control it does not reach, or write a new spec in `e2e/` (ask first if the change is beyond the task's scope):
    - **Console errors**: collect `page.on("console")` messages of type `error` and `page.on("pageerror")` during the flow, and assert none.
    - **Widths**: at 320, 375, 768, 1024, and 1440 px wide, assert `document.documentElement.scrollWidth <= window.innerWidth` (no page-level horizontal scroll). Wide tables may scroll inside their own labeled container only.
    - **Touch targets**: every visible `button`, `a`, `input`, `select`, `textarea`, `summary`, and `[role=button]` has a bounding box at least 44 × 44 px, or a 44px hit area through padding or its label. Report any exceptions by accessible name.
