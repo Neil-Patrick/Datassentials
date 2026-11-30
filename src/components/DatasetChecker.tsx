@@ -2,6 +2,7 @@
 
 import { useRef, useState } from "react";
 import { copy } from "@/content/copy";
+import type { Sample } from "@/content/samples";
 import { useAnalysisWorker } from "@/hooks/useAnalysisWorker";
 import { countByStatus, evaluate, hasRequirements } from "@/lib/evaluate";
 import {
@@ -17,6 +18,7 @@ import { FileDropZone } from "./FileDropZone";
 import { FitReportView } from "./FitReportView";
 import { ProfileView } from "./ProfileView";
 import { RequirementsForm } from "./RequirementsForm";
+import { SamplePicker } from "./SamplePicker";
 import { StatusRegion } from "./StatusRegion";
 import { buttonSecondary, sheet } from "./ui";
 
@@ -32,6 +34,10 @@ export function DatasetChecker() {
   // The form values that produced the current report, to spot later edits.
   const [reportDraft, setReportDraft] = useState<RequirementsDraft | null>(null);
   const chooseRef = useRef<HTMLButtonElement>(null);
+  // Bumped on every new file, sample or Clear, so a slow sample download
+  // never replaces something the user chose after it.
+  const loadId = useRef(0);
+  const [fetchingSample, setFetchingSample] = useState(false);
   const stale = report !== null && JSON.stringify(draft) !== JSON.stringify(reportDraft);
 
   function checkFit() {
@@ -59,7 +65,33 @@ export function DatasetChecker() {
     );
   }
 
+  function start(file: File, note: string | null) {
+    setNote(note);
+    setFormMessage(null);
+    setReport(null);
+    analyze(file);
+  }
+
+  /** Samples are static files from this site; nothing is sent with the request. */
+  async function loadSample(sample: Sample) {
+    const id = ++loadId.current;
+    setFetchingSample(true);
+    try {
+      const response = await fetch(`/samples/${sample.file}`);
+      if (!response.ok) throw new Error(`HTTP ${response.status}`);
+      const blob = await response.blob();
+      if (id !== loadId.current) return;
+      start(new File([blob], sample.file, { type: sample.mimeType }), null);
+    } catch {
+      if (id === loadId.current) setNote(copy.samples.failed);
+    } finally {
+      if (id === loadId.current) setFetchingSample(false);
+    }
+  }
+
   function clearAll() {
+    loadId.current++;
+    setFetchingSample(false);
     setNote(null);
     setDraft(EMPTY_DRAFT);
     setErrors({});
@@ -88,12 +120,12 @@ export function DatasetChecker() {
           secondary={done}
           buttonRef={chooseRef}
           onFile={(file, extraFilesIgnored) => {
-            setNote(extraFilesIgnored ? copy.errors.multipleFiles : null);
-            setFormMessage(null);
-            setReport(null);
-            analyze(file);
+            loadId.current++;
+            setFetchingSample(false);
+            start(file, extraFilesIgnored ? copy.errors.multipleFiles : null);
           }}
         >
+          <SamplePicker onPick={loadSample} disabled={fetchingSample || state.status === "processing"} />
           <StatusRegion state={state} note={note} />
           {state.status !== "idle" && (
             <button type="button" onClick={clearAll} className={`${buttonSecondary} self-start`}>

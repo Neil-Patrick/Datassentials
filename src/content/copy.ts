@@ -197,5 +197,10 @@ export const copy = {
     markdown: "Download Markdown",
     json: "Download JSON",
   },
+  samples: {
+    heading: "No file handy? Try a sample",
+    source: "Samples are made-up data, generated for this demo. Nothing in them is real.",
+    failed: "The sample couldn't be loaded. Check your connection and try again.",
+  },
   clear: "Clear",
 };

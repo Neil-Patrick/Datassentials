@@ -1,0 +1,3585 @@
+[
+  {
+    "respondent": 5001,
+    "submitted": "2025-03-03",
+    "country": "Canada",
+    "age_band": "18-24",
+    "satisfaction": 4,
+    "would_recommend": true,
+    "comment": null
+  },
+  {
+    "respondent": 5002,
+    "submitted": "2025-04-07",
+    "country": "Philippines",
+    "age_band": "55-64",
+    "satisfaction": 5,
+    "would_recommend": true,
+    "comment": "Works well on my phone."
+  },
+  {
+    "respondent": 5003,
+    "submitted": "2025-04-02",
+    "country": "Brazil",
+    "age_band": "65+",
+    "satisfaction": 5,
+    "would_recommend": true,
+    "comment": null
+  },
+  {
+    "respondent": 5004,
+    "submitted": "2025-03-03",
+    "country": "Philippines",
+    "satisfaction": 4,
+    "would_recommend": true,
+    "comment": null
+  },
+  {
+    "respondent": 5005,
+    "submitted": "2025-03-02",
+    "country": "France",
+    "age_band": "55-64",
+    "satisfaction": 4,
+    "would_recommend": true,
+    "comment": "Setup was quicker than I expected."
+  },
+  {
+    "respondent": 5006,
+    "submitted": "2025-04-11",
+    "country": "Japan",
+    "age_band": "35-44",
+    "satisfaction": 4,
+    "would_recommend": false,
+    "comment": null
+  },
+  {
+    "respondent": 5007,
+    "submitted": "2025-04-29",
+    "country": "Spain",
+    "age_band": "65+",
+    "satisfaction": 5,
+    "would_recommend": true,
+    "comment": null
+  },
+  {
+    "respondent": 5008,
+    "submitted": "2025-04-21",
+    "country": "India",
+    "age_band": "55-64",
+    "satisfaction": 3,
+    "would_recommend": false,
+    "comment": "Support answered within a day."
+  },
+  {
+    "respondent": 5009,
+    "submitted": "2025-04-01",
+    "country": "Spain",
+    "age_band": "25-34",
+    "satisfaction": 4,
+    "would_recommend": true,
+    "comment": "Setup was quicker than I expected."
+  },
+  {
+    "respondent": 5010,
+    "submitted": "2025-04-11",
+    "country": "India",
+    "age_band": "45-54",
+    "satisfaction": 4,
+    "would_recommend": true,
+    "comment": null
+  },
+  {
+    "respondent": 5011,
+    "submitted": "2025-04-06",
+    "country": "Mexico",
+    "age_band": "55-64",
+    "satisfaction": 5,
+    "would_recommend": true,
+    "comment": null
+  },
+  {
+    "respondent": 5012,
+    "submitted": "2025-04-16",
+    "country": "Kenya",
+    "age_band": "25-34",
+    "satisfaction": 3,
+    "would_recommend": false,
+    "comment": null
+  },
+  {
+    "respondent": 5013,
+    "submitted": "2025-04-14",
+    "country": "Japan",
+    "age_band": "55-64",
+    "satisfaction": 1,
+    "would_recommend": false,
+    "comment": null
+  },
+  {
+    "respondent": 5014,
+    "submitted": "2025-03-25",
+    "country": "Philippines",
+    "age_band": "45-54",
+    "satisfaction": 2,
+    "would_recommend": false,
+    "comment": "Works well on my phone."
+  },
+  {
+    "respondent": 5015,
+    "submitted": "2025-03-26",
+    "country": "Canada",
+    "age_band": "65+",
+    "satisfaction": 4,
+    "would_recommend": true,
+    "comment": null
+  },
+  {
+    "respondent": 5016,
+    "submitted": "2025-03-19",
+    "country": "Vietnam",
+    "age_band": "18-24",
+    "satisfaction": 4,
+    "would_recommend": true,
+    "comment": null
+  },
+  {
+    "respondent": 5017,
+    "submitted": "2025-03-05",
+    "country": "Canada",
+    "age_band": "35-44",
+    "satisfaction": 4,
+    "would_recommend": true,
+    "comment": null
+  },
+  {
+    "respondent": 5018,
+    "submitted": "2025-04-07",
+    "country": "Vietnam",
+    "age_band": "25-34",
+    "satisfaction": 3,
+    "would_recommend": true,
+    "comment": "The monthly report is hard to find."
+  },
+  {
+    "respondent": 5019,
+    "submitted": "2025-04-10",
+    "country": "Canada",
+    "age_band": "35-44",
+    "satisfaction": 1,
+    "would_recommend": false,
+    "comment": null
+  },
+  {
+    "respondent": 5020,
+    "submitted": "2025-03-05",
+    "country": "India",
+    "age_band": "25-34",
+    "satisfaction": 2,
+    "would_recommend": false,
+    "comment": null
+  },
+  {
+    "respondent": 5021,
+    "submitted": "2025-03-07",
+    "country": "Spain",
+    "age_band": "18-24",
+    "satisfaction": 4,
+    "would_recommend": true,
+    "comment": null
+  },
+  {
+    "respondent": 5022,
+    "submitted": "2025-03-02",
+    "country": "France",
+    "age_band": "35-44",
+    "satisfaction": 1,
+    "would_recommend": true,
+    "comment": "Works well on my phone."
+  },
+  {
+    "respondent": 5023,
+    "submitted": "2025-03-26",
+    "country": "India",
+    "age_band": "45-54",
+    "satisfaction": 3,
+    "would_recommend": false,
+    "comment": null
+  },
+  {
+    "respondent": 5024,
+    "submitted": "2025-03-23",
+    "country": "France",
+    "age_band": "35-44",
+    "satisfaction": 4,
+    "would_recommend": true,
+    "comment": "Pricing page was confusing."
+  },
+  {
+    "respondent": 5025,
+    "submitted": "2025-03-19",
+    "country": "France",
+    "age_band": "35-44",
+    "satisfaction": 4,
+    "would_recommend": false,
+    "comment": null
+  },
+  {
+    "respondent": 5026,
+    "submitted": "2025-04-30",
+    "country": "Mexico",
+    "age_band": "18-24",
+    "satisfaction": 5,
+    "would_recommend": true,
+    "comment": null
+  },
+  {
+    "respondent": 5027,
+    "submitted": "2025-03-15",
+    "country": "Canada",
+    "age_band": "65+",
+    "satisfaction": 5,
+    "would_recommend": true,
+    "comment": null
+  },
+  {
+    "respondent": 5028,
+    "submitted": "2025-03-23",
+    "country": "Kenya",
+    "age_band": "65+",
+    "satisfaction": 5,
+    "would_recommend": true,
+    "comment": null
+  },
+  {
+    "respondent": 5029,
+    "submitted": "2025-03-14",
+    "country": "Vietnam",
+    "age_band": "25-34",
+    "satisfaction": 5,
+    "would_recommend": true,
+    "comment": null
+  },
+  {
+    "respondent": 5030,
+    "submitted": "2025-04-22",
+    "country": "India",
+    "age_band": "25-34",
+    "satisfaction": 4,
+    "would_recommend": true,
+    "comment": "Great, no complaints."
+  },
+  {
+    "respondent": 5031,
+    "submitted": "2025-03-01",
+    "country": "Mexico",
+    "age_band": "25-34",
+    "satisfaction": 4,
+    "would_recommend": true,
+    "comment": "I would like an export to spreadsheets."
+  },
+  {
+    "respondent": 5032,
+    "submitted": "2025-04-18",
+    "country": "India",
+    "age_band": "45-54",
+    "satisfaction": 4,
+    "would_recommend": true,
+    "comment": "Support answered within a day."
+  },
+  {
+    "respondent": 5033,
+    "submitted": "2025-04-12",
+    "country": "Mexico",
+    "age_band": "55-64",
+    "satisfaction": 1,
+    "would_recommend": false,
+    "comment": null
+  },
+  {
+    "respondent": 5034,
+    "submitted": "2025-03-12",
+    "country": "Spain",
+    "age_band": "18-24",
+    "satisfaction": 1,
+    "would_recommend": false,
+    "comment": "Pricing page was confusing."
+  },
+  {
+    "respondent": 5035,
+    "submitted": "2025-04-19",
+    "country": "Vietnam",
+    "age_band": "25-34",
+    "satisfaction": 3,
+    "would_recommend": true,
+    "comment": null
+  },
+  {
+    "respondent": 5036,
+    "submitted": "2025-04-24",
+    "country": "Vietnam",
+    "age_band": "55-64",
+    "satisfaction": 1,
+    "would_recommend": false,
+    "comment": null
+  },
+  {
+    "respondent": 5037,
+    "submitted": "2025-04-09",
+    "country": "France",
+    "age_band": "45-54",
+    "satisfaction": 4,
+    "would_recommend": true,
+    "comment": null
+  },
+  {
+    "respondent": 5038,
+    "submitted": "2025-04-24",
+    "country": "India",
+    "age_band": "45-54",
+    "satisfaction": 4,
+    "would_recommend": true,
+    "comment": "I would like an export to spreadsheets."
+  },
+  {
+    "respondent": 5039,
+    "submitted": "2025-03-07",
+    "country": "Spain",
+    "age_band": "18-24",
+    "satisfaction": 3,
+    "would_recommend": false,
+    "comment": "Setup was quicker than I expected."
+  },
+  {
+    "respondent": 5040,
+    "submitted": "2025-04-10",
+    "country": "Japan",
+    "age_band": "18-24",
+    "satisfaction": 1,
+    "would_recommend": false,
+    "comment": null
+  },
+  {
+    "respondent": 5041,
+    "submitted": "2025-03-25",
+    "country": "India",
+    "age_band": "65+",
+    "satisfaction": 4,
+    "would_recommend": true,
+    "comment": null
+  },
+  {
+    "respondent": 5042,
+    "submitted": "2025-04-05",
+    "country": "Spain",
+    "age_band": "45-54",
+    "satisfaction": 3,
+    "would_recommend": true,
+    "comment": null
+  },
+  {
+    "respondent": 5043,
+    "submitted": "2025-04-08",
+    "country": "India",
+    "age_band": "25-34",
+    "satisfaction": 5,
+    "would_recommend": true,
+    "comment": null
+  },
+  {
+    "respondent": 5044,
+    "submitted": "2025-04-24",
+    "country": "Japan",
+    "age_band": "35-44",
+    "satisfaction": 3,
+    "would_recommend": true,
+    "comment": null
+  },
+  {
+    "respondent": 5045,
+    "submitted": "2025-04-20",
+    "country": "Kenya",
+    "age_band": "18-24",
+    "satisfaction": 3,
+    "would_recommend": false,
+    "comment": "Works well on my phone."
+  },
+  {
+    "respondent": 5046,
+    "submitted": "2025-04-29",
+    "country": "Brazil",
+    "age_band": "45-54",
+    "satisfaction": 4,
+    "would_recommend": true,
+    "comment": null
+  },
+  {
+    "respondent": 5047,
+    "submitted": "2025-04-24",
+    "country": "France",
+    "age_band": "25-34",
+    "satisfaction": 2,
+    "would_recommend": false,
+    "comment": null
+  },
+  {
+    "respondent": 5048,
+    "submitted": "2025-04-17",
+    "country": "Japan",
+    "age_band": "65+",
+    "satisfaction": 5,
+    "would_recommend": true,
+    "comment": null
+  },
+  {
+    "respondent": 5049,
+    "submitted": "2025-03-17",
+    "country": "France",
+    "age_band": "18-24",
+    "satisfaction": 5,
+    "would_recommend": true,
+    "comment": null
+  },
+  {
+    "respondent": 5050,
+    "submitted": "2025-03-14",
+    "country": "Canada",
+    "age_band": "35-44",
+    "satisfaction": 5,
+    "would_recommend": true,
+    "comment": null
+  },
+  {
+    "respondent": 5051,
+    "submitted": "2025-03-07",
+    "country": "Mexico",
+    "age_band": "25-34",
+    "satisfaction": 4,
+    "would_recommend": true,
+    "comment": "Setup was quicker than I expected."
+  },
+  {
+    "respondent": 5052,
+    "submitted": "2025-03-01",
+    "country": "Vietnam",
+    "age_band": "18-24",
+    "satisfaction": 4,
+    "would_recommend": true,
+    "comment": null
+  },
+  {
+    "respondent": 5053,
+    "submitted": "2025-03-11",
+    "country": "Philippines",
+    "age_band": "55-64",
+    "satisfaction": 5,
+    "would_recommend": true,
+    "comment": null
+  },
+  {
+    "respondent": 5054,
+    "submitted": "2025-03-20",
+    "country": "Vietnam",
+    "age_band": "18-24",
+    "satisfaction": 5,
+    "would_recommend": true,
+    "comment": "The monthly report is hard to find."
+  },
+  {
+    "respondent": 5055,
+    "submitted": "2025-04-07",
+    "country": "Philippines",
+    "age_band": "65+",
+    "satisfaction": 4,
+    "would_recommend": true,
+    "comment": null
+  },
+  {
+    "respondent": 5056,
+    "submitted": "2025-04-25",
+    "country": "Kenya",
+    "age_band": "55-64",
+    "satisfaction": 4,
+    "would_recommend": false,
+    "comment": null
+  },
+  {
+    "respondent": 5057,
+    "submitted": "2025-04-25",
+    "country": "Brazil",
+    "age_band": "35-44",
+    "satisfaction": 5,
+    "would_recommend": true,
+    "comment": null
+  },
+  {
+    "respondent": 5058,
+    "submitted": "2025-04-30",
+    "country": "Japan",
+    "age_band": "55-64",
+    "satisfaction": 1,
+    "would_recommend": false,
+    "comment": null
+  },
+  {
+    "respondent": 5059,
+    "submitted": "2025-04-30",
+    "country": "Philippines",
+    "age_band": "65+",
+    "satisfaction": 5,
+    "would_recommend": false,
+    "comment": null
+  },
+  {
+    "respondent": 5060,
+    "submitted": "2025-04-06",
+    "country": "France",
+    "age_band": "18-24",
+    "satisfaction": 4,
+    "would_recommend": false,
+    "comment": null
+  },
+  {
+    "respondent": 5061,
+    "submitted": "2025-03-16",
+    "country": "India",
+    "age_band": "65+",
+    "satisfaction": 4,
+    "would_recommend": true,
+    "comment": null
+  },
+  {
+    "respondent": 5062,
+    "submitted": "2025-04-12",
+    "country": "Japan",
+    "age_band": "45-54",
+    "satisfaction": 4,
+    "would_recommend": false,
+    "comment": "Setup was quicker than I expected."
+  },
+  {
+    "respondent": 5063,
+    "submitted": "2025-03-31",
+    "country": "Canada",
+    "age_band": "55-64",
+    "satisfaction": 5,
+    "would_recommend": true,
+    "comment": null
+  },
+  {
+    "respondent": 5064,
+    "submitted": "2025-04-05",
+    "country": "Philippines",
+    "age_band": "65+",
+    "satisfaction": 5,
+    "would_recommend": false,
+    "comment": null
+  },
+  {
+    "respondent": 5065,
+    "submitted": "2025-04-06",
+    "country": "Spain",
+    "age_band": "25-34",
+    "satisfaction": 4,
+    "would_recommend": true,
+    "comment": null
+  },
+  {
+    "respondent": 5066,
+    "submitted": "2025-03-10",
+    "country": "Brazil",
+    "age_band": "65+",
+    "satisfaction": 5,
+    "would_recommend": true,
+    "comment": null
+  },
+  {
+    "respondent": 5067,
+    "submitted": "2025-04-15",
+    "country": "Philippines",
+    "age_band": "65+",
+    "satisfaction": 3,
+    "would_recommend": false,
+    "comment": null
+  },
+  {
+    "respondent": 5068,
+    "submitted": "2025-04-15",
+    "country": "Philippines",
+    "satisfaction": 5,
+    "would_recommend": true,
+    "comment": null
+  },
+  {
+    "respondent": 5069,
+    "submitted": "2025-03-06",
+    "country": "Mexico",
+    "age_band": "55-64",
+    "satisfaction": 4,
+    "would_recommend": true,
+    "comment": null
+  },
+  {
+    "respondent": 5070,
+    "submitted": "2025-04-06",
+    "country": "Vietnam",
+    "age_band": "65+",
+    "satisfaction": 5,
+    "would_recommend": true,
+    "comment": null
+  },
+  {
+    "respondent": 5071,
+    "submitted": "2025-04-05",
+    "country": "Kenya",
+    "age_band": "45-54",
+    "satisfaction": 5,
+    "would_recommend": true,
+    "comment": null
+  },
+  {
+    "respondent": 5072,
+    "submitted": "2025-04-17",
+    "country": "Philippines",
+    "age_band": "18-24",
+    "satisfaction": 5,
+    "would_recommend": true,
+    "comment": null
+  },
+  {
+    "respondent": 5073,
+    "submitted": "2025-04-09",
+    "country": "Japan",
+    "age_band": "65+",
+    "satisfaction": 4,
+    "would_recommend": true,
+    "comment": null
+  },
+  {
+    "respondent": 5074,
+    "submitted": "2025-03-03",
+    "country": "Brazil",
+    "age_band": "45-54",
+    "satisfaction": 4,
+    "would_recommend": true,
+    "comment": null
+  },
+  {
+    "respondent": 5075,
+    "submitted": "2025-04-30",
+    "country": "Kenya",
+    "age_band": "55-64",
+    "satisfaction": 3,
+    "would_recommend": true,
+    "comment": null
+  },
+  {
+    "respondent": 5076,
+    "submitted": "2025-03-19",
+    "country": "Japan",
+    "age_band": "45-54",
+    "satisfaction": 2,
+    "would_recommend": false,
+    "comment": "Setup was quicker than I expected."
+  },
+  {
+    "respondent": 5077,
+    "submitted": "2025-03-31",
+    "country": "Philippines",
+    "age_band": "45-54",
+    "satisfaction": 4,
+    "would_recommend": true,
+    "comment": null
+  },
+  {
+    "respondent": 5078,
+    "submitted": "2025-03-03",
+    "country": "Mexico",
+    "age_band": "55-64",
+    "satisfaction": 3,
+    "would_recommend": false,
+    "comment": null
+  },
+  {
+    "respondent": 5079,
+    "submitted": "2025-03-17",
+    "country": "Brazil",
+    "age_band": "65+",
+    "satisfaction": 5,
+    "would_recommend": true,
+    "comment": null
+  },
+  {
+    "respondent": 5080,
+    "submitted": "2025-03-13",
+    "country": "Japan",
+    "age_band": "18-24",
+    "satisfaction": 3,
+    "would_recommend": true,
+    "comment": null
+  },
+  {
+    "respondent": 5081,
+    "submitted": "2025-03-06",
+    "country": "Mexico",
+    "age_band": "45-54",
+    "satisfaction": 2,
+    "would_recommend": false,
+    "comment": null
+  },
+  {
+    "respondent": 5082,
+    "submitted": "2025-04-24",
+    "country": "Canada",
+    "age_band": "45-54",
+    "satisfaction": 5,
+    "would_recommend": true,
+    "comment": null
+  },
+  {
+    "respondent": 5083,
+    "submitted": "2025-04-02",
+    "country": "Mexico",
+    "age_band": "18-24",
+    "satisfaction": 5,
+    "would_recommend": true,
+    "comment": null
+  },
+  {
+    "respondent": 5084,
+    "submitted": "2025-04-30",
+    "country": "Spain",
+    "age_band": "25-34",
+    "satisfaction": 3,
+    "would_recommend": true,
+    "comment": "Works well on my phone."
+  },
+  {
+    "respondent": 5085,
+    "submitted": "2025-04-29",
+    "country": "Mexico",
+    "satisfaction": 4,
+    "would_recommend": true,
+    "comment": "Support answered within a day."
+  },
+  {
+    "respondent": 5086,
+    "submitted": "2025-03-23",
+    "country": "Mexico",
+    "age_band": "25-34",
+    "satisfaction": 4,
+    "would_recommend": true,
+    "comment": null
+  },
+  {
+    "respondent": 5087,
+    "submitted": "2025-04-25",
+    "country": "Vietnam",
+    "age_band": "65+",
+    "satisfaction": 4,
+    "would_recommend": true,
+    "comment": null
+  },
+  {
+    "respondent": 5088,
+    "submitted": "2025-04-17",
+    "country": "Spain",
+    "satisfaction": 2,
+    "would_recommend": false,
+    "comment": "The monthly report is hard to find."
+  },
+  {
+    "respondent": 5089,
+    "submitted": "2025-04-16",
+    "country": "Japan",
+    "age_band": "35-44",
+    "satisfaction": 5,
+    "would_recommend": true,
+    "comment": null
+  },
+  {
+    "respondent": 5090,
+    "submitted": "2025-03-17",
+    "country": "Vietnam",
+    "age_band": "18-24",
+    "satisfaction": 5,
+    "would_recommend": true,
+    "comment": null
+  },
+  {
+    "respondent": 5091,
+    "submitted": "2025-04-09",
+    "country": "India",
+    "age_band": "25-34",
+    "satisfaction": 4,
+    "would_recommend": true,
+    "comment": null
+  },
+  {
+    "respondent": 5092,
+    "submitted": "2025-04-12",
+    "country": "Mexico",
+    "age_band": "65+",
+    "satisfaction": 4,
+    "would_recommend": true,
+    "comment": "Great, no complaints."
+  },
+  {
+    "respondent": 5093,
+    "submitted": "2025-04-18",
+    "country": "France",
+    "age_band": "35-44",
+    "satisfaction": 3,
+    "would_recommend": false,
+    "comment": null
+  },
+  {
+    "respondent": 5094,
+    "submitted": "2025-03-24",
+    "country": "Philippines",
+    "age_band": "45-54",
+    "satisfaction": 4,
+    "would_recommend": false,
+    "comment": null
+  },
+  {
+    "respondent": 5095,
+    "submitted": "2025-03-31",
+    "country": "France",
+    "age_band": "45-54",
+    "satisfaction": 1,
+    "would_recommend": false,
+    "comment": "Support answered within a day."
+  },
+  {
+    "respondent": 5096,
+    "submitted": "2025-03-14",
+    "country": "India",
+    "age_band": "55-64",
+    "satisfaction": 5,
+    "would_recommend": true,
+    "comment": "I would like an export to spreadsheets."
+  },
+  {
+    "respondent": 5097,
+    "submitted": "2025-03-13",
+    "country": "Japan",
+    "age_band": "18-24",
+    "satisfaction": 4,
+    "would_recommend": true,
+    "comment": null
+  },
+  {
+    "respondent": 5098,
+    "submitted": "2025-03-24",
+    "country": "Spain",
+    "age_band": "65+",
+    "satisfaction": 4,
+    "would_recommend": true,
+    "comment": null
+  },
+  {
+    "respondent": 5099,
+    "submitted": "2025-04-12",
+    "country": "Canada",
+    "age_band": "65+",
+    "satisfaction": 4,
+    "would_recommend": true,
+    "comment": null
+  },
+  {
+    "respondent": 5100,
+    "submitted": "2025-03-19",
+    "country": "Kenya",
+    "age_band": "25-34",
+    "satisfaction": 5,
+    "would_recommend": true,
+    "comment": null
+  },
+  {
+    "respondent": 5101,
+    "submitted": "2025-04-01",
+    "country": "Mexico",
+    "age_band": "35-44",
+    "satisfaction": 1,
+    "would_recommend": false,
+    "comment": null
+  },
+  {
+    "respondent": 5102,
+    "submitted": "2025-04-25",
+    "country": "Japan",
+    "age_band": "18-24",
+    "satisfaction": 4,
+    "would_recommend": true,
+    "comment": null
+  },
+  {
+    "respondent": 5103,
+    "submitted": "2025-03-11",
+    "country": "Kenya",
+    "age_band": "18-24",
+    "satisfaction": 4,
+    "would_recommend": true,
+    "comment": "Too many emails."
+  },
+  {
+    "respondent": 5104,
+    "submitted": "2025-03-16",
+    "country": "Vietnam",
+    "age_band": "25-34",
+    "satisfaction": 5,
+    "would_recommend": true,
+    "comment": "I would like an export to spreadsheets."
+  },
+  {
+    "respondent": 5105,
+    "submitted": "2025-04-08",
+    "country": "Philippines",
+    "age_band": "55-64",
+    "satisfaction": 4,
+    "would_recommend": true,
+    "comment": null
+  },
+  {
+    "respondent": 5106,
+    "submitted": "2025-04-23",
+    "country": "Philippines",
+    "age_band": "25-34",
+    "satisfaction": 4,
+    "would_recommend": true,
+    "comment": "Works well on my phone."
+  },
+  {
+    "respondent": 5107,
+    "submitted": "2025-03-31",
+    "country": "Japan",
+    "age_band": "45-54",
+    "satisfaction": 5,
+    "would_recommend": true,
+    "comment": null
+  },
+  {
+    "respondent": 5108,
+    "submitted": "2025-03-20",
+    "country": "Spain",
+    "age_band": "45-54",
+    "satisfaction": 5,
+    "would_recommend": true,
+    "comment": "I would like an export to spreadsheets."
+  },
+  {
+    "respondent": 5109,
+    "submitted": "2025-03-04",
+    "country": "Mexico",
+    "age_band": "18-24",
+    "satisfaction": 5,
+    "would_recommend": true,
+    "comment": null
+  },
+  {
+    "respondent": 5110,
+    "submitted": "2025-03-10",
+    "country": "Vietnam",
+    "age_band": "18-24",
+    "satisfaction": 4,
+    "would_recommend": true,
+    "comment": null
+  },
+  {
+    "respondent": 5111,
+    "submitted": "2025-03-10",
+    "country": "Philippines",
+    "age_band": "35-44",
+    "satisfaction": 5,
+    "would_recommend": true,
+    "comment": null
+  },
+  {
+    "respondent": 5112,
+    "submitted": "2025-04-05",
+    "country": "Canada",
+    "age_band": "65+",
+    "satisfaction": 3,
+    "would_recommend": false,
+    "comment": "Setup was quicker than I expected."
+  },
+  {
+    "respondent": 5113,
+    "submitted": "2025-04-03",
+    "country": "Brazil",
+    "age_band": "55-64",
+    "satisfaction": 2,
+    "would_recommend": false,
+    "comment": null
+  },
+  {
+    "respondent": 5114,
+    "submitted": "2025-04-05",
+    "country": "Mexico",
+    "age_band": "25-34",
+    "satisfaction": 5,
+    "would_recommend": false,
+    "comment": null
+  },
+  {
+    "respondent": 5115,
+    "submitted": "2025-03-30",
+    "country": "India",
+    "age_band": "55-64",
+    "satisfaction": 4,
+    "would_recommend": true,
+    "comment": "Support answered within a day."
+  },
+  {
+    "respondent": 5116,
+    "submitted": "2025-03-21",
+    "country": "Japan",
+    "age_band": "65+",
+    "satisfaction": 4,
+    "would_recommend": true,
+    "comment": "Too many emails."
+  },
+  {
+    "respondent": 5117,
+    "submitted": "2025-03-02",
+    "country": "France",
+    "age_band": "18-24",
+    "satisfaction": 4,
+    "would_recommend": true,
+    "comment": null
+  },
+  {
+    "respondent": 5118,
+    "submitted": "2025-04-28",
+    "country": "India",
+    "age_band": "18-24",
+    "satisfaction": 4,
+    "would_recommend": true,
+    "comment": "Support answered within a day."
+  },
+  {
+    "respondent": 5119,
+    "submitted": "2025-03-03",
+    "country": "France",
+    "age_band": "35-44",
+    "satisfaction": 4,
+    "would_recommend": true,
+    "comment": null
+  },
+  {
+    "respondent": 5120,
+    "submitted": "2025-04-11",
+    "country": "Vietnam",
+    "age_band": "25-34",
+    "satisfaction": 5,
+    "would_recommend": true,
+    "comment": "Too many emails."
+  },
+  {
+    "respondent": 5121,
+    "submitted": "2025-03-13",
+    "country": "Spain",
+    "age_band": "55-64",
+    "satisfaction": 3,
+    "would_recommend": true,
+    "comment": "Support answered within a day."
+  },
+  {
+    "respondent": 5122,
+    "submitted": "2025-03-02",
+    "country": "Japan",
+    "age_band": "18-24",
+    "satisfaction": 4,
+    "would_recommend": true,
+    "comment": null
+  },
+  {
+    "respondent": 5123,
+    "submitted": "2025-03-25",
+    "country": "Vietnam",
+    "age_band": "45-54",
+    "satisfaction": 1,
+    "would_recommend": false,
+    "comment": null
+  },
+  {
+    "respondent": 5124,
+    "submitted": "2025-03-13",
+    "country": "Kenya",
+    "satisfaction": 4,
+    "would_recommend": true,
+    "comment": null
+  },
+  {
+    "respondent": 5125,
+    "submitted": "2025-04-17",
+    "country": "Vietnam",
+    "age_band": "55-64",
+    "satisfaction": 3,
+    "would_recommend": true,
+    "comment": null
+  },
+  {
+    "respondent": 5126,
+    "submitted": "2025-04-03",
+    "country": "Mexico",
+    "age_band": "35-44",
+    "satisfaction": 5,
+    "would_recommend": true,
+    "comment": null
+  },
+  {
+    "respondent": 5127,
+    "submitted": "2025-04-07",
+    "country": "India",
+    "age_band": "45-54",
+    "satisfaction": 4,
+    "would_recommend": true,
+    "comment": null
+  },
+  {
+    "respondent": 5128,
+    "submitted": "2025-04-06",
+    "country": "Spain",
+    "age_band": "18-24",
+    "satisfaction": 4,
+    "would_recommend": true,
+    "comment": null
+  },
+  {
+    "respondent": 5129,
+    "submitted": "2025-03-07",
+    "country": "Kenya",
+    "age_band": "18-24",
+    "satisfaction": 4,
+    "would_recommend": true,
+    "comment": "Works well on my phone."
+  },
+  {
+    "respondent": 5130,
+    "submitted": "2025-03-08",
+    "country": "Spain",
+    "age_band": "55-64",
+    "satisfaction": 4,
+    "would_recommend": true,
+    "comment": null
+  },
+  {
+    "respondent": 5131,
+    "submitted": "2025-03-03",
+    "country": "Philippines",
+    "age_band": "25-34",
+    "satisfaction": 5,
+    "would_recommend": true,
+    "comment": null
+  },
+  {
+    "respondent": 5132,
+    "submitted": "2025-03-09",
+    "country": "Japan",
+    "age_band": "45-54",
+    "satisfaction": 4,
+    "would_recommend": true,
+    "comment": null
+  },
+  {
+    "respondent": 5133,
+    "submitted": "2025-03-20",
+    "country": "Vietnam",
+    "age_band": "45-54",
+    "satisfaction": 3,
+    "would_recommend": false,
+    "comment": null
+  },
+  {
+    "respondent": 5134,
+    "submitted": "2025-04-17",
+    "country": "Japan",
+    "age_band": "18-24",
+    "satisfaction": 5,
+    "would_recommend": true,
+    "comment": null
+  },
+  {
+    "respondent": 5135,
+    "submitted": "2025-04-10",
+    "country": "Spain",
+    "age_band": "35-44",
+    "satisfaction": 4,
+    "would_recommend": true,
+    "comment": null
+  },
+  {
+    "respondent": 5136,
+    "submitted": "2025-04-07",
+    "country": "Spain",
+    "age_band": "18-24",
+    "satisfaction": 5,
+    "would_recommend": true,
+    "comment": null
+  },
+  {
+    "respondent": 5137,
+    "submitted": "2025-03-09",
+    "country": "Spain",
+    "age_band": "18-24",
+    "satisfaction": 5,
+    "would_recommend": true,
+    "comment": null
+  },
+  {
+    "respondent": 5138,
+    "submitted": "2025-04-29",
+    "country": "Kenya",
+    "age_band": "35-44",
+    "satisfaction": 3,
+    "would_recommend": false,
+    "comment": null
+  },
+  {
+    "respondent": 5139,
+    "submitted": "2025-04-26",
+    "country": "Japan",
+    "age_band": "55-64",
+    "satisfaction": 3,
+    "would_recommend": false,
+    "comment": "Support answered within a day."
+  },
+  {
+    "respondent": 5140,
+    "submitted": "2025-04-27",
+    "country": "Spain",
+    "age_band": "25-34",
+    "satisfaction": 5,
+    "would_recommend": true,
+    "comment": "Support answered within a day."
+  },
+  {
+    "respondent": 5141,
+    "submitted": "2025-04-03",
+    "country": "Brazil",
+    "age_band": "35-44",
+    "satisfaction": 4,
+    "would_recommend": true,
+    "comment": null
+  },
+  {
+    "respondent": 5142,
+    "submitted": "2025-04-07",
+    "country": "India",
+    "age_band": "18-24",
+    "satisfaction": 3,
+    "would_recommend": false,
+    "comment": null
+  },
+  {
+    "respondent": 5143,
+    "submitted": "2025-03-04",
+    "country": "India",
+    "age_band": "25-34",
+    "satisfaction": 4,
+    "would_recommend": false,
+    "comment": null
+  },
+  {
+    "respondent": 5144,
+    "submitted": "2025-04-15",
+    "country": "Mexico",
+    "age_band": "65+",
+    "satisfaction": 3,
+    "would_recommend": false,
+    "comment": null
+  },
+  {
+    "respondent": 5145,
+    "submitted": "2025-04-04",
+    "country": "Japan",
+    "age_band": "35-44",
+    "satisfaction": 3,
+    "would_recommend": false,
+    "comment": "I would like an export to spreadsheets."
+  },
+  {
+    "respondent": 5146,
+    "submitted": "2025-03-29",
+    "country": "Canada",
+    "age_band": "65+",
+    "satisfaction": 5,
+    "would_recommend": true,
+    "comment": null
+  },
+  {
+    "respondent": 5147,
+    "submitted": "2025-03-14",
+    "country": "Spain",
+    "age_band": "25-34",
+    "satisfaction": 4,
+    "would_recommend": true,
+    "comment": null
+  },
+  {
+    "respondent": 5148,
+    "submitted": "2025-04-13",
+    "country": "Canada",
+    "age_band": "18-24",
+    "satisfaction": 4,
+    "would_recommend": true,
+    "comment": null
+  },
+  {
+    "respondent": 5149,
+    "submitted": "2025-04-22",
+    "country": "India",
+    "age_band": "45-54",
+    "satisfaction": 4,
+    "would_recommend": true,
+    "comment": null
+  },
+  {
+    "respondent": 5150,
+    "submitted": "2025-04-07",
+    "country": "France",
+    "age_band": "35-44",
+    "satisfaction": 1,
+    "would_recommend": false,
+    "comment": null
+  },
+  {
+    "respondent": 5151,
+    "submitted": "2025-04-22",
+    "country": "Canada",
+    "age_band": "18-24",
+    "satisfaction": 4,
+    "would_recommend": true,
+    "comment": null
+  },
+  {
+    "respondent": 5152,
+    "submitted": "2025-03-19",
+    "country": "Kenya",
+    "age_band": "25-34",
+    "satisfaction": 3,
+    "would_recommend": true,
+    "comment": null
+  },
+  {
+    "respondent": 5153,
+    "submitted": "2025-04-17",
+    "country": "Canada",
+    "age_band": "25-34",
+    "satisfaction": 1,
+    "would_recommend": true,
+    "comment": null
+  },
+  {
+    "respondent": 5154,
+    "submitted": "2025-04-21",
+    "country": "India",
+    "age_band": "25-34",
+    "satisfaction": 3,
+    "would_recommend": false,
+    "comment": null
+  },
+  {
+    "respondent": 5155,
+    "submitted": "2025-03-23",
+    "country": "Canada",
+    "age_band": "45-54",
+    "satisfaction": 3,
+    "would_recommend": true,
+    "comment": null
+  },
+  {
+    "respondent": 5156,
+    "submitted": "2025-03-28",
+    "country": "Vietnam",
+    "satisfaction": 3,
+    "would_recommend": false,
+    "comment": "Great, no complaints."
+  },
+  {
+    "respondent": 5157,
+    "submitted": "2025-04-01",
+    "country": "Canada",
+    "age_band": "18-24",
+    "satisfaction": 4,
+    "would_recommend": true,
+    "comment": "Great, no complaints."
+  },
+  {
+    "respondent": 5158,
+    "submitted": "2025-04-30",
+    "country": "Canada",
+    "age_band": "65+",
+    "satisfaction": 2,
+    "would_recommend": false,
+    "comment": null
+  },
+  {
+    "respondent": 5159,
+    "submitted": "2025-04-26",
+    "country": "Philippines",
+    "age_band": "25-34",
+    "satisfaction": 3,
+    "would_recommend": false,
+    "comment": "Pricing page was confusing."
+  },
+  {
+    "respondent": 5160,
+    "submitted": "2025-03-03",
+    "country": "Spain",
+    "age_band": "55-64",
+    "satisfaction": 3,
+    "would_recommend": true,
+    "comment": null
+  },
+  {
+    "respondent": 5161,
+    "submitted": "2025-04-01",
+    "country": "Kenya",
+    "age_band": "18-24",
+    "satisfaction": 4,
+    "would_recommend": true,
+    "comment": null
+  },
+  {
+    "respondent": 5162,
+    "submitted": "2025-03-30",
+    "country": "Brazil",
+    "satisfaction": 2,
+    "would_recommend": true,
+    "comment": null
+  },
+  {
+    "respondent": 5163,
+    "submitted": "2025-03-19",
+    "country": "Spain",
+    "age_band": "18-24",
+    "satisfaction": 5,
+    "would_recommend": true,
+    "comment": null
+  },
+  {
+    "respondent": 5164,
+    "submitted": "2025-04-15",
+    "country": "Kenya",
+    "age_band": "55-64",
+    "satisfaction": 5,
+    "would_recommend": true,
+    "comment": "The monthly report is hard to find."
+  },
+  {
+    "respondent": 5165,
+    "submitted": "2025-03-14",
+    "country": "Kenya",
+    "age_band": "25-34",
+    "satisfaction": 4,
+    "would_recommend": true,
+    "comment": null
+  },
+  {
+    "respondent": 5166,
+    "submitted": "2025-03-08",
+    "country": "Philippines",
+    "age_band": "18-24",
+    "satisfaction": 4,
+    "would_recommend": true,
+    "comment": "The monthly report is hard to find."
+  },
+  {
+    "respondent": 5167,
+    "submitted": "2025-04-01",
+    "country": "Japan",
+    "age_band": "35-44",
+    "satisfaction": 4,
+    "would_recommend": true,
+    "comment": "Great, no complaints."
+  },
+  {
+    "respondent": 5168,
+    "submitted": "2025-03-22",
+    "country": "Brazil",
+    "age_band": "25-34",
+    "satisfaction": 3,
+    "would_recommend": false,
+    "comment": null
+  },
+  {
+    "respondent": 5169,
+    "submitted": "2025-03-19",
+    "country": "Brazil",
+    "age_band": "55-64",
+    "satisfaction": 1,
+    "would_recommend": true,
+    "comment": "Works well on my phone."
+  },
+  {
+    "respondent": 5170,
+    "submitted": "2025-04-13",
+    "country": "Vietnam",
+    "age_band": "45-54",
+    "satisfaction": 4,
+    "would_recommend": true,
+    "comment": "Too many emails."
+  },
+  {
+    "respondent": 5171,
+    "submitted": "2025-04-18",
+    "country": "Vietnam",
+    "age_band": "55-64",
+    "satisfaction": 4,
+    "would_recommend": true,
+    "comment": "Too many emails."
+  },
+  {
+    "respondent": 5172,
+    "submitted": "2025-03-30",
+    "country": "Vietnam",
+    "age_band": "18-24",
+    "satisfaction": 5,
+    "would_recommend": true,
+    "comment": null
+  },
+  {
+    "respondent": 5173,
+    "submitted": "2025-03-18",
+    "country": "Brazil",
+    "satisfaction": 4,
+    "would_recommend": true,
+    "comment": null
+  },
+  {
+    "respondent": 5174,
+    "submitted": "2025-03-04",
+    "country": "Canada",
+    "age_band": "55-64",
+    "satisfaction": 2,
+    "would_recommend": false,
+    "comment": null
+  },
+  {
+    "respondent": 5175,
+    "submitted": "2025-03-21",
+    "country": "France",
+    "age_band": "45-54",
+    "satisfaction": 3,
+    "would_recommend": true,
+    "comment": null
+  },
+  {
+    "respondent": 5176,
+    "submitted": "2025-04-05",
+    "country": "Brazil",
+    "age_band": "55-64",
+    "satisfaction": 4,
+    "would_recommend": true,
+    "comment": null
+  },
+  {
+    "respondent": 5177,
+    "submitted": "2025-04-22",
+    "country": "Kenya",
+    "age_band": "55-64",
+    "satisfaction": 4,
+    "would_recommend": true,
+    "comment": null
+  },
+  {
+    "respondent": 5178,
+    "submitted": "2025-04-21",
+    "country": "Spain",
+    "age_band": "45-54",
+    "satisfaction": 4,
+    "would_recommend": true,
+    "comment": "Great, no complaints."
+  },
+  {
+    "respondent": 5179,
+    "submitted": "2025-03-25",
+    "country": "India",
+    "age_band": "18-24",
+    "satisfaction": 5,
+    "would_recommend": true,
+    "comment": "The monthly report is hard to find."
+  },
+  {
+    "respondent": 5180,
+    "submitted": "2025-04-29",
+    "country": "Japan",
+    "age_band": "25-34",
+    "satisfaction": 3,
+    "would_recommend": false,
+    "comment": null
+  },
+  {
+    "respondent": 5181,
+    "submitted": "2025-03-28",
+    "country": "Canada",
+    "age_band": "25-34",
+    "satisfaction": 3,
+    "would_recommend": false,
+    "comment": "The monthly report is hard to find."
+  },
+  {
+    "respondent": 5182,
+    "submitted": "2025-03-05",
+    "country": "Mexico",
+    "age_band": "45-54",
+    "satisfaction": 3,
+    "would_recommend": false,
+    "comment": null
+  },
+  {
+    "respondent": 5183,
+    "submitted": "2025-04-13",
+    "country": "Vietnam",
+    "age_band": "65+",
+    "satisfaction": 2,
+    "would_recommend": false,
+    "comment": "Works well on my phone."
+  },
+  {
+    "respondent": 5184,
+    "submitted": "2025-03-23",
+    "country": "Canada",
+    "age_band": "45-54",
+    "satisfaction": 2,
+    "would_recommend": false,
+    "comment": "Setup was quicker than I expected."
+  },
+  {
+    "respondent": 5185,
+    "submitted": "2025-03-31",
+    "country": "Japan",
+    "age_band": "55-64",
+    "satisfaction": 3,
+    "would_recommend": false,
+    "comment": null
+  },
+  {
+    "respondent": 5186,
+    "submitted": "2025-03-23",
+    "country": "Japan",
+    "age_band": "55-64",
+    "satisfaction": 5,
+    "would_recommend": true,
+    "comment": null
+  },
+  {
+    "respondent": 5187,
+    "submitted": "2025-04-18",
+    "country": "France",
+    "age_band": "18-24",
+    "satisfaction": 4,
+    "would_recommend": true,
+    "comment": "Works well on my phone."
+  },
+  {
+    "respondent": 5188,
+    "submitted": "2025-03-17",
+    "country": "France",
+    "age_band": "45-54",
+    "satisfaction": 3,
+    "would_recommend": false,
+    "comment": null
+  },
+  {
+    "respondent": 5189,
+    "submitted": "2025-04-09",
+    "country": "Spain",
+    "satisfaction": 4,
+    "would_recommend": true,
+    "comment": null
+  },
+  {
+    "respondent": 5190,
+    "submitted": "2025-04-12",
+    "country": "India",
+    "age_band": "18-24",
+    "satisfaction": 5,
+    "would_recommend": true,
+    "comment": null
+  },
+  {
+    "respondent": 5191,
+    "submitted": "2025-04-03",
+    "country": "Japan",
+    "age_band": "18-24",
+    "satisfaction": 3,
+    "would_recommend": false,
+    "comment": null
+  },
+  {
+    "respondent": 5192,
+    "submitted": "2025-03-06",
+    "country": "Spain",
+    "age_band": "25-34",
+    "satisfaction": 4,
+    "would_recommend": true,
+    "comment": null
+  },
+  {
+    "respondent": 5193,
+    "submitted": "2025-04-26",
+    "country": "Vietnam",
+    "age_band": "25-34",
+    "satisfaction": 4,
+    "would_recommend": true,
+    "comment": null
+  },
+  {
+    "respondent": 5194,
+    "submitted": "2025-04-10",
+    "country": "Kenya",
+    "age_band": "55-64",
+    "satisfaction": 2,
+    "would_recommend": false,
+    "comment": null
+  },
+  {
+    "respondent": 5195,
+    "submitted": "2025-04-11",
+    "country": "Brazil",
+    "age_band": "55-64",
+    "satisfaction": 5,
+    "would_recommend": true,
+    "comment": null
+  },
+  {
+    "respondent": 5196,
+    "submitted": "2025-03-25",
+    "country": "Japan",
+    "age_band": "55-64",
+    "satisfaction": 4,
+    "would_recommend": false,
+    "comment": "Too many emails."
+  },
+  {
+    "respondent": 5197,
+    "submitted": "2025-03-01",
+    "country": "Brazil",
+    "age_band": "18-24",
+    "satisfaction": 4,
+    "would_recommend": true,
+    "comment": null
+  },
+  {
+    "respondent": 5198,
+    "submitted": "2025-04-30",
+    "country": "Vietnam",
+    "age_band": "65+",
+    "satisfaction": 4,
+    "would_recommend": true,
+    "comment": null
+  },
+  {
+    "respondent": 5199,
+    "submitted": "2025-03-31",
+    "country": "India",
+    "age_band": "45-54",
+    "satisfaction": 3,
+    "would_recommend": false,
+    "comment": null
+  },
+  {
+    "respondent": 5200,
+    "submitted": "2025-03-04",
+    "country": "Brazil",
+    "age_band": "65+",
+    "satisfaction": 3,
+    "would_recommend": false,
+    "comment": "Too many emails."
+  },
+  {
+    "respondent": 5201,
+    "submitted": "2025-04-05",
+    "country": "Japan",
+    "age_band": "55-64",
+    "satisfaction": 1,
+    "would_recommend": false,
+    "comment": null
+  },
+  {
+    "respondent": 5202,
+    "submitted": "2025-03-14",
+    "country": "France",
+    "age_band": "55-64",
+    "satisfaction": 3,
+    "would_recommend": false,
+    "comment": null
+  },
+  {
+    "respondent": 5203,
+    "submitted": "2025-04-22",
+    "country": "France",
+    "age_band": "18-24",
+    "satisfaction": 3,
+    "would_recommend": false,
+    "comment": null
+  },
+  {
+    "respondent": 5204,
+    "submitted": "2025-04-20",
+    "country": "Brazil",
+    "age_band": "65+",
+    "satisfaction": 5,
+    "would_recommend": true,
+    "comment": null
+  },
+  {
+    "respondent": 5205,
+    "submitted": "2025-04-04",
+    "country": "France",
+    "age_band": "35-44",
+    "satisfaction": 1,
+    "would_recommend": false,
+    "comment": "Too many emails."
+  },
+  {
+    "respondent": 5206,
+    "submitted": "2025-04-17",
+    "country": "Mexico",
+    "satisfaction": 5,
+    "would_recommend": true,
+    "comment": null
+  },
+  {
+    "respondent": 5207,
+    "submitted": "2025-03-23",
+    "country": "Spain",
+    "age_band": "55-64",
+    "satisfaction": 3,
+    "would_recommend": false,
+    "comment": "Great, no complaints."
+  },
+  {
+    "respondent": 5208,
+    "submitted": "2025-04-07",
+    "country": "Brazil",
+    "age_band": "45-54",
+    "satisfaction": 1,
+    "would_recommend": false,
+    "comment": null
+  },
+  {
+    "respondent": 5209,
+    "submitted": "2025-03-07",
+    "country": "France",
+    "age_band": "18-24",
+    "satisfaction": 5,
+    "would_recommend": true,
+    "comment": null
+  },
+  {
+    "respondent": 5210,
+    "submitted": "2025-03-07",
+    "country": "Japan",
+    "age_band": "35-44",
+    "satisfaction": 5,
+    "would_recommend": true,
+    "comment": "Setup was quicker than I expected."
+  },
+  {
+    "respondent": 5211,
+    "submitted": "2025-04-07",
+    "country": "Canada",
+    "satisfaction": 2,
+    "would_recommend": false,
+    "comment": null
+  },
+  {
+    "respondent": 5212,
+    "submitted": "2025-03-11",
+    "country": "India",
+    "age_band": "18-24",
+    "satisfaction": 5,
+    "would_recommend": true,
+    "comment": null
+  },
+  {
+    "respondent": 5213,
+    "submitted": "2025-03-29",
+    "country": "Brazil",
+    "age_band": "45-54",
+    "satisfaction": 5,
+    "would_recommend": false,
+    "comment": null
+  },
+  {
+    "respondent": 5214,
+    "submitted": "2025-03-04",
+    "country": "Brazil",
+    "age_band": "65+",
+    "satisfaction": 2,
+    "would_recommend": false,
+    "comment": "I would like an export to spreadsheets."
+  },
+  {
+    "respondent": 5215,
+    "submitted": "2025-04-14",
+    "country": "Japan",
+    "age_band": "18-24",
+    "satisfaction": 3,
+    "would_recommend": false,
+    "comment": null
+  },
+  {
+    "respondent": 5216,
+    "submitted": "2025-03-21",
+    "country": "Mexico",
+    "age_band": "35-44",
+    "satisfaction": 5,
+    "would_recommend": true,
+    "comment": "Too many emails."
+  },
+  {
+    "respondent": 5217,
+    "submitted": "2025-03-22",
+    "country": "France",
+    "age_band": "55-64",
+    "satisfaction": 5,
+    "would_recommend": true,
+    "comment": null
+  },
+  {
+    "respondent": 5218,
+    "submitted": "2025-03-12",
+    "country": "Mexico",
+    "satisfaction": 4,
+    "would_recommend": true,
+    "comment": null
+  },
+  {
+    "respondent": 5219,
+    "submitted": "2025-04-12",
+    "country": "Brazil",
+    "age_band": "25-34",
+    "satisfaction": 4,
+    "would_recommend": false,
+    "comment": null
+  },
+  {
+    "respondent": 5220,
+    "submitted": "2025-03-02",
+    "country": "Philippines",
+    "age_band": "25-34",
+    "satisfaction": 5,
+    "would_recommend": true,
+    "comment": "I would like an export to spreadsheets."
+  },
+  {
+    "respondent": 5221,
+    "submitted": "2025-03-29",
+    "country": "Philippines",
+    "satisfaction": 4,
+    "would_recommend": true,
+    "comment": null
+  },
+  {
+    "respondent": 5222,
+    "submitted": "2025-03-28",
+    "country": "Japan",
+    "age_band": "55-64",
+    "satisfaction": 5,
+    "would_recommend": false,
+    "comment": null
+  },
+  {
+    "respondent": 5223,
+    "submitted": "2025-03-28",
+    "country": "Brazil",
+    "age_band": "45-54",
+    "satisfaction": 4,
+    "would_recommend": true,
+    "comment": "Setup was quicker than I expected."
+  },
+  {
+    "respondent": 5224,
+    "submitted": "2025-03-12",
+    "country": "Vietnam",
+    "satisfaction": 4,
+    "would_recommend": true,
+    "comment": null
+  },
+  {
+    "respondent": 5225,
+    "submitted": "2025-03-20",
+    "country": "Canada",
+    "age_band": "55-64",
+    "satisfaction": 4,
+    "would_recommend": true,
+    "comment": "Support answered within a day."
+  },
+  {
+    "respondent": 5226,
+    "submitted": "2025-04-07",
+    "country": "India",
+    "age_band": "18-24",
+    "satisfaction": 2,
+    "would_recommend": false,
+    "comment": null
+  },
+  {
+    "respondent": 5227,
+    "submitted": "2025-04-09",
+    "country": "Canada",
+    "age_band": "55-64",
+    "satisfaction": 4,
+    "would_recommend": true,
+    "comment": "Great, no complaints."
+  },
+  {
+    "respondent": 5228,
+    "submitted": "2025-03-26",
+    "country": "Brazil",
+    "age_band": "65+",
+    "satisfaction": 3,
+    "would_recommend": false,
+    "comment": null
+  },
+  {
+    "respondent": 5229,
+    "submitted": "2025-04-04",
+    "country": "India",
+    "age_band": "45-54",
+    "satisfaction": 5,
+    "would_recommend": true,
+    "comment": "I would like an export to spreadsheets."
+  },
+  {
+    "respondent": 5230,
+    "submitted": "2025-04-28",
+    "country": "Kenya",
+    "age_band": "18-24",
+    "satisfaction": 5,
+    "would_recommend": true,
+    "comment": "Support answered within a day."
+  },
+  {
+    "respondent": 5231,
+    "submitted": "2025-04-24",
+    "country": "Vietnam",
+    "age_band": "25-34",
+    "satisfaction": 5,
+    "would_recommend": true,
+    "comment": null
+  },
+  {
+    "respondent": 5232,
+    "submitted": "2025-03-15",
+    "country": "Japan",
+    "age_band": "55-64",
+    "satisfaction": 4,
+    "would_recommend": true,
+    "comment": "The monthly report is hard to find."
+  },
+  {
+    "respondent": 5233,
+    "submitted": "2025-03-02",
+    "country": "Mexico",
+    "satisfaction": 4,
+    "would_recommend": true,
+    "comment": null
+  },
+  {
+    "respondent": 5234,
+    "submitted": "2025-03-03",
+    "country": "Brazil",
+    "age_band": "35-44",
+    "satisfaction": 4,
+    "would_recommend": true,
+    "comment": "Too many emails."
+  },
+  {
+    "respondent": 5235,
+    "submitted": "2025-03-17",
+    "country": "Kenya",
+    "age_band": "45-54",
+    "satisfaction": 4,
+    "would_recommend": true,
+    "comment": "Pricing page was confusing."
+  },
+  {
+    "respondent": 5236,
+    "submitted": "2025-03-06",
+    "country": "Mexico",
+    "age_band": "18-24",
+    "satisfaction": 2,
+    "would_recommend": false,
+    "comment": null
+  },
+  {
+    "respondent": 5237,
+    "submitted": "2025-04-27",
+    "country": "India",
+    "age_band": "25-34",
+    "satisfaction": 3,
+    "would_recommend": true,
+    "comment": null
+  },
+  {
+    "respondent": 5238,
+    "submitted": "2025-03-04",
+    "country": "Brazil",
+    "age_band": "55-64",
+    "satisfaction": 5,
+    "would_recommend": true,
+    "comment": null
+  },
+  {
+    "respondent": 5239,
+    "submitted": "2025-03-30",
+    "country": "Vietnam",
+    "age_band": "45-54",
+    "satisfaction": 5,
+    "would_recommend": true,
+    "comment": null
+  },
+  {
+    "respondent": 5240,
+    "submitted": "2025-03-12",
+    "country": "Vietnam",
+    "age_band": "65+",
+    "satisfaction": 5,
+    "would_recommend": true,
+    "comment": null
+  },
+  {
+    "respondent": 5241,
+    "submitted": "2025-04-23",
+    "country": "France",
+    "age_band": "45-54",
+    "satisfaction": 4,
+    "would_recommend": true,
+    "comment": null
+  },
+  {
+    "respondent": 5242,
+    "submitted": "2025-04-21",
+    "country": "Canada",
+    "age_band": "55-64",
+    "satisfaction": 5,
+    "would_recommend": true,
+    "comment": null
+  },
+  {
+    "respondent": 5243,
+    "submitted": "2025-03-05",
+    "country": "Brazil",
+    "age_band": "45-54",
+    "satisfaction": 4,
+    "would_recommend": true,
+    "comment": null
+  },
+  {
+    "respondent": 5244,
+    "submitted": "2025-03-14",
+    "country": "India",
+    "age_band": "65+",
+    "satisfaction": 4,
+    "would_recommend": true,
+    "comment": null
+  },
+  {
+    "respondent": 5245,
+    "submitted": "2025-04-14",
+    "country": "Japan",
+    "age_band": "65+",
+    "satisfaction": 4,
+    "would_recommend": true,
+    "comment": null
+  },
+  {
+    "respondent": 5246,
+    "submitted": "2025-04-25",
+    "country": "France",
+    "age_band": "65+",
+    "satisfaction": 4,
+    "would_recommend": true,
+    "comment": "Great, no complaints."
+  },
+  {
+    "respondent": 5247,
+    "submitted": "2025-04-07",
+    "country": "Vietnam",
+    "age_band": "45-54",
+    "satisfaction": 1,
+    "would_recommend": false,
+    "comment": null
+  },
+  {
+    "respondent": 5248,
+    "submitted": "2025-04-24",
+    "country": "Kenya",
+    "age_band": "18-24",
+    "satisfaction": 2,
+    "would_recommend": false,
+    "comment": "Setup was quicker than I expected."
+  },
+  {
+    "respondent": 5249,
+    "submitted": "2025-04-19",
+    "country": "India",
+    "age_band": "35-44",
+    "satisfaction": 5,
+    "would_recommend": true,
+    "comment": "Great, no complaints."
+  },
+  {
+    "respondent": 5250,
+    "submitted": "2025-04-18",
+    "country": "Canada",
+    "age_band": "18-24",
+    "satisfaction": 5,
+    "would_recommend": true,
+    "comment": "Great, no complaints."
+  },
+  {
+    "respondent": 5251,
+    "submitted": "2025-03-31",
+    "country": "Canada",
+    "age_band": "25-34",
+    "satisfaction": 2,
+    "would_recommend": true,
+    "comment": "Works well on my phone."
+  },
+  {
+    "respondent": 5252,
+    "submitted": "2025-03-28",
+    "country": "India",
+    "age_band": "18-24",
+    "satisfaction": 5,
+    "would_recommend": true,
+    "comment": "Works well on my phone."
+  },
+  {
+    "respondent": 5253,
+    "submitted": "2025-03-07",
+    "country": "Vietnam",
+    "age_band": "45-54",
+    "satisfaction": 4,
+    "would_recommend": true,
+    "comment": "Works well on my phone."
+  },
+  {
+    "respondent": 5254,
+    "submitted": "2025-04-30",
+    "country": "Brazil",
+    "age_band": "18-24",
+    "satisfaction": 2,
+    "would_recommend": false,
+    "comment": null
+  },
+  {
+    "respondent": 5255,
+    "submitted": "2025-04-16",
+    "country": "Mexico",
+    "age_band": "45-54",
+    "satisfaction": 2,
+    "would_recommend": true,
+    "comment": null
+  },
+  {
+    "respondent": 5256,
+    "submitted": "2025-03-13",
+    "country": "Japan",
+    "age_band": "65+",
+    "satisfaction": 4,
+    "would_recommend": true,
+    "comment": null
+  },
+  {
+    "respondent": 5257,
+    "submitted": "2025-04-05",
+    "country": "Brazil",
+    "age_band": "18-24",
+    "satisfaction": 4,
+    "would_recommend": true,
+    "comment": "Great, no complaints."
+  },
+  {
+    "respondent": 5258,
+    "submitted": "2025-04-16",
+    "country": "Vietnam",
+    "age_band": "55-64",
+    "satisfaction": 3,
+    "would_recommend": false,
+    "comment": null
+  },
+  {
+    "respondent": 5259,
+    "submitted": "2025-04-18",
+    "country": "Brazil",
+    "age_band": "45-54",
+    "satisfaction": 5,
+    "would_recommend": true,
+    "comment": null
+  },
+  {
+    "respondent": 5260,
+    "submitted": "2025-04-04",
+    "country": "Brazil",
+    "age_band": "25-34",
+    "satisfaction": 5,
+    "would_recommend": true,
+    "comment": null
+  },
+  {
+    "respondent": 5261,
+    "submitted": "2025-04-11",
+    "country": "Japan",
+    "age_band": "55-64",
+    "satisfaction": 3,
+    "would_recommend": false,
+    "comment": null
+  },
+  {
+    "respondent": 5262,
+    "submitted": "2025-03-27",
+    "country": "Philippines",
+    "age_band": "45-54",
+    "satisfaction": 4,
+    "would_recommend": false,
+    "comment": null
+  },
+  {
+    "respondent": 5263,
+    "submitted": "2025-03-11",
+    "country": "Philippines",
+    "age_band": "35-44",
+    "satisfaction": 3,
+    "would_recommend": false,
+    "comment": null
+  },
+  {
+    "respondent": 5264,
+    "submitted": "2025-04-27",
+    "country": "France",
+    "age_band": "25-34",
+    "satisfaction": 3,
+    "would_recommend": false,
+    "comment": null
+  },
+  {
+    "respondent": 5265,
+    "submitted": "2025-03-13",
+    "country": "India",
+    "age_band": "25-34",
+    "satisfaction": 4,
+    "would_recommend": true,
+    "comment": null
+  },
+  {
+    "respondent": 5266,
+    "submitted": "2025-04-25",
+    "country": "Canada",
+    "age_band": "65+",
+    "satisfaction": 3,
+    "would_recommend": false,
+    "comment": "I would like an export to spreadsheets."
+  },
+  {
+    "respondent": 5267,
+    "submitted": "2025-03-13",
+    "country": "France",
+    "age_band": "18-24",
+    "satisfaction": 4,
+    "would_recommend": true,
+    "comment": "Great, no complaints."
+  },
+  {
+    "respondent": 5268,
+    "submitted": "2025-04-08",
+    "country": "Mexico",
+    "age_band": "65+",
+    "satisfaction": 5,
+    "would_recommend": true,
+    "comment": null
+  },
+  {
+    "respondent": 5269,
+    "submitted": "2025-03-07",
+    "country": "India",
+    "age_band": "45-54",
+    "satisfaction": 4,
+    "would_recommend": true,
+    "comment": null
+  },
+  {
+    "respondent": 5270,
+    "submitted": "2025-03-05",
+    "country": "Vietnam",
+    "age_band": "35-44",
+    "satisfaction": 5,
+    "would_recommend": true,
+    "comment": null
+  },
+  {
+    "respondent": 5271,
+    "submitted": "2025-04-01",
+    "country": "Vietnam",
+    "age_band": "55-64",
+    "satisfaction": 4,
+    "would_recommend": false,
+    "comment": null
+  },
+  {
+    "respondent": 5272,
+    "submitted": "2025-04-20",
+    "country": "Philippines",
+    "age_band": "35-44",
+    "satisfaction": 4,
+    "would_recommend": true,
+    "comment": null
+  },
+  {
+    "respondent": 5273,
+    "submitted": "2025-04-29",
+    "country": "Kenya",
+    "age_band": "18-24",
+    "satisfaction": 3,
+    "would_recommend": false,
+    "comment": "Support answered within a day."
+  },
+  {
+    "respondent": 5274,
+    "submitted": "2025-03-26",
+    "country": "Mexico",
+    "age_band": "45-54",
+    "satisfaction": 1,
+    "would_recommend": true,
+    "comment": null
+  },
+  {
+    "respondent": 5275,
+    "submitted": "2025-03-13",
+    "country": "Spain",
+    "age_band": "45-54",
+    "satisfaction": 4,
+    "would_recommend": true,
+    "comment": null
+  },
+  {
+    "respondent": 5276,
+    "submitted": "2025-04-17",
+    "country": "Brazil",
+    "age_band": "55-64",
+    "satisfaction": 3,
+    "would_recommend": false,
+    "comment": null
+  },
+  {
+    "respondent": 5277,
+    "submitted": "2025-04-30",
+    "country": "Vietnam",
+    "age_band": "45-54",
+    "satisfaction": 5,
+    "would_recommend": true,
+    "comment": "Great, no complaints."
+  },
+  {
+    "respondent": 5278,
+    "submitted": "2025-03-11",
+    "country": "France",
+    "age_band": "55-64",
+    "satisfaction": 5,
+    "would_recommend": true,
+    "comment": "Too many emails."
+  },
+  {
+    "respondent": 5279,
+    "submitted": "2025-04-30",
+    "country": "Brazil",
+    "age_band": "18-24",
+    "satisfaction": 5,
+    "would_recommend": true,
+    "comment": null
+  },
+  {
+    "respondent": 5280,
+    "submitted": "2025-04-26",
+    "country": "Brazil",
+    "age_band": "55-64",
+    "satisfaction": 5,
+    "would_recommend": true,
+    "comment": null
+  },
+  {
+    "respondent": 5281,
+    "submitted": "2025-03-03",
+    "country": "Mexico",
+    "age_band": "18-24",
+    "satisfaction": 5,
+    "would_recommend": true,
+    "comment": null
+  },
+  {
+    "respondent": 5282,
+    "submitted": "2025-03-18",
+    "country": "Spain",
+    "age_band": "55-64",
+    "satisfaction": 5,
+    "would_recommend": true,
+    "comment": "Too many emails."
+  },
+  {
+    "respondent": 5283,
+    "submitted": "2025-04-18",
+    "country": "Japan",
+    "age_band": "35-44",
+    "satisfaction": 5,
+    "would_recommend": true,
+    "comment": null
+  },
+  {
+    "respondent": 5284,
+    "submitted": "2025-03-08",
+    "country": "Kenya",
+    "age_band": "18-24",
+    "satisfaction": 4,
+    "would_recommend": true,
+    "comment": null
+  },
+  {
+    "respondent": 5285,
+    "submitted": "2025-03-12",
+    "country": "Spain",
+    "age_band": "45-54",
+    "satisfaction": 4,
+    "would_recommend": true,
+    "comment": null
+  },
+  {
+    "respondent": 5286,
+    "submitted": "2025-04-15",
+    "country": "Philippines",
+    "age_band": "65+",
+    "satisfaction": 3,
+    "would_recommend": false,
+    "comment": "Support answered within a day."
+  },
+  {
+    "respondent": 5287,
+    "submitted": "2025-04-28",
+    "country": "Brazil",
+    "age_band": "18-24",
+    "satisfaction": 5,
+    "would_recommend": true,
+    "comment": null
+  },
+  {
+    "respondent": 5288,
+    "submitted": "2025-03-12",
+    "country": "Philippines",
+    "age_band": "18-24",
+    "satisfaction": 4,
+    "would_recommend": true,
+    "comment": null
+  },
+  {
+    "respondent": 5289,
+    "submitted": "2025-04-30",
+    "country": "Canada",
+    "age_band": "65+",
+    "satisfaction": 4,
+    "would_recommend": true,
+    "comment": null
+  },
+  {
+    "respondent": 5290,
+    "submitted": "2025-04-16",
+    "country": "Japan",
+    "age_band": "18-24",
+    "satisfaction": 5,
+    "would_recommend": true,
+    "comment": null
+  },
+  {
+    "respondent": 5291,
+    "submitted": "2025-03-22",
+    "country": "Brazil",
+    "age_band": "18-24",
+    "satisfaction": 4,
+    "would_recommend": false,
+    "comment": null
+  },
+  {
+    "respondent": 5292,
+    "submitted": "2025-03-30",
+    "country": "Philippines",
+    "age_band": "25-34",
+    "satisfaction": 4,
+    "would_recommend": true,
+    "comment": null
+  },
+  {
+    "respondent": 5293,
+    "submitted": "2025-04-05",
+    "country": "Spain",
+    "age_band": "25-34",
+    "satisfaction": 4,
+    "would_recommend": true,
+    "comment": "Too many emails."
+  },
+  {
+    "respondent": 5294,
+    "submitted": "2025-04-26",
+    "country": "Japan",
+    "age_band": "18-24",
+    "satisfaction": 4,
+    "would_recommend": true,
+    "comment": "Setup was quicker than I expected."
+  },
+  {
+    "respondent": 5295,
+    "submitted": "2025-03-14",
+    "country": "France",
+    "age_band": "65+",
+    "satisfaction": 2,
+    "would_recommend": true,
+    "comment": "I would like an export to spreadsheets."
+  },
+  {
+    "respondent": 5296,
+    "submitted": "2025-03-07",
+    "country": "France",
+    "age_band": "18-24",
+    "satisfaction": 4,
+    "would_recommend": true,
+    "comment": null
+  },
+  {
+    "respondent": 5297,
+    "submitted": "2025-04-22",
+    "country": "France",
+    "age_band": "35-44",
+    "satisfaction": 4,
+    "would_recommend": true,
+    "comment": null
+  },
+  {
+    "respondent": 5298,
+    "submitted": "2025-04-24",
+    "country": "India",
+    "age_band": "35-44",
+    "satisfaction": 1,
+    "would_recommend": true,
+    "comment": null
+  },
+  {
+    "respondent": 5299,
+    "submitted": "2025-04-26",
+    "country": "Vietnam",
+    "age_band": "55-64",
+    "satisfaction": 5,
+    "would_recommend": true,
+    "comment": null
+  },
+  {
+    "respondent": 5300,
+    "submitted": "2025-04-14",
+    "country": "Canada",
+    "age_band": "45-54",
+    "satisfaction": 4,
+    "would_recommend": true,
+    "comment": "Too many emails."
+  },
+  {
+    "respondent": 5301,
+    "submitted": "2025-04-19",
+    "country": "Brazil",
+    "age_band": "25-34",
+    "satisfaction": 4,
+    "would_recommend": true,
+    "comment": "Setup was quicker than I expected."
+  },
+  {
+    "respondent": 5302,
+    "submitted": "2025-04-19",
+    "country": "Kenya",
+    "age_band": "55-64",
+    "satisfaction": 4,
+    "would_recommend": true,
+    "comment": null
+  },
+  {
+    "respondent": 5303,
+    "submitted": "2025-04-22",
+    "country": "Philippines",
+    "age_band": "18-24",
+    "satisfaction": 4,
+    "would_recommend": true,
+    "comment": null
+  },
+  {
+    "respondent": 5304,
+    "submitted": "2025-03-12",
+    "country": "Spain",
+    "age_band": "35-44",
+    "satisfaction": 4,
+    "would_recommend": true,
+    "comment": null
+  },
+  {
+    "respondent": 5305,
+    "submitted": "2025-04-21",
+    "country": "Kenya",
+    "age_band": "25-34",
+    "satisfaction": 5,
+    "would_recommend": true,
+    "comment": "Setup was quicker than I expected."
+  },
+  {
+    "respondent": 5306,
+    "submitted": "2025-04-15",
+    "country": "Japan",
+    "age_band": "55-64",
+    "satisfaction": 3,
+    "would_recommend": false,
+    "comment": null
+  },
+  {
+    "respondent": 5307,
+    "submitted": "2025-04-24",
+    "country": "Mexico",
+    "age_band": "55-64",
+    "satisfaction": 3,
+    "would_recommend": true,
+    "comment": null
+  },
+  {
+    "respondent": 5308,
+    "submitted": "2025-03-02",
+    "country": "Canada",
+    "age_band": "65+",
+    "satisfaction": 2,
+    "would_recommend": false,
+    "comment": null
+  },
+  {
+    "respondent": 5309,
+    "submitted": "2025-03-02",
+    "country": "Brazil",
+    "age_band": "65+",
+    "satisfaction": 1,
+    "would_recommend": false,
+    "comment": "Works well on my phone."
+  },
+  {
+    "respondent": 5310,
+    "submitted": "2025-03-17",
+    "country": "France",
+    "age_band": "18-24",
+    "satisfaction": 4,
+    "would_recommend": true,
+    "comment": null
+  },
+  {
+    "respondent": 5311,
+    "submitted": "2025-04-21",
+    "country": "Brazil",
+    "age_band": "35-44",
+    "satisfaction": 3,
+    "would_recommend": false,
+    "comment": null
+  },
+  {
+    "respondent": 5312,
+    "submitted": "2025-03-22",
+    "country": "Spain",
+    "age_band": "18-24",
+    "satisfaction": 5,
+    "would_recommend": true,
+    "comment": null
+  },
+  {
+    "respondent": 5313,
+    "submitted": "2025-03-03",
+    "country": "Spain",
+    "age_band": "18-24",
+    "satisfaction": 5,
+    "would_recommend": true,
+    "comment": null
+  },
+  {
+    "respondent": 5314,
+    "submitted": "2025-03-11",
+    "country": "Mexico",
+    "satisfaction": 1,
+    "would_recommend": false,
+    "comment": null
+  },
+  {
+    "respondent": 5315,
+    "submitted": "2025-03-12",
+    "country": "India",
+    "age_band": "45-54",
+    "satisfaction": 4,
+    "would_recommend": true,
+    "comment": null
+  },
+  {
+    "respondent": 5316,
+    "submitted": "2025-04-26",
+    "country": "Spain",
+    "age_band": "25-34",
+    "satisfaction": 4,
+    "would_recommend": true,
+    "comment": null
+  },
+  {
+    "respondent": 5317,
+    "submitted": "2025-04-24",
+    "country": "Canada",
+    "age_band": "45-54",
+    "satisfaction": 4,
+    "would_recommend": true,
+    "comment": "Works well on my phone."
+  },
+  {
+    "respondent": 5318,
+    "submitted": "2025-04-08",
+    "country": "Brazil",
+    "age_band": "35-44",
+    "satisfaction": 5,
+    "would_recommend": true,
+    "comment": null
+  },
+  {
+    "respondent": 5319,
+    "submitted": "2025-04-19",
+    "country": "Kenya",
+    "age_band": "18-24",
+    "satisfaction": 5,
+    "would_recommend": true,
+    "comment": null
+  },
+  {
+    "respondent": 5320,
+    "submitted": "2025-04-29",
+    "country": "Japan",
+    "age_band": "18-24",
+    "satisfaction": 3,
+    "would_recommend": true,
+    "comment": null
+  },
+  {
+    "respondent": 5321,
+    "submitted": "2025-04-27",
+    "country": "Philippines",
+    "age_band": "18-24",
+    "satisfaction": 5,
+    "would_recommend": true,
+    "comment": null
+  },
+  {
+    "respondent": 5322,
+    "submitted": "2025-04-30",
+    "country": "Vietnam",
+    "age_band": "55-64",
+    "satisfaction": 3,
+    "would_recommend": false,
+    "comment": "I would like an export to spreadsheets."
+  },
+  {
+    "respondent": 5323,
+    "submitted": "2025-04-11",
+    "country": "Canada",
+    "age_band": "35-44",
+    "satisfaction": 3,
+    "would_recommend": false,
+    "comment": "Support answered within a day."
+  },
+  {
+    "respondent": 5324,
+    "submitted": "2025-03-31",
+    "country": "Kenya",
+    "age_band": "45-54",
+    "satisfaction": 4,
+    "would_recommend": true,
+    "comment": "I would like an export to spreadsheets."
+  },
+  {
+    "respondent": 5325,
+    "submitted": "2025-03-07",
+    "country": "Kenya",
+    "age_band": "45-54",
+    "satisfaction": 1,
+    "would_recommend": false,
+    "comment": "Too many emails."
+  },
+  {
+    "respondent": 5326,
+    "submitted": "2025-03-08",
+    "country": "India",
+    "age_band": "25-34",
+    "satisfaction": 4,
+    "would_recommend": false,
+    "comment": null
+  },
+  {
+    "respondent": 5327,
+    "submitted": "2025-04-14",
+    "country": "Canada",
+    "age_band": "25-34",
+    "satisfaction": 4,
+    "would_recommend": true,
+    "comment": null
+  },
+  {
+    "respondent": 5328,
+    "submitted": "2025-04-19",
+    "country": "India",
+    "age_band": "45-54",
+    "satisfaction": 1,
+    "would_recommend": false,
+    "comment": null
+  },
+  {
+    "respondent": 5329,
+    "submitted": "2025-04-20",
+    "country": "Mexico",
+    "age_band": "25-34",
+    "satisfaction": 4,
+    "would_recommend": true,
+    "comment": null
+  },
+  {
+    "respondent": 5330,
+    "submitted": "2025-03-27",
+    "country": "India",
+    "age_band": "45-54",
+    "satisfaction": 3,
+    "would_recommend": true,
+    "comment": "Pricing page was confusing."
+  },
+  {
+    "respondent": 5331,
+    "submitted": "2025-04-23",
+    "country": "Mexico",
+    "age_band": "45-54",
+    "satisfaction": 5,
+    "would_recommend": true,
+    "comment": "Pricing page was confusing."
+  },
+  {
+    "respondent": 5332,
+    "submitted": "2025-03-07",
+    "country": "Mexico",
+    "age_band": "35-44",
+    "satisfaction": 5,
+    "would_recommend": true,
+    "comment": "I would like an export to spreadsheets."
+  },
+  {
+    "respondent": 5333,
+    "submitted": "2025-04-27",
+    "country": "Kenya",
+    "age_band": "45-54",
+    "satisfaction": 3,
+    "would_recommend": false,
+    "comment": null
+  },
+  {
+    "respondent": 5334,
+    "submitted": "2025-04-30",
+    "country": "Mexico",
+    "age_band": "18-24",
+    "satisfaction": 3,
+    "would_recommend": false,
+    "comment": "I would like an export to spreadsheets."
+  },
+  {
+    "respondent": 5335,
+    "submitted": "2025-03-05",
+    "country": "Spain",
+    "age_band": "35-44",
+    "satisfaction": 5,
+    "would_recommend": false,
+    "comment": null
+  },
+  {
+    "respondent": 5336,
+    "submitted": "2025-03-21",
+    "country": "Mexico",
+    "age_band": "35-44",
+    "satisfaction": 3,
+    "would_recommend": true,
+    "comment": null
+  },
+  {
+    "respondent": 5337,
+    "submitted": "2025-03-14",
+    "country": "Brazil",
+    "age_band": "45-54",
+    "satisfaction": 5,
+    "would_recommend": true,
+    "comment": null
+  },
+  {
+    "respondent": 5338,
+    "submitted": "2025-03-19",
+    "country": "Philippines",
+    "age_band": "55-64",
+    "satisfaction": 5,
+    "would_recommend": false,
+    "comment": "I would like an export to spreadsheets."
+  },
+  {
+    "respondent": 5339,
+    "submitted": "2025-03-01",
+    "country": "Spain",
+    "age_band": "55-64",
+    "satisfaction": 4,
+    "would_recommend": true,
+    "comment": null
+  },
+  {
+    "respondent": 5340,
+    "submitted": "2025-03-19",
+    "country": "Vietnam",
+    "age_band": "25-34",
+    "satisfaction": 3,
+    "would_recommend": false,
+    "comment": "Too many emails."
+  },
+  {
+    "respondent": 5341,
+    "submitted": "2025-04-07",
+    "country": "Philippines",
+    "age_band": "55-64",
+    "satisfaction": 4,
+    "would_recommend": true,
+    "comment": null
+  },
+  {
+    "respondent": 5342,
+    "submitted": "2025-03-06",
+    "country": "Canada",
+    "age_band": "45-54",
+    "satisfaction": 3,
+    "would_recommend": false,
+    "comment": null
+  },
+  {
+    "respondent": 5343,
+    "submitted": "2025-03-05",
+    "country": "Brazil",
+    "age_band": "25-34",
+    "satisfaction": 5,
+    "would_recommend": true,
+    "comment": null
+  },
+  {
+    "respondent": 5344,
+    "submitted": "2025-03-30",
+    "country": "Spain",
+    "age_band": "25-34",
+    "satisfaction": 5,
+    "would_recommend": true,
+    "comment": "I would like an export to spreadsheets."
+  },
+  {
+    "respondent": 5345,
+    "submitted": "2025-04-11",
+    "country": "Kenya",
+    "age_band": "45-54",
+    "satisfaction": 2,
+    "would_recommend": false,
+    "comment": null
+  },
+  {
+    "respondent": 5346,
+    "submitted": "2025-04-10",
+    "country": "India",
+    "age_band": "65+",
+    "satisfaction": 3,
+    "would_recommend": false,
+    "comment": null
+  },
+  {
+    "respondent": 5347,
+    "submitted": "2025-04-03",
+    "country": "France",
+    "age_band": "18-24",
+    "satisfaction": 5,
+    "would_recommend": true,
+    "comment": "The monthly report is hard to find."
+  },
+  {
+    "respondent": 5348,
+    "submitted": "2025-04-08",
+    "country": "Japan",
+    "age_band": "25-34",
+    "satisfaction": 4,
+    "would_recommend": false,
+    "comment": null
+  },
+  {
+    "respondent": 5349,
+    "submitted": "2025-03-25",
+    "country": "Mexico",
+    "age_band": "65+",
+    "satisfaction": 4,
+    "would_recommend": true,
+    "comment": null
+  },
+  {
+    "respondent": 5350,
+    "submitted": "2025-04-10",
+    "country": "India",
+    "age_band": "65+",
+    "satisfaction": 1,
+    "would_recommend": false,
+    "comment": null
+  },
+  {
+    "respondent": 5351,
+    "submitted": "2025-03-22",
+    "country": "Japan",
+    "age_band": "25-34",
+    "satisfaction": 5,
+    "would_recommend": true,
+    "comment": "The monthly report is hard to find."
+  },
+  {
+    "respondent": 5352,
+    "submitted": "2025-03-07",
+    "country": "Mexico",
+    "age_band": "65+",
+    "satisfaction": 4,
+    "would_recommend": true,
+    "comment": "Setup was quicker than I expected."
+  },
+  {
+    "respondent": 5353,
+    "submitted": "2025-03-01",
+    "country": "Japan",
+    "age_band": "45-54",
+    "satisfaction": 1,
+    "would_recommend": true,
+    "comment": null
+  },
+  {
+    "respondent": 5354,
+    "submitted": "2025-04-12",
+    "country": "Mexico",
+    "age_band": "45-54",
+    "satisfaction": 4,
+    "would_recommend": true,
+    "comment": "Great, no complaints."
+  },
+  {
+    "respondent": 5355,
+    "submitted": "2025-04-14",
+    "country": "Brazil",
+    "age_band": "65+",
+    "satisfaction": 4,
+    "would_recommend": true,
+    "comment": null
+  },
+  {
+    "respondent": 5356,
+    "submitted": "2025-04-01",
+    "country": "France",
+    "age_band": "55-64",
+    "satisfaction": 2,
+    "would_recommend": false,
+    "comment": null
+  },
+  {
+    "respondent": 5357,
+    "submitted": "2025-03-22",
+    "country": "Philippines",
+    "age_band": "45-54",
+    "satisfaction": 2,
+    "would_recommend": false,
+    "comment": null
+  },
+  {
+    "respondent": 5358,
+    "submitted": "2025-04-11",
+    "country": "Brazil",
+    "age_band": "18-24",
+    "satisfaction": 5,
+    "would_recommend": true,
+    "comment": null
+  },
+  {
+    "respondent": 5359,
+    "submitted": "2025-03-18",
+    "country": "Japan",
+    "age_band": "18-24",
+    "satisfaction": 4,
+    "would_recommend": false,
+    "comment": "The monthly report is hard to find."
+  },
+  {
+    "respondent": 5360,
+    "submitted": "2025-03-17",
+    "country": "Philippines",
+    "age_band": "25-34",
+    "satisfaction": 3,
+    "would_recommend": false,
+    "comment": null
+  },
+  {
+    "respondent": 5361,
+    "submitted": "2025-03-16",
+    "country": "Philippines",
+    "age_band": "45-54",
+    "satisfaction": 5,
+    "would_recommend": true,
+    "comment": null
+  },
+  {
+    "respondent": 5362,
+    "submitted": "2025-04-06",
+    "country": "Canada",
+    "satisfaction": 4,
+    "would_recommend": true,
+    "comment": null
+  },
+  {
+    "respondent": 5363,
+    "submitted": "2025-03-10",
+    "country": "Canada",
+    "age_band": "65+",
+    "satisfaction": 1,
+    "would_recommend": false,
+    "comment": "Great, no complaints."
+  },
+  {
+    "respondent": 5364,
+    "submitted": "2025-04-13",
+    "country": "Vietnam",
+    "age_band": "65+",
+    "satisfaction": 5,
+    "would_recommend": true,
+    "comment": "Too many emails."
+  },
+  {
+    "respondent": 5365,
+    "submitted": "2025-04-05",
+    "country": "France",
+    "age_band": "25-34",
+    "satisfaction": 4,
+    "would_recommend": true,
+    "comment": null
+  },
+  {
+    "respondent": 5366,
+    "submitted": "2025-04-01",
+    "country": "Japan",
+    "age_band": "25-34",
+    "satisfaction": 4,
+    "would_recommend": true,
+    "comment": null
+  },
+  {
+    "respondent": 5367,
+    "submitted": "2025-04-20",
+    "country": "Spain",
+    "age_band": "35-44",
+    "satisfaction": 4,
+    "would_recommend": true,
+    "comment": null
+  },
+  {
+    "respondent": 5368,
+    "submitted": "2025-04-29",
+    "country": "Brazil",
+    "age_band": "45-54",
+    "satisfaction": 5,
+    "would_recommend": true,
+    "comment": "The monthly report is hard to find."
+  },
+  {
+    "respondent": 5369,
+    "submitted": "2025-03-25",
+    "country": "Kenya",
+    "age_band": "18-24",
+    "satisfaction": 2,
+    "would_recommend": true,
+    "comment": null
+  },
+  {
+    "respondent": 5370,
+    "submitted": "2025-04-25",
+    "country": "Mexico",
+    "age_band": "18-24",
+    "satisfaction": 1,
+    "would_recommend": true,
+    "comment": null
+  },
+  {
+    "respondent": 5371,
+    "submitted": "2025-04-30",
+    "country": "Canada",
+    "age_band": "35-44",
+    "satisfaction": 4,
+    "would_recommend": true,
+    "comment": null
+  },
+  {
+    "respondent": 5372,
+    "submitted": "2025-03-13",
+    "country": "Canada",
+    "age_band": "35-44",
+    "satisfaction": 4,
+    "would_recommend": true,
+    "comment": "Support answered within a day."
+  },
+  {
+    "respondent": 5373,
+    "submitted": "2025-04-08",
+    "country": "Canada",
+    "age_band": "55-64",
+    "satisfaction": 5,
+    "would_recommend": false,
+    "comment": null
+  },
+  {
+    "respondent": 5374,
+    "submitted": "2025-04-19",
+    "country": "Brazil",
+    "age_band": "45-54",
+    "satisfaction": 5,
+    "would_recommend": true,
+    "comment": null
+  },
+  {
+    "respondent": 5375,
+    "submitted": "2025-03-02",
+    "country": "Kenya",
+    "age_band": "35-44",
+    "satisfaction": 3,
+    "would_recommend": false,
+    "comment": "Great, no complaints."
+  },
+  {
+    "respondent": 5376,
+    "submitted": "2025-04-11",
+    "country": "Japan",
+    "age_band": "35-44",
+    "satisfaction": 1,
+    "would_recommend": true,
+    "comment": null
+  },
+  {
+    "respondent": 5377,
+    "submitted": "2025-04-21",
+    "country": "Philippines",
+    "age_band": "45-54",
+    "satisfaction": 4,
+    "would_recommend": true,
+    "comment": null
+  },
+  {
+    "respondent": 5378,
+    "submitted": "2025-04-26",
+    "country": "Spain",
+    "age_band": "35-44",
+    "satisfaction": 5,
+    "would_recommend": true,
+    "comment": null
+  },
+  {
+    "respondent": 5379,
+    "submitted": "2025-04-07",
+    "country": "Canada",
+    "age_band": "25-34",
+    "satisfaction": 5,
+    "would_recommend": true,
+    "comment": null
+  },
+  {
+    "respondent": 5380,
+    "submitted": "2025-03-16",
+    "country": "Japan",
+    "age_band": "25-34",
+    "satisfaction": 3,
+    "would_recommend": false,
+    "comment": null
+  },
+  {
+    "respondent": 5381,
+    "submitted": "2025-03-27",
+    "country": "Japan",
+    "age_band": "55-64",
+    "satisfaction": 3,
+    "would_recommend": false,
+    "comment": "Great, no complaints."
+  },
+  {
+    "respondent": 5382,
+    "submitted": "2025-03-07",
+    "country": "Philippines",
+    "age_band": "18-24",
+    "satisfaction": 4,
+    "would_recommend": false,
+    "comment": "Works well on my phone."
+  },
+  {
+    "respondent": 5383,
+    "submitted": "2025-04-26",
+    "country": "Philippines",
+    "age_band": "55-64",
+    "satisfaction": 5,
+    "would_recommend": true,
+    "comment": null
+  },
+  {
+    "respondent": 5384,
+    "submitted": "2025-03-07",
+    "country": "Vietnam",
+    "age_band": "45-54",
+    "satisfaction": 1,
+    "would_recommend": false,
+    "comment": null
+  },
+  {
+    "respondent": 5385,
+    "submitted": "2025-04-08",
+    "country": "Kenya",
+    "age_band": "65+",
+    "satisfaction": 4,
+    "would_recommend": true,
+    "comment": null
+  },
+  {
+    "respondent": 5386,
+    "submitted": "2025-03-13",
+    "country": "Kenya",
+    "age_band": "45-54",
+    "satisfaction": 4,
+    "would_recommend": true,
+    "comment": null
+  },
+  {
+    "respondent": 5387,
+    "submitted": "2025-03-30",
+    "country": "Spain",
+    "age_band": "45-54",
+    "satisfaction": 4,
+    "would_recommend": true,
+    "comment": "The monthly report is hard to find."
+  },
+  {
+    "respondent": 5388,
+    "submitted": "2025-04-19",
+    "country": "Mexico",
+    "age_band": "55-64",
+    "satisfaction": 4,
+    "would_recommend": true,
+    "comment": "Setup was quicker than I expected."
+  },
+  {
+    "respondent": 5389,
+    "submitted": "2025-03-15",
+    "country": "Canada",
+    "age_band": "55-64",
+    "satisfaction": 5,
+    "would_recommend": true,
+    "comment": "Great, no complaints."
+  },
+  {
+    "respondent": 5390,
+    "submitted": "2025-04-01",
+    "country": "Spain",
+    "age_band": "35-44",
+    "satisfaction": 5,
+    "would_recommend": true,
+    "comment": null
+  },
+  {
+    "respondent": 5391,
+    "submitted": "2025-03-26",
+    "country": "Philippines",
+    "age_band": "25-34",
+    "satisfaction": 4,
+    "would_recommend": true,
+    "comment": "Support answered within a day."
+  },
+  {
+    "respondent": 5392,
+    "submitted": "2025-03-04",
+    "country": "Mexico",
+    "age_band": "35-44",
+    "satisfaction": 3,
+    "would_recommend": false,
+    "comment": "I would like an export to spreadsheets."
+  },
+  {
+    "respondent": 5393,
+    "submitted": "2025-04-19",
+    "country": "India",
+    "age_band": "55-64",
+    "satisfaction": 5,
+    "would_recommend": true,
+    "comment": null
+  },
+  {
+    "respondent": 5394,
+    "submitted": "2025-04-19",
+    "country": "Spain",
+    "age_band": "65+",
+    "satisfaction": 4,
+    "would_recommend": true,
+    "comment": null
+  },
+  {
+    "respondent": 5395,
+    "submitted": "2025-04-12",
+    "country": "India",
+    "age_band": "25-34",
+    "satisfaction": 2,
+    "would_recommend": false,
+    "comment": null
+  },
+  {
+    "respondent": 5396,
+    "submitted": "2025-03-28",
+    "country": "Mexico",
+    "age_band": "25-34",
+    "satisfaction": 3,
+    "would_recommend": true,
+    "comment": "Too many emails."
+  },
+  {
+    "respondent": 5397,
+    "submitted": "2025-03-18",
+    "country": "Brazil",
+    "age_band": "55-64",
+    "satisfaction": 3,
+    "would_recommend": false,
+    "comment": "I would like an export to spreadsheets."
+  },
+  {
+    "respondent": 5398,
+    "submitted": "2025-03-25",
+    "country": "India",
+    "age_band": "65+",
+    "satisfaction": 4,
+    "would_recommend": true,
+    "comment": null
+  },
+  {
+    "respondent": 5399,
+    "submitted": "2025-04-29",
+    "country": "Brazil",
+    "age_band": "55-64",
+    "satisfaction": 4,
+    "would_recommend": false,
+    "comment": "The monthly report is hard to find."
+  },
+  {
+    "respondent": 5400,
+    "submitted": "2025-03-06",
+    "country": "India",
+    "age_band": "45-54",
+    "satisfaction": 4,
+    "would_recommend": false,
+    "comment": null
+  }
+]
