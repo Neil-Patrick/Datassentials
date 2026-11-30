@@ -1,0 +1,428 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-11-30T19:00:51.302Z",
+  "title": "Design System: Datassentials",
+  "extensions": {
+    "colorMeta": {
+      "spec-ink-blue": {
+        "role": "primary",
+        "displayName": "Spec Ink Blue",
+        "canonical": "oklch(43.9% 0.137 258.9)",
+        "darkValue": "#8ab4f2",
+        "tonalRamp": [
+          "#060b14",
+          "#132540",
+          "#204174",
+          "#2d5fac",
+          "#4e82d2",
+          "#81a6e1",
+          "#b3cbee",
+          "#e6effd"
+        ]
+      },
+      "cover-yellow": {
+        "role": "secondary",
+        "displayName": "Cover Yellow",
+        "canonical": "oklch(83.7% 0.168 91.3)",
+        "darkValue": "#e0b40f",
+        "tonalRamp": [
+          "#0f0b01",
+          "#312300",
+          "#593d00",
+          "#845900",
+          "#a77b00",
+          "#c0a245",
+          "#dac896",
+          "#f5eedc"
+        ]
+      },
+      "cover-ink": {
+        "role": "secondary",
+        "displayName": "Cover Ink",
+        "canonical": "oklch(23.4% 0.015 119.0)",
+        "darkValue": "#16180f",
+        "tonalRamp": [
+          "#0b0b0a",
+          "#252522",
+          "#41433d",
+          "#606359",
+          "#81847a",
+          "#a4a69f",
+          "#c8cac5",
+          "#eeefed"
+        ]
+      },
+      "pass-green": {
+        "role": "tertiary",
+        "displayName": "Pass Green",
+        "canonical": "oklch(46.8% 0.114 143.5)",
+        "darkValue": "#86c97f",
+        "tonalRamp": [
+          "#070d07",
+          "#162b16",
+          "#254d25",
+          "#357134",
+          "#579355",
+          "#87b285",
+          "#b8d2b6",
+          "#e8f2e7"
+        ]
+      },
+      "warn-amber": {
+        "role": "tertiary",
+        "displayName": "Warn Amber",
+        "canonical": "oklch(49.4% 0.109 66.9)",
+        "darkValue": "#e8b04a",
+        "tonalRamp": [
+          "#100a05",
+          "#34200b",
+          "#5d390c",
+          "#895304",
+          "#ad7433",
+          "#c69c71",
+          "#dec4ab",
+          "#f6ede3"
+        ]
+      },
+      "fail-red": {
+        "role": "tertiary",
+        "displayName": "Fail Red",
+        "canonical": "oklch(49.9% 0.172 29.4)",
+        "darkValue": "#f28b82",
+        "tonalRamp": [
+          "#150705",
+          "#41150f",
+          "#752018",
+          "#ad2a1f",
+          "#d45142",
+          "#e68778",
+          "#f4b8af",
+          "#ffe9e5"
+        ]
+      },
+      "graphite": {
+        "role": "neutral",
+        "displayName": "Graphite",
+        "canonical": "oklch(25.3% 0.017 127.1)",
+        "darkValue": "#e6e9dc",
+        "tonalRamp": [
+          "#0b0b0a",
+          "#242622",
+          "#40433c",
+          "#5e6359",
+          "#7f847a",
+          "#a3a79e",
+          "#c8cac5",
+          "#eeefed"
+        ]
+      },
+      "pencil-gray": {
+        "role": "neutral",
+        "displayName": "Pencil Gray",
+        "canonical": "oklch(46.0% 0.028 125.7)",
+        "darkValue": "#a9b09b",
+        "tonalRamp": [
+          "#0b0b0a",
+          "#242620",
+          "#3f4439",
+          "#5d6453",
+          "#7e8674",
+          "#a2a79a",
+          "#c7cbc3",
+          "#eeefec"
+        ]
+      },
+      "grid-paper": {
+        "role": "neutral",
+        "displayName": "Grid Paper",
+        "canonical": "oklch(95.3% 0.015 119.1)",
+        "darkValue": "#161a12",
+        "tonalRamp": [
+          "#0b0b0a",
+          "#252522",
+          "#41433d",
+          "#606359",
+          "#81847a",
+          "#a4a69f",
+          "#c8cac5",
+          "#eeefed"
+        ]
+      },
+      "sheet": {
+        "role": "neutral",
+        "displayName": "Sheet",
+        "canonical": "oklch(98.9% 0.007 115.7)",
+        "darkValue": "#1f241a",
+        "tonalRamp": [
+          "#0b0b0b",
+          "#252524",
+          "#424240",
+          "#61625e",
+          "#82837e",
+          "#a5a5a2",
+          "#c9c9c7",
+          "#eeeeee"
+        ]
+      },
+      "inset-paper": {
+        "role": "neutral",
+        "displayName": "Inset Paper",
+        "canonical": "oklch(96.9% 0.013 115.8)",
+        "darkValue": "#1b2016",
+        "tonalRamp": [
+          "#0b0b0a",
+          "#252522",
+          "#42433d",
+          "#61625a",
+          "#82837b",
+          "#a4a69f",
+          "#c9cac6",
+          "#eeefed"
+        ]
+      },
+      "value-chip": {
+        "role": "neutral",
+        "displayName": "Value Chip",
+        "canonical": "oklch(95.3% 0.015 119.1)",
+        "darkValue": "#2a3022",
+        "tonalRamp": [
+          "#0b0b0a",
+          "#252522",
+          "#41433d",
+          "#606359",
+          "#81847a",
+          "#a4a69f",
+          "#c8cac5",
+          "#eeefed"
+        ]
+      },
+      "verdict-tint": {
+        "role": "neutral",
+        "displayName": "Verdict Tint",
+        "canonical": "oklch(97.3% 0.035 91.1)",
+        "darkValue": "#2a2614",
+        "tonalRamp": [
+          "#0c0b09",
+          "#28251d",
+          "#474233",
+          "#68614b",
+          "#8a826b",
+          "#aba594",
+          "#ccc9bf",
+          "#f0eeea"
+        ]
+      },
+      "hairline": {
+        "role": "neutral",
+        "displayName": "Hairline",
+        "canonical": "oklch(84.4% 0.028 120.6)",
+        "darkValue": "#3a4232",
+        "tonalRamp": [
+          "#0b0b09",
+          "#242620",
+          "#404438",
+          "#5f6452",
+          "#808573",
+          "#a3a79a",
+          "#c8cac2",
+          "#eeefec"
+        ]
+      },
+      "strong-rule": {
+        "role": "neutral",
+        "displayName": "Strong Rule",
+        "canonical": "oklch(60.6% 0.034 125.5)",
+        "darkValue": "#6b745d",
+        "tonalRamp": [
+          "#0b0c09",
+          "#23261f",
+          "#3f4437",
+          "#5d6550",
+          "#7d8671",
+          "#a1a898",
+          "#c7cbc1",
+          "#edefeb"
+        ]
+      },
+      "grid-line": {
+        "role": "neutral",
+        "displayName": "Grid Line",
+        "canonical": "rgb(60 90 40 / 0.07)",
+        "darkValue": "rgb(200 220 170 / 0.05)"
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "The verdict word inside the verdict box."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Product name on the cover band."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Sheet headings."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Labels (600), entries, status lines and values; tabular figures."
+      },
+      "hint": {
+        "displayName": "Hint",
+        "purpose": "Hints, descriptions and legend, in Pencil Gray."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Table column heads and summary labels: tracked uppercase, Pencil Gray."
+      },
+      "ruling": {
+        "displayName": "Ruling",
+        "purpose": "Form group headings: tracked uppercase Graphite over a 2px rule."
+      },
+      "data": {
+        "displayName": "Data",
+        "purpose": "Values copied from the dataset, on a Value Chip."
+      }
+    },
+    "shadows": [],
+    "motion": [
+      {
+        "name": "none",
+        "value": "none",
+        "purpose": "No authored motion; transitions and animations are cancelled under prefers-reduced-motion."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "sm",
+        "value": "40rem",
+        "purpose": "Wider sheet padding; check entries become four-column rows."
+      },
+      {
+        "name": "lg",
+        "value": "64rem",
+        "purpose": "Two-column 5:7 layout once a dataset is loaded."
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Cover Band",
+      "kind": "nav",
+      "refersTo": "cover-band",
+      "description": "Full-width yellow cover with the product name and privacy line over a heavy rule.",
+      "html": "<header class=\"ds-band\"><strong class=\"ds-band-name\">Datassentials</strong><span class=\"ds-band-privacy\"><svg viewBox=\"0 0 24 24\" width=\"20\" height=\"20\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><rect x=\"5\" y=\"11\" width=\"14\" height=\"10\" rx=\"2\"/><path d=\"M8 11V8a4 4 0 0 1 8 0v3\"/></svg>Your file stays on this device. Nothing is uploaded or saved.</span></header>",
+      "css": ".ds-band { display:flex; flex-wrap:wrap; align-items:baseline; gap:4px 20px; padding:16px; background:var(--color-band, #f2c414); color:var(--color-band-ink, #1d1f17); border-bottom:4px solid var(--color-band-rule, #1d1f17); font-family:system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; } .ds-band-name { font-size:1.5rem; font-weight:700; } .ds-band-privacy { display:inline-flex; align-items:center; gap:8px; } .ds-band-privacy svg { width:16px; height:16px; }"
+    },
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "The one main action in a sheet: Choose file before a load, Check fit after.",
+      "html": "<button class=\"ds-btn-primary\" type=\"button\">Check fit</button>",
+      "css": ".ds-btn-primary { min-height:44px; padding:8px 16px; border:2px solid var(--color-accent, #1d1f17); border-radius:4px; background:var(--color-accent, #1d1f17); color:var(--color-on-accent, #f2c414); font:600 1rem/1.5 system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; cursor:pointer; } .ds-btn-primary:focus-visible { outline:2px solid var(--color-focus, #1c4f9c); outline-offset:2px; }"
+    },
+    {
+      "name": "Secondary Button",
+      "kind": "button",
+      "refersTo": "button-secondary",
+      "description": "Every other action, outlined in graphite; downloads carry an icon.",
+      "html": "<button class=\"ds-btn-secondary\" type=\"button\"><svg viewBox=\"0 0 24 24\" width=\"20\" height=\"20\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 20h14\"/></svg>Download Markdown</button>",
+      "css": ".ds-btn-secondary { display:inline-flex; align-items:center; gap:8px; min-height:44px; padding:8px 16px; border:2px solid var(--color-ink, #20241b); border-radius:4px; background:var(--color-surface, #fbfcf7); color:var(--color-ink, #20241b); font:600 1rem/1.5 system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; cursor:pointer; } .ds-btn-secondary:focus-visible { outline:2px solid var(--color-focus, #1c4f9c); outline-offset:2px; } .ds-btn-secondary:disabled { opacity:.6; }"
+    },
+    {
+      "name": "Field",
+      "kind": "input",
+      "refersTo": "field",
+      "description": "Text input whose typed value is the user's spec, so it is written in blue ink.",
+      "html": "<label class=\"ds-field-label\">Minimum number of rows<input class=\"ds-field\" value=\"10000\"></label>",
+      "css": ".ds-field-label { display:flex; flex-direction:column; gap:4px; font:600 1rem/1.5 system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; color:var(--color-ink, #20241b); } .ds-field { min-height:44px; padding:8px 12px; border:1px solid var(--color-rule-strong, #7d8670); border-radius:4px; background:var(--color-surface, #fbfcf7); color:var(--color-req, #1c4f9c); font:inherit; } .ds-field:focus-visible { outline:2px solid var(--color-focus, #1c4f9c); outline-offset:2px; } .ds-field[aria-invalid=true] { border:2px solid var(--color-fail, #b02a1f); }"
+    },
+    {
+      "name": "Ruling",
+      "kind": "custom",
+      "refersTo": "ruling",
+      "description": "Form group heading: tracked caps over a heavy graphite rule.",
+      "html": "<div class=\"ds-ruling\">Missing values</div>",
+      "css": ".ds-ruling { padding-bottom:4px; border-bottom:2px solid var(--color-ink, #20241b); color:var(--color-ink, #20241b); font:700 0.875rem/1.43 system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; letter-spacing:0.12em; text-transform:uppercase; }"
+    },
+    {
+      "name": "Verdict Box",
+      "kind": "card",
+      "refersTo": "verdict",
+      "description": "Boxed verdict with status icon, count summary, next step, and a decorative stamp.",
+      "html": "<div class=\"ds-verdict\"><svg class=\"ds-verdict-icon\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"12\" r=\"10\"/><path d=\"m8.5 8.5 7 7\"/><path d=\"m15.5 8.5-7 7\"/></svg><div class=\"ds-verdict-text\"><p class=\"ds-verdict-word\">Does not fit</p><p>1 passed, 1 warning, 2 failed</p><p class=\"ds-verdict-next\">Fix the 2 failed checks below before using this dataset.</p></div><span class=\"ds-stamp\" aria-hidden=\"true\">Rejected</span></div>",
+      "css": ".ds-verdict { display:flex; flex-wrap:wrap; align-items:flex-start; gap:12px 16px; padding:16px; border:2px solid var(--color-ink, #20241b); border-radius:4px; background:var(--color-verdict, #fff6dc); color:var(--color-ink, #20241b); font:400 1rem/1.5 system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; } .ds-verdict p { margin:0; } .ds-verdict-icon { width:32px; height:32px; flex:none; color:var(--color-fail, #b02a1f); } .ds-verdict-text { flex:1 1 12rem; } .ds-verdict-word { font-size:1.5rem; font-weight:800; line-height:1.25; } .ds-verdict .ds-verdict-next { margin-top:8px; font-weight:600; } .ds-stamp { align-self:center; padding:4px 8px; border:2px solid currentColor; border-radius:4px; color:var(--color-fail, #b02a1f); font-size:0.75rem; font-weight:800; letter-spacing:0.12em; text-transform:uppercase; }"
+    },
+    {
+      "name": "Level-Book Check Entry",
+      "kind": "custom",
+      "refersTo": "sheet",
+      "description": "One fit-report entry: check, the user's requirement in blue, the finding in graphite, and the result.",
+      "html": "<div class=\"ds-log\"><div class=\"ds-log-head\"><span>Check</span><span>You need</span><span>Found</span><span>Result</span></div><div class=\"ds-log-row\"><span class=\"ds-log-check\">Required column: <span class=\"ds-req\">City</span></span><span class=\"ds-req ds-strong\">Present</span><span>Column found as \"city\" (different upper/lower case).</span><span class=\"ds-log-result\"><svg viewBox=\"0 0 24 24\" width=\"20\" height=\"20\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M12 3 2 21h20L12 3Z\"/><path d=\"M12 10v5\"/><path d=\"M12 18h.01\"/></svg>Warn</span></div></div>",
+      "css": ".ds-log { font:400 1rem/1.5 system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; color:var(--color-ink, #20241b); background:var(--color-surface, #fbfcf7); } .ds-log-head, .ds-log-row { display:grid; grid-template-columns:1.1fr 0.9fr 1.7fr 6.5rem; gap:16px; } .ds-log-head { padding-bottom:4px; border-bottom:3px double var(--color-ink, #20241b); color:var(--color-muted, #545b4a); font-size:0.75rem; font-weight:700; letter-spacing:0.12em; text-transform:uppercase; } .ds-log-row { padding:12px 0; border-bottom:1px solid var(--color-rule, #c9cfbb); } .ds-log-check { font-weight:600; } .ds-req { color:var(--color-req, #1c4f9c); } .ds-strong { font-weight:600; } .ds-log-result { display:flex; align-items:center; gap:6px; font-weight:700; color:var(--color-warn, #8a5300); } .ds-log-result svg { width:20px; height:20px; }"
+    },
+    {
+      "name": "Value Chip",
+      "kind": "chip",
+      "refersTo": "value-chip",
+      "description": "A value copied from the dataset, in monospace on its own ground.",
+      "html": "<span class=\"ds-chip\">2024-01-02</span>",
+      "css": ".ds-chip { padding:0 4px; border-radius:4px; background:var(--color-code, #eef1e6); color:var(--color-ink, #20241b); font:400 0.75rem/1.33 ui-monospace, 'Cascadia Mono', Menlo, Consolas, monospace; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Surveyor's Field Book",
+    "overview": "Checking a dataset is fieldwork. You go out with a specification, take readings, and log what you found against the tolerance. The whole interface is drawn as a weatherproof level book:\n- a high-visibility yellow cover across the top\n- faint green grid paper underneath\n- near-white sheets laid on that paper\n- ruled columns where every reading is written down\n\nThe system refuses both the grey SaaS card dashboard and the developer console.\n\nThe book has one signature, and everything else serves it: **what the user asked for is written in blue ink, and what the file contains is written in graphite.** A fit report then reads at a glance as a set of entries where the spec meets the data. The character is ruled and plain-spoken: small square corners, graphite outlines, double rules under column heads, and no shadows or ornament. The tool is meant to read like a careful instrument record, not a product being sold.\n\nDensity is a working density. Sections stack in task order (load, say what you need, read the verdict, export, read the profile), with generous separation between sheets and tight grouping inside them. Dark mode keeps the book: a graphite board under the same yellow cover.",
+    "keyCharacteristics": [
+      "A yellow cover band over a 4px graphite rule; the grid-paper ground shows between flat sheets.",
+      "Blue ink only for the user's own spec; graphite for everything the file contains.",
+      "Tracked small-caps rulings for column heads and form groups, with double rules under table heads.",
+      "Pass, warn and fail are always an icon plus a word, inked in their status colour.",
+      "System fonts only, with tabular figures, and monospace reserved for dataset values.",
+      "Flat: depth comes from paper, rules and borders, never shadows."
+    ],
+    "rules": [
+      {
+        "name": "The Blue Ink Rule",
+        "body": "Spec Ink Blue marks what the user asked for, and only that. If a value did not come from the user, it is not blue. If it did, it is blue wherever it appears.",
+        "section": "colors"
+      },
+      {
+        "name": "The Cover Stays on the Cover Rule",
+        "body": "Cover Yellow is the band and the primary button's lettering. It is never a section background, highlight or decoration inside the book.",
+        "section": "colors"
+      },
+      {
+        "name": "The Ruling Rule",
+        "body": "Group headings are printed rulings: tracked caps over a rule, at least as strong as the labels they group. A group of one field gets no ruling; its label is enough.",
+        "section": "typography"
+      },
+      {
+        "name": "The Data Face Rule",
+        "body": "Monospace means \"this came from the file\". It is never used for interface text, headings or buttons.",
+        "section": "typography"
+      },
+      {
+        "name": "The Flat Sheet Rule",
+        "body": "Paper does not float. Separation is a border, a rule, or a change of paper, never a shadow, glow or gradient.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "**Do** write every value the user supplied in Spec Ink Blue (#1c4f9c): field values, the \"You need\" column, and user-typed column names in check labels.",
+      "**Do** pair every status colour with an icon and a word (Pass, Warn, Fail); colour is never the only signal.",
+      "**Do** keep the 24px grid on the page ground only; sheets, tables and inputs sit on plain Sheet.",
+      "**Do** use the system font stacks with tabular figures, and keep every target at least 44px.",
+      "**Do** use dashed borders only for things that are open or not yet done (the drop area, blank requirements, an out-of-date report)."
+    ],
+    "donts": [
+      "**Don't** add shadows, glows or gradients; separation is borders, rules and paper.",
+      "**Don't** use Cover Yellow inside the sheets, or introduce a second accent colour.",
+      "**Don't** use monospace for interface text; it marks dataset values only.",
+      "**Don't** put a small label above a heading, or a ruling over a single field.",
+      "**Don't** let a wide table scroll the page; it scrolls in its own labelled container."
+    ]
+  }
+}
