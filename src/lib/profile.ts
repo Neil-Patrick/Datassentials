@@ -174,16 +174,93 @@ function profileColumn(rows: readonly Cell[][], header: ColumnHeader, rowCount: 
   };
 }
 
-/** Rows that exactly repeat an earlier row; missing values compare equal. */
-export function countDuplicateRows(rows: readonly Cell[][]): number {
-  const seen = new Set<string>();
+/**
+ * Rows that exactly repeat an earlier row; missing values compare equal,
+ * and the JSON number 1 differs from the string "1".
+ *
+ * Memory-light but exact: each row gets a 53-bit hash, row indices are
+ * sorted by hash, and rows that share a hash are compared cell by cell.
+ * A hash collision can only cost time, never change the count.
+ * `hashRow` is injectable so tests can force collisions.
+ */
+export function countDuplicateRows(
+  rows: readonly Cell[][],
+  hashRow: (row: readonly Cell[]) => number = hashCells,
+): number {
+  const n = rows.length;
+  const hashes = new Float64Array(n);
+  const order = new Uint32Array(n);
+  for (let i = 0; i < n; i++) {
+    hashes[i] = hashRow(rows[i]);
+    order[i] = i;
+  }
+  // Equal hashes end up adjacent, in original row order.
+  order.sort((a, b) => hashes[a] - hashes[b] || a - b);
+
   let duplicates = 0;
-  for (const row of rows) {
-    const key = JSON.stringify(row.map((cell) => (isMissing(cell) ? null : cell)));
-    if (seen.has(key)) duplicates++;
-    else seen.add(key);
+  const distinct: number[] = [];
+  for (let start = 0; start < n; ) {
+    let end = start + 1;
+    while (end < n && hashes[order[end]] === hashes[order[start]]) end++;
+    if (end - start > 1) {
+      distinct.length = 0;
+      for (let k = start; k < end; k++) {
+        const row = rows[order[k]];
+        if (distinct.some((d) => rowsEqual(rows[d], row))) duplicates++;
+        else distinct.push(order[k]);
+      }
+    }
+    start = end;
   }
   return duplicates;
+}
+
+function rowsEqual(a: readonly Cell[], b: readonly Cell[]): boolean {
+  if (a.length !== b.length) return false;
+  for (let i = 0; i < a.length; i++) {
+    const x = a[i];
+    const y = b[i];
+    if (x === y) continue;
+    if (isMissing(x) && isMissing(y)) continue;
+    return false;
+  }
+  return true;
+}
+
+/**
+ * 53-bit hash of a row (cyrb53-style, two 32-bit lanes). Each cell is fed
+ * as a type tag plus its contents, with string lengths included so cell
+ * boundaries matter (["a,b", "c"] and ["a", "b,c"] hash differently).
+ * Allocates nothing for string cells.
+ */
+function hashCells(row: readonly Cell[]): number {
+  let h1 = 0xdeadbeef;
+  let h2 = 0x41c6ce57;
+  const feed = (code: number) => {
+    h1 = Math.imul(h1 ^ code, 2654435761);
+    h2 = Math.imul(h2 ^ code, 1597334677);
+  };
+  for (const cell of row) {
+    if (isMissing(cell)) {
+      feed(0);
+      continue;
+    }
+    if (typeof cell === "string") {
+      feed(1);
+      feed(cell.length);
+      for (let i = 0; i < cell.length; i++) feed(cell.charCodeAt(i));
+    } else if (typeof cell === "number") {
+      const s = String(cell);
+      feed(2);
+      feed(s.length);
+      for (let i = 0; i < s.length; i++) feed(s.charCodeAt(i));
+    } else {
+      feed(cell ? 4 : 3);
+    }
+  }
+  h1 = Math.imul(h1 ^ (h1 >>> 16), 2246822507) ^ Math.imul(h2 ^ (h2 >>> 13), 3266489909);
+  h2 = Math.imul(h2 ^ (h2 >>> 16), 2246822507) ^ Math.imul(h1 ^ (h1 >>> 13), 3266489909);
+  return 4294967296 * (2097151 & h2) + (h1 >>> 0);
 }
 
 /** Truncate by code points (never splits an emoji) and mark with an ellipsis. */

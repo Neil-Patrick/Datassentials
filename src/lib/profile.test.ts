@@ -115,6 +115,57 @@ describe("profileTable: duplicate rows", () => {
   it("distinguishes JSON numbers from strings", () => {
     expect(countDuplicateRows([[1], ["1"]])).toBe(0);
   });
+
+  it("distinguishes booleans from their text", () => {
+    expect(countDuplicateRows([[true], ["true"], [false], ["false"]])).toBe(0);
+  });
+
+  it("counts duplicates that are far apart", () => {
+    const rows = Array.from({ length: 1000 }, (_, i) => [String(i)]);
+    rows.push(["0"], ["999"]);
+    expect(countDuplicateRows(rows)).toBe(2);
+  });
+
+  it("returns 0 for no rows", () => {
+    expect(countDuplicateRows([])).toBe(0);
+  });
+
+  describe("stays exact when every row has the same hash", () => {
+    const collide = () => 42;
+    it.each<[string, (string | number | boolean | null)[][], number]>([
+      ["all distinct", [["a"], ["b"], ["c"]], 0],
+      ["repeats", [["a"], ["b"], ["a"], ["a"], ["b"]], 3],
+      ["missing tokens equal", [["", "x"], ["NA", "x"], [null, "x"]], 2],
+      ["types differ", [[1], ["1"], [true], ["true"]], 0],
+      ["cell boundaries differ", [["a,b", "c"], ["a", "b,c"]], 0],
+    ])("%s", (_label, rows, expected) => {
+      expect(countDuplicateRows(rows, collide)).toBe(expected);
+    });
+  });
+
+  it("matches a simple reference implementation on random data", () => {
+    // Deterministic pseudo-random rows from a tiny alphabet, so many repeat.
+    let seed = 12345;
+    const rand = () => (seed = (Math.imul(seed, 1103515245) + 12345) >>> 0) / 4294967296;
+    const alphabet = ["a", "b", "", "NA", "1", 1, true, null] as const;
+    const rows = Array.from({ length: 3000 }, () =>
+      Array.from({ length: 3 }, () => alphabet[Math.floor(rand() * alphabet.length)]),
+    );
+    const reference = (() => {
+      const seen = new Set<string>();
+      let dupes = 0;
+      for (const row of rows) {
+        const key = JSON.stringify(row.map((c) => (c === "" || c === "NA" || c === null ? null : c)));
+        if (seen.has(key)) dupes++;
+        else seen.add(key);
+      }
+      return dupes;
+    })();
+    expect(reference).toBeGreaterThan(0);
+    expect(countDuplicateRows(rows)).toBe(reference);
+    expect(countDuplicateRows(rows, () => 7)).toBe(reference);
+    expect(countDuplicateRows(rows, (row) => row.length)).toBe(reference);
+  });
 });
 
 describe("profileTable: columns", () => {
