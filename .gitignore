@@ -45,3 +45,11 @@ next-env.d.ts
 /playwright-report/
 /blob-report/
 /playwright/.cache/
+
+# impeccable: hook manifests for other agent tools (only Claude Code is used here;
+# its hook goes in .claude/settings.local.json, ignored globally) and private config
+/.codex/
+/.cursor/
+/.github/hooks/impeccable.json
+/.impeccable/config.local.json
+/.claude/settings.local.json
