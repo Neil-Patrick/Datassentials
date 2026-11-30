@@ -170,6 +170,8 @@ export const copy = {
     checksHeading: "Checks",
     notCheckedHeading: "Not checked (left blank)",
     columns: { check: "Check", need: "You need", found: "Found", result: "Result" },
+    stale:
+      "You've changed the requirements since this report. Press Check fit to update it; until then, the report and downloads show the earlier result.",
     /** "You need" cell for checks the user did not ask for (file structure). */
     alwaysChecked: "Always checked",
     /** Decorative stamp beside the verdict; the verdict text carries the meaning. */

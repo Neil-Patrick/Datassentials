@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { copy } from "@/content/copy";
 import { useAnalysisWorker } from "@/hooks/useAnalysisWorker";
 import { countByStatus, evaluate, hasRequirements } from "@/lib/evaluate";
@@ -29,6 +29,10 @@ export function DatasetChecker() {
   const [formMessage, setFormMessage] = useState<string | null>(null);
   const [submitCount, setSubmitCount] = useState(0);
   const [report, setReport] = useState<FitReport | null>(null);
+  // The form values that produced the current report, to spot later edits.
+  const [reportDraft, setReportDraft] = useState<RequirementsDraft | null>(null);
+  const chooseRef = useRef<HTMLButtonElement>(null);
+  const stale = report !== null && JSON.stringify(draft) !== JSON.stringify(reportDraft);
 
   function checkFit() {
     if (state.status !== "done") return;
@@ -48,6 +52,7 @@ export function DatasetChecker() {
     }
     const next = evaluate(state.profile, result.requirements, new Date().toISOString());
     setReport(next);
+    setReportDraft(draft);
     // Announced once through the form's status message.
     setFormMessage(
       copy.report.announcement(copy.report.verdicts[next.verdict], copy.report.summary(countByStatus(next.checks))),
@@ -61,7 +66,10 @@ export function DatasetChecker() {
     setFormMessage(null);
     setSubmitCount(0);
     setReport(null);
+    setReportDraft(null);
     clear();
+    // The Clear button disappears; keep keyboard users in the load sheet.
+    chooseRef.current?.focus();
   }
 
   const done = state.status === "done";
@@ -78,6 +86,7 @@ export function DatasetChecker() {
       <div className="flex min-w-0 flex-col gap-5">
         <FileDropZone
           secondary={done}
+          buttonRef={chooseRef}
           onFile={(file, extraFilesIgnored) => {
             setNote(extraFilesIgnored ? copy.errors.multipleFiles : null);
             setFormMessage(null);
@@ -111,7 +120,7 @@ export function DatasetChecker() {
           <div className="flex min-w-0 flex-col gap-5">
             {report && (
               <div className={sheet}>
-                <FitReportView report={report} />
+                <FitReportView report={report} stale={stale} />
               </div>
             )}
             <ExportButtons profile={state.profile} report={report} />

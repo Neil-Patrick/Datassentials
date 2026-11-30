@@ -30,7 +30,7 @@ const ROW_GRID = "sm:grid-cols-[minmax(0,1.1fr)_minmax(0,0.9fr)_minmax(0,1.7fr)_
  * Found: ..." per entry. The verdict is announced by the form's status
  * message, so this component has no live region of its own.
  */
-export function FitReportView({ report }: { report: FitReport }) {
+export function FitReportView({ report, stale = false }: { report: FitReport; stale?: boolean }) {
   const id = useId();
   const counts = countByStatus(report.checks);
   const unchecked = uncheckedRequirements(report.requirements);
@@ -42,6 +42,14 @@ export function FitReportView({ report }: { report: FitReport }) {
       <h2 id={`${id}-heading`} className={sheetHeading}>
         {t.heading}
       </h2>
+
+      {/* Not a live region: it would speak on every keystroke. Check fit announces the new result. */}
+      {stale && (
+        <p className="flex items-start gap-2 rounded-sheet border-2 border-dashed border-warn p-3 font-semibold text-warn">
+          <StatusIcon status="warn" className="mt-0.5 size-5 shrink-0" />
+          <span>{t.stale}</span>
+        </p>
+      )}
 
       <div className="flex flex-wrap items-start gap-x-4 gap-y-3 rounded-sheet border-2 border-ink bg-verdict p-4">
         <StatusIcon status={verdictStatus} className={`mt-0.5 size-8 shrink-0 ${STATUS_INK[verdictStatus]}`} />
