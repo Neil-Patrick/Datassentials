@@ -6,7 +6,8 @@ const SMALL_CSV = path.join(__dirname, "fixtures", "small.csv");
 
 /** The visually hidden file input behind the "Choose file" button. */
 const fileInput = (page: Page) => page.locator('input[type="file"]');
-const status = (page: Page) => page.getByRole("status");
+/** The analysis status (first live region; the requirements form has its own). */
+const status = (page: Page) => page.getByRole("status").first();
 /** Our error alert. Next.js also renders an empty role="alert" route announcer. */
 const alertWith = (page: Page, text: string) => page.getByRole("alert").filter({ hasText: text });
 
