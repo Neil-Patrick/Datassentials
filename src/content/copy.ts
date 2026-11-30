@@ -10,13 +10,13 @@ const maxMb = Math.round(MAX_FILE_BYTES / (1024 * 1024));
 export const copy = {
   page: {
     title: "Datassentials",
-    intro: "Load a dataset to get a profile and a fit report.",
-    privacy: "Files are processed in your browser and never uploaded or stored.",
+    intro: "Find out if a dataset is ready for your project. Load a file, say what you need, and get a clear answer.",
+    privacy: "Your file stays on this device. Nothing is uploaded or saved.",
   },
   dropZone: {
     label: "Load a dataset",
-    hint: `CSV, TSV, or JSON (an array of objects), up to ${maxMb} MB. Drop a file here or choose one.`,
-    dragActive: "Drop the file to analyze it",
+    hint: `Drop a CSV, TSV, or JSON file here, or choose one. Up to ${maxMb} MB; JSON should be a list of objects.`,
+    dragActive: "Let go to check this file",
     button: "Choose file",
   },
   status: {
@@ -31,16 +31,16 @@ export const copy = {
       `Analyzed ${fileName}: ${formatCount(rows)} ${rows === 1 ? "row" : "rows"}, ${formatCount(columns)} ${
         columns === 1 ? "column" : "columns"
       }.`,
-    cleared: "Cleared. No dataset is loaded.",
+    cleared: "All cleared. Nothing from that file is kept.",
   },
   errors: {
-    unsupportedFormat: "This file type is not supported. Use a .csv, .tsv, or .json file.",
+    unsupportedFormat: "We can't read this type of file. Try a .csv, .tsv, or .json file.",
     tooLarge: (sizeBytes: number) =>
-      `This file is ${(sizeBytes / (1024 * 1024)).toFixed(1)} MB. The limit is ${maxMb} MB.`,
+      `This file is ${(sizeBytes / (1024 * 1024)).toFixed(1)} MB, over the ${maxMb} MB limit. Try a smaller file or a sample of the rows.`,
     workerCrashed:
       "The analysis stopped unexpectedly. The file may be too large for this device's memory. Try a smaller file.",
     workerUnavailable: "This browser could not start the analysis. Try a recent version of Chrome, Firefox, Safari, or Edge.",
-    multipleFiles: "Only one file can be analyzed at a time. The first file was used.",
+    multipleFiles: "One file at a time: we checked the first one.",
   },
   profile: {
     summaryHeading: "Dataset summary",
@@ -103,7 +103,7 @@ export const copy = {
   },
   requirements: {
     heading: "What do you need from this dataset?",
-    intro: "Every field is optional. Leave a field blank to skip that check.",
+    intro: "Fill in only what matters to you. Blank fields are skipped.",
     optional: "(optional)",
     rows: {
       legend: "Size",
@@ -139,7 +139,7 @@ export const copy = {
       none: "Not allowed",
     },
     submit: "Check fit",
-    noRequirements: "Add at least one requirement to get a fit report.",
+    noRequirements: "Add at least one requirement and we'll check the file against it.",
     errorPrefix: "Error:",
     errors: {
       not_a_number: "Enter a number, using a decimal point (for example 12.5).",
@@ -167,8 +167,16 @@ export const copy = {
         `${formatCount(counts.fail)} failed`,
       ].join(", "),
     announcement: (verdict: string, summary: string) => `Fit report: ${verdict}. ${summary}.`,
+    /** What to do next, under the verdict. Built from the counts, so it is always exact. */
+    nextStep: (verdict: Verdict, counts: Record<CheckStatus, number>) => {
+      if (verdict === "does_not_fit")
+        return `Fix the ${counts.fail === 1 ? "failed check" : `${formatCount(counts.fail)} failed checks`} below before using this dataset.`;
+      if (verdict === "fits_with_warnings")
+        return `It can work. Read the ${counts.warn === 1 ? "warning" : `${formatCount(counts.warn)} warnings`} below first.`;
+      return "Everything you asked for checks out.";
+    },
     checksHeading: "Checks",
-    notCheckedHeading: "Not checked (left blank)",
+    notCheckedHeading: "You left these blank, so they weren't checked",
     columns: { check: "Check", need: "You need", found: "Found", result: "Result" },
     stale:
       "You've changed the requirements since this report. Press Check fit to update it; until then, the report and downloads show the earlier result.",
@@ -185,7 +193,7 @@ export const copy = {
   export: {
     heading: "Export",
     withReport: "Downloads include the dataset profile and the fit report.",
-    withoutReport: "Downloads include the dataset profile. Press Check fit first to include a fit report.",
+    withoutReport: "Downloads include the dataset profile. Press Check fit first if you want the fit report in them too.",
     markdown: "Download Markdown",
     json: "Download JSON",
   },

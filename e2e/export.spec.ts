@@ -20,7 +20,7 @@ async function downloadText(page: Page, button: "Download Markdown" | "Download 
 
 test("exports the profile alone before a fit check", async ({ page }) => {
   await load(page, SMALL_CSV);
-  await expect(page.getByText("Press Check fit first to include a fit report.")).toBeVisible();
+  await expect(page.getByText("Press Check fit first if you want the fit report in them too.")).toBeVisible();
 
   const md = await downloadText(page, "Download Markdown");
   expect(md.name).toBe("datassentials-small.md");

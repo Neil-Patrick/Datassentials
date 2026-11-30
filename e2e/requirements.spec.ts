@@ -21,7 +21,7 @@ test("shows the form only after a dataset is loaded", async ({ page }) => {
 test("asks for at least one requirement when the form is empty", async ({ page }) => {
   await loadSmall(page);
   await checkFit(page);
-  await expect(page.getByText("Add at least one requirement to get a fit report.")).toBeVisible();
+  await expect(page.getByText("Add at least one requirement and we'll check the file against it.")).toBeVisible();
 });
 
 test("shows field errors and focuses the first one", async ({ page }) => {

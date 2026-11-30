@@ -130,3 +130,23 @@ test("page does not scroll horizontally with a report shown", async ({ page }) =
   );
   expect(overflow).toBeLessThanOrEqual(0);
 });
+
+test("says what to do next for each verdict, using exact counts", async ({ page }) => {
+  await loadSmall(page);
+  const rows = page.getByLabel("Minimum number of rows");
+
+  await rows.fill("3");
+  await checkFit(page);
+  await expect(report(page)).toContainText("Everything you asked for checks out.");
+
+  // "City" only matches "city" ignoring case: one warning.
+  await rows.fill("");
+  await page.getByLabel("Required columns").fill("City");
+  await checkFit(page);
+  await expect(report(page)).toContainText("It can work. Read the warning below first.");
+
+  await rows.fill("10");
+  await page.getByLabel("Not allowed").check();
+  await checkFit(page);
+  await expect(report(page)).toContainText("Fix the 2 failed checks below before using this dataset.");
+});

@@ -47,7 +47,7 @@ test("Clear removes the profile and announces it", async ({ page }) => {
 
   await expect(page.getByRole("table")).toHaveCount(0);
   await expect(page.getByRole("region", { name: "Dataset summary" })).toHaveCount(0);
-  await expect(status(page)).toHaveText("Cleared. No dataset is loaded.");
+  await expect(status(page)).toHaveText("All cleared. Nothing from that file is kept.");
   await expect(page.getByRole("button", { name: "Clear" })).toHaveCount(0);
 });
 
@@ -63,7 +63,7 @@ test("shows a safe message for invalid JSON", async ({ page }) => {
 
 test("rejects unsupported file types", async ({ page }) => {
   await fileInput(page).setInputFiles({ name: "notes.txt", mimeType: "text/plain", buffer: Buffer.from("hi") });
-  await expect(alertWith(page, "not supported")).toBeVisible();
+  await expect(alertWith(page, "can't read this type of file")).toBeVisible();
 });
 
 test("rejects files over 50 MB without analyzing them", async ({ page }, testInfo) => {
@@ -71,7 +71,7 @@ test("rejects files over 50 MB without analyzing them", async ({ page }, testInf
   const bigFile = testInfo.outputPath("big.csv");
   writeFileSync(bigFile, Buffer.alloc(51 * 1024 * 1024, "a"));
   await fileInput(page).setInputFiles(bigFile);
-  await expect(alertWith(page, "The limit is 50 MB")).toBeVisible();
+  await expect(alertWith(page, "over the 50 MB limit")).toBeVisible();
   await expect(page.getByRole("progressbar")).toHaveCount(0);
 });
 

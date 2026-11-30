@@ -56,6 +56,7 @@ export function FitReportView({ report, stale = false }: { report: FitReport; st
         <div className="min-w-0 flex-1 basis-48">
           <p className="text-2xl leading-tight font-extrabold">{t.verdicts[report.verdict]}</p>
           <p className="mt-1">{t.summary(counts)}</p>
+          <p className="mt-2 font-semibold">{t.nextStep(report.verdict, counts)}</p>
         </div>
         <span
           aria-hidden="true"
