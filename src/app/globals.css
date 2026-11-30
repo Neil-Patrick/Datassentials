@@ -1,19 +1,131 @@
 @import "tailwindcss";
 
 /*
- * Design tokens. PLACEHOLDER values only: the visual direction is chosen on
- * Day 3. All colors, type, spacing, radii and shadows must come from here.
+ * Design tokens: "Field book" direction (see .impeccable/surfaces/src-app-page-tsx.md).
+ * A surveyor's weatherproof level book: yellow cover band, faint grid paper,
+ * graphite ink, and the user's own requirements always in blue ink.
+ * All colors, type, radii and tracking come from here; components use the
+ * generated utilities (bg-surface, text-req, border-rule, rounded-sheet, ...).
+ * Every text/background pair below meets WCAG AA (4.5:1) in light and dark.
+ * "static" emits every token even before a utility uses it, so the light
+ * values always exist alongside the dark overrides below.
  */
-@theme {
-  --color-background: #ffffff;
-  --color-foreground: #171717;
+@theme static {
+  /* Cover band (page header) */
+  --color-band: #f2c414;
+  --color-band-ink: #1d1f17;
+  --color-band-rule: #1d1f17;
+
+  /* Paper */
+  --color-ground: #eef1e6; /* page background, carries the grid */
+  --color-grid: rgb(60 90 40 / 0.07); /* grid lines, decorative only */
+  --color-surface: #fbfcf7; /* sheets: sections, tables */
+  --color-sunken: #f4f6ec; /* drop zone, inset areas */
+  --color-code: #eef1e6; /* background behind dataset values */
+  --color-verdict: #fff6dc; /* boxed verdict entry */
+
+  /* Ink */
+  --color-ink: #20241b; /* graphite: everything the file contains */
+  --color-muted: #545b4a; /* secondary text */
+  --color-req: #1c4f9c; /* blue ink: everything the user asked for */
+  --color-rule: #c9cfbb; /* hairlines */
+  --color-rule-strong: #7d8670; /* input borders, dashed drop zone */
+
+  /* Actions */
+  --color-accent: #1d1f17; /* primary button fill */
+  --color-on-accent: #f2c414; /* primary button text */
+  --color-focus: #1c4f9c;
+
+  /* Status inks (always paired with an icon and a word) */
+  --color-pass: #2c6a2c;
+  --color-warn: #8a5300;
+  --color-fail: #b02a1f;
+
+  /* Aliases kept so existing components render until they are restyled */
+  --color-background: var(--color-surface);
+  --color-foreground: var(--color-ink);
+
+  /* Type: system stacks only (no web fonts, no third-party requests) */
   --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-  --font-mono: ui-monospace, "Cascadia Code", Menlo, Consolas, monospace;
+  --font-mono: ui-monospace, "Cascadia Mono", Menlo, Consolas, monospace;
+  --tracking-rule: 0.12em; /* small caps column heads, like printed rulings */
+
+  /* Shape: field-book sheets have small, square-ish corners and no shadows */
+  --radius-sheet: 0.25rem;
 }
 
+/* Dark: a graphite board under the same yellow cover band. */
 @media (prefers-color-scheme: dark) {
   :root {
-    --color-background: #0a0a0a;
-    --color-foreground: #ededed;
+    --color-band: #e0b40f;
+    --color-band-ink: #16180f;
+    --color-band-rule: #000000;
+
+    --color-ground: #161a12;
+    --color-grid: rgb(200 220 170 / 0.05);
+    --color-surface: #1f241a;
+    --color-sunken: #1b2016;
+    --color-code: #2a3022;
+    --color-verdict: #2a2614;
+
+    --color-ink: #e6e9dc;
+    --color-muted: #a9b09b;
+    --color-req: #8ab4f2;
+    --color-rule: #3a4232;
+    --color-rule-strong: #6b745d;
+
+    --color-accent: #e0b40f;
+    --color-on-accent: #16180f;
+    --color-focus: #8ab4f2;
+
+    --color-pass: #86c97f;
+    --color-warn: #e8b04a;
+    --color-fail: #f28b82;
+  }
+}
+
+:root {
+  --grid-size: 1.5rem;
+  color-scheme: light dark; /* native controls and scrollbars follow the theme */
+}
+
+@layer base {
+  body {
+    background-color: var(--color-ground);
+    /* Faint grid paper on the page ground only; sheets sit on top of it. */
+    background-image:
+      linear-gradient(var(--color-grid) 1px, transparent 1px),
+      linear-gradient(90deg, var(--color-grid) 1px, transparent 1px);
+    background-size: var(--grid-size) var(--grid-size);
+    color: var(--color-ink);
+    font-variant-numeric: tabular-nums;
+    caret-color: var(--color-req);
+    accent-color: var(--color-req); /* checkboxes and radios */
+    scrollbar-color: var(--color-rule-strong) var(--color-ground);
+  }
+
+  ::selection {
+    background-color: color-mix(in srgb, var(--color-req) 25%, transparent);
+    color: inherit;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-focus);
+    outline-offset: 2px;
+  }
+
+  a {
+    text-underline-offset: 0.2em;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
   }
 }
