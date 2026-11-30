@@ -125,7 +125,11 @@ export function DatasetChecker() {
             start(file, extraFilesIgnored ? copy.errors.multipleFiles : null);
           }}
         >
-          <SamplePicker onPick={loadSample} disabled={fetchingSample || state.status === "processing"} />
+          <SamplePicker
+            onPick={loadSample}
+            disabled={fetchingSample || state.status === "processing"}
+            collapsed={state.status === "processing" || done}
+          />
           <StatusRegion state={state} note={note} />
           {state.status !== "idle" && (
             <button type="button" onClick={clearAll} className={`${buttonSecondary} self-start`}>

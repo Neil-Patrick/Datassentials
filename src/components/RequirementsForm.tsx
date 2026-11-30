@@ -74,16 +74,15 @@ export function RequirementsForm({
       </datalist>
 
       <form ref={formRef} noValidate onSubmit={handleSubmit} className="mt-5 flex flex-col gap-7">
-        <Group legend={t.rows.legend}>
-          <TextField
-            id={`${id}-minRows`}
-            label={t.rows.minRows}
-            value={draft.minRows}
-            onChange={(minRows) => set({ minRows })}
-            error={errors.minRows}
-            inputMode="numeric"
-          />
-        </Group>
+        {/* One field needs no group heading: its label says it all. */}
+        <TextField
+          id={`${id}-minRows`}
+          label={t.rows.minRows}
+          value={draft.minRows}
+          onChange={(minRows) => set({ minRows })}
+          error={errors.minRows}
+          inputMode="numeric"
+        />
 
         <Group legend={t.columns.legend}>
           <div className="flex flex-col gap-1">

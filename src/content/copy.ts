@@ -57,6 +57,7 @@ export const copy = {
     columnsHeading: "Columns",
     tableCaption: "Profile of each column",
     tableScrollLabel: "Column profile table, scrolls horizontally",
+    scrollHint: "Scroll sideways to see all columns.",
     headers: {
       column: "Column",
       type: "Type",
@@ -106,7 +107,6 @@ export const copy = {
     intro: "Fill in only what matters to you. Blank fields are skipped.",
     optional: "(optional)",
     rows: {
-      legend: "Size",
       minRows: "Minimum number of rows",
     },
     columns: {
@@ -199,6 +199,7 @@ export const copy = {
   },
   samples: {
     heading: "No file handy? Try a sample",
+    collapsed: "Try a sample instead",
     source: "Samples are made-up data, generated for this demo. Nothing in them is real.",
     failed: "The sample couldn't be loaded. Check your connection and try again.",
   },

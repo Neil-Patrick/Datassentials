@@ -84,7 +84,7 @@ export function FitReportView({ report, stale = false }: { report: FitReport; st
               <li key={check.id} className={`grid gap-1 border-b border-rule py-3 ${ROW_GRID}`}>
                 <p className="min-w-0 font-semibold break-words">
                   <span className="sr-only">{t.statuses[check.status]}: </span>
-                  {check.label}
+                  <CheckLabel label={check.label} column={check.column} />
                 </p>
                 <p className="min-w-0 break-words">
                   <span className="text-sm text-muted sm:sr-only">{c.need}: </span>
@@ -134,6 +134,21 @@ export function FitReportView({ report, stale = false }: { report: FitReport; st
         </div>
       )}
     </section>
+  );
+}
+
+/**
+ * A check's label, with the column name the user typed in blue ink, e.g.
+ * "Required column: <City>". Labels that do not end with the column name
+ * are shown unchanged.
+ */
+function CheckLabel({ label, column }: { label: string; column?: string }) {
+  if (!column || !label.endsWith(column) || label.length === column.length) return <>{label}</>;
+  return (
+    <>
+      {label.slice(0, label.length - column.length)}
+      <span className="text-req">{column}</span>
+    </>
   );
 }
 

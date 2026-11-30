@@ -1,0 +1,76 @@
+import path from "node:path";
+import { expect, test, type Page } from "@playwright/test";
+
+/** Fixes from the impeccable finish review, kept from regressing. */
+
+const SMALL_CSV = path.join(__dirname, "fixtures", "small.csv");
+
+async function load(page: Page) {
+  await page.goto("/");
+  await page.locator('input[type="file"]').setInputFiles(SMALL_CSV);
+  await expect(page.getByRole("button", { name: "Check fit" })).toBeVisible();
+}
+
+test("samples fold away after a load, and still work from the toggle", async ({ page }) => {
+  await page.goto("/");
+  await expect(page.getByRole("button", { name: "Customer churn (CSV)" })).toBeVisible();
+
+  await page.locator('input[type="file"]').setInputFiles(SMALL_CSV);
+  await expect(page.getByRole("button", { name: "Check fit" })).toBeVisible();
+  await expect(page.getByRole("button", { name: "Customer churn (CSV)" })).toBeHidden();
+
+  await page.getByText("Try a sample instead").click();
+  await page.getByRole("button", { name: "Customer churn (CSV)" }).click();
+  await expect(page.getByRole("status").first()).toContainText("Analyzed customer_churn.csv");
+});
+
+test("on desktop the requirements start in the first viewport after a load", async ({ page, isMobile }) => {
+  test.skip(isMobile, "desktop layout");
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await load(page);
+  const heading = page.getByRole("heading", { name: "What do you need from this dataset?" });
+  const box = await heading.boundingBox();
+  expect(box!.y + box!.height).toBeLessThan(900);
+});
+
+test("the user's own column name in a check is written in blue ink", async ({ page }) => {
+  await load(page);
+  await page.getByLabel("Required columns").fill("City");
+  await page.getByRole("button", { name: "Check fit" }).click();
+  const report = page.getByRole("region", { name: "Fit report" });
+  // Screen readers still hear the whole label in one piece.
+  await expect(report.getByText("Warn: Required column: City")).toBeVisible();
+  const [nameColor, reqColor] = await report.getByText("City", { exact: true }).first().evaluate((el) => [
+    getComputedStyle(el).color,
+    (() => {
+      const probe = document.createElement("span");
+      probe.style.color = "var(--color-req)";
+      document.body.append(probe);
+      const c = getComputedStyle(probe).color;
+      probe.remove();
+      return c;
+    })(),
+  ]);
+  expect(nameColor).toBe(reqColor);
+});
+
+test("form groups have headings, but a single field has none", async ({ page }) => {
+  await load(page);
+  const form = page.locator("form");
+  await expect(form.locator("legend", { hasText: "Missing values" })).toBeVisible();
+  await expect(form.locator("legend", { hasText: /^Size$/ })).toHaveCount(0);
+  await expect(page.getByLabel("Minimum number of rows")).toBeVisible();
+});
+
+test("the column table says it scrolls only when it does", async ({ page }) => {
+  await load(page);
+  const hint = page.getByText("Scroll sideways to see all columns.");
+  await page.setViewportSize({ width: 375, height: 800 });
+  await expect(hint).toBeVisible();
+  await expect(page.getByRole("region", { name: "Column profile table, scrolls horizontally" })).toHaveAttribute(
+    "aria-describedby",
+    /.+/,
+  );
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await expect(hint).toHaveCount(0);
+});

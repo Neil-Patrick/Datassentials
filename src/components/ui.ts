@@ -26,9 +26,12 @@ export const buttonSecondary = `${buttonBase} border-ink bg-surface text-ink`;
 export const field =
   "min-h-11 w-full rounded-sheet border border-rule-strong bg-surface px-3 py-2 font-semibold text-req aria-invalid:border-2 aria-invalid:border-fail";
 
-/** Group heading in the form: small tracked caps over a rule, like a printed ruling. */
+/**
+ * Group heading in the form: tracked caps over a heavy rule, like a printed
+ * ruling. Full ink and bold, so it reads above the field labels it groups.
+ */
 export const ruling =
-  "w-full border-b border-rule pb-1 text-xs font-bold uppercase tracking-rule text-muted";
+  "w-full border-b-2 border-ink pb-1 text-sm font-bold uppercase tracking-rule text-ink";
 
 /** Hints under labels. */
 export const hint = "text-sm text-muted";

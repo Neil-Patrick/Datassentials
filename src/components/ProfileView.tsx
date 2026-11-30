@@ -1,7 +1,10 @@
+"use client";
+
+import { useEffect, useId, useRef, useState } from "react";
 import { copy } from "@/content/copy";
 import { formatBytes, formatCount, formatNumber, formatPercent } from "@/lib/format";
 import type { ColumnProfile, DatasetProfile, ValueKind } from "@/lib/types";
-import { sheetHeading } from "./ui";
+import { hint, sheetHeading } from "./ui";
 
 const t = copy.profile;
 
@@ -77,17 +80,43 @@ function Issues({ profile }: { profile: DatasetProfile }) {
   );
 }
 
+/** True while the element's content is wider than the element itself. */
+function useOverflowsX<T extends HTMLElement>() {
+  const ref = useRef<T>(null);
+  const [overflows, setOverflows] = useState(false);
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    const measure = () => setOverflows(el.scrollWidth > el.clientWidth + 1);
+    measure();
+    const observer = new ResizeObserver(measure);
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, []);
+  return [ref, overflows] as const;
+}
+
 function ColumnTable({ columns }: { columns: ColumnProfile[] }) {
   const h = t.headers;
+  const hintId = useId();
+  const [scrollRef, overflows] = useOverflowsX<HTMLDivElement>();
   return (
     <section aria-labelledby="columns-heading">
       <h2 id="columns-heading" className={sheetHeading}>
         {t.columnsHeading}
       </h2>
+      {/* Visible cue: on narrow screens the clipped columns are otherwise easy to miss. */}
+      {overflows && (
+        <p id={hintId} className={`mt-1 ${hint}`}>
+          {t.scrollHint}
+        </p>
+      )}
       {/* Keyboard users can focus the region to scroll it horizontally. */}
       <div
+        ref={scrollRef}
         role="region"
         aria-label={t.tableScrollLabel}
+        aria-describedby={overflows ? hintId : undefined}
         tabIndex={0}
         className="mt-3 max-w-full overflow-x-auto rounded-sheet border border-rule"
       >

@@ -44,10 +44,10 @@ test("layout holds at every width: no sideways scroll, 44px targets, no overlap"
     await page.setViewportSize({ width, height: 900 });
 
     const result = await page.evaluate((min) => {
+      // checkVisibility also excludes content inside a closed <details>.
       const visible = (el: Element) => {
         const r = el.getBoundingClientRect();
-        const s = getComputedStyle(el);
-        return r.width > 0 && r.height > 0 && s.visibility !== "hidden" && s.display !== "none";
+        return r.width > 0 && r.height > 0 && el.checkVisibility({ visibilityProperty: true });
       };
       const name = (el: Element) =>
         (el.getAttribute("aria-label") || (el as HTMLElement).innerText || el.id || el.tagName).trim().slice(0, 40);
@@ -101,10 +101,11 @@ test("keyboard: every control is reached in page order, with a visible focus rin
   // is one tab stop (its checked radio), as browsers do.
   const expected = await page.evaluate(() => {
     const all = [
-      ...document.querySelectorAll<HTMLElement>("button, a[href], input, select, textarea, [tabindex]"),
+      ...document.querySelectorAll<HTMLElement>("button, a[href], input, select, textarea, summary, [tabindex]"),
     ].filter((el) => {
       const r = el.getBoundingClientRect();
-      if (r.width === 0 || r.height === 0 || el.tabIndex < 0 || (el as HTMLButtonElement).disabled) return false;
+      if (r.width === 0 || r.height === 0 || !el.checkVisibility({ visibilityProperty: true })) return false;
+      if (el.tabIndex < 0 || (el as HTMLButtonElement).disabled) return false;
       if (el instanceof HTMLInputElement && el.type === "radio") return el.checked;
       return true;
     });

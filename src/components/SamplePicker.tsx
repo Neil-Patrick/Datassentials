@@ -3,15 +3,23 @@ import { copy } from "@/content/copy";
 import { SAMPLES, type Sample } from "@/content/samples";
 import { buttonSecondary, hint } from "./ui";
 
+interface SamplePickerProps {
+  onPick: (sample: Sample) => void;
+  disabled: boolean;
+  /**
+   * Once a dataset is loading or loaded, the samples fold away behind one
+   * toggle so the requirements form starts near the top of the page.
+   */
+  collapsed: boolean;
+}
+
 /** "Try a sample" buttons: generated example files served from this site. */
-export function SamplePicker({ onPick, disabled }: { onPick: (sample: Sample) => void; disabled: boolean }) {
+export function SamplePicker({ onPick, disabled, collapsed }: SamplePickerProps) {
   const id = useId();
-  return (
-    <div>
-      <h3 id={`${id}-heading`} className="font-semibold">
-        {copy.samples.heading}
-      </h3>
-      <ul aria-labelledby={`${id}-heading`} className="mt-2 flex flex-col gap-3">
+
+  const list = (
+    <>
+      <ul aria-labelledby={collapsed ? undefined : `${id}-heading`} className="mt-2 flex flex-col gap-3">
         {SAMPLES.map((sample) => (
           <li key={sample.id} className="flex flex-col gap-1">
             <button
@@ -30,6 +38,26 @@ export function SamplePicker({ onPick, disabled }: { onPick: (sample: Sample) =>
         ))}
       </ul>
       <p className={`mt-3 ${hint}`}>{copy.samples.source}</p>
+    </>
+  );
+
+  if (collapsed) {
+    return (
+      <details>
+        <summary className="inline-flex min-h-11 cursor-pointer items-center font-semibold underline underline-offset-4">
+          {copy.samples.collapsed}
+        </summary>
+        {list}
+      </details>
+    );
+  }
+
+  return (
+    <div>
+      <h3 id={`${id}-heading`} className="font-semibold">
+        {copy.samples.heading}
+      </h3>
+      {list}
     </div>
   );
 }
