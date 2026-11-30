@@ -14,7 +14,7 @@ import type { DatasetProfile, DatasetSource, ParseIssue, SourceFormat, Table } f
  * contain cell values, and any other failure gets a generic message.
  */
 
-export type AnalysisPhase = "reading" | "parsing" | "profiling";
+export type AnalysisPhase = "reading" | "parsing" | "profiling" | "duplicates";
 
 export type AnalysisEvent =
   | { type: "progress"; phase: AnalysisPhase; /** 0..1, or null when unknown */ fraction: number | null }
@@ -79,10 +79,9 @@ export async function runAnalysis(
       delimiter: parsed.delimiter,
     };
     progress("profiling", 0);
-    const profile = profileTable(parsed.table, source, parsed.issues, (fraction) =>
-      progress("profiling", fraction),
+    const profile = profileTable(parsed.table, source, parsed.issues, (step, fraction) =>
+      progress(step === "columns" ? "profiling" : "duplicates", fraction),
     );
-    progress("profiling", 1);
 
     emit({ type: "result", profile });
   } catch (error) {

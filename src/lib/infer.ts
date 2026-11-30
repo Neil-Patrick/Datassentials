@@ -1,4 +1,4 @@
-import { parseIsoDate } from "./dates";
+import { parseIsoDate, type ParsedDate } from "./dates";
 import {
   CATEGORICAL_MAX_DISTINCT,
   CATEGORICAL_MAX_DISTINCT_RATIO,
@@ -40,8 +40,15 @@ const BOOLEAN_PATTERN = /^(true|false|yes|no)$/i;
 const INTEGER_PATTERN = /^[+-]?\d+$/;
 const FLOAT_PATTERN = /^[+-]?(\d+\.\d*|\.\d+|\d+)([eE][+-]?\d+)?$/;
 
-/** Kind of a single non-missing value. Check `isMissing` before calling. */
-export function classifyValue(value: Exclude<Cell, null>): ValueKind {
+/**
+ * Kind of a single non-missing value. Check `isMissing` before calling.
+ * @param onDate receives the parsed date when the value is a date, so
+ *   callers that need it don't parse the value a second time
+ */
+export function classifyValue(
+  value: Exclude<Cell, null>,
+  onDate?: (parsed: ParsedDate) => void,
+): ValueKind {
   if (typeof value === "boolean") return "boolean";
   if (typeof value === "number") return Number.isInteger(value) ? "integer" : "float";
 
@@ -49,7 +56,11 @@ export function classifyValue(value: Exclude<Cell, null>): ValueKind {
   if (BOOLEAN_PATTERN.test(s)) return "boolean";
   if (INTEGER_PATTERN.test(s)) return Number.isFinite(Number(s)) ? "integer" : "string";
   if (FLOAT_PATTERN.test(s)) return Number.isFinite(Number(s)) ? "float" : "string";
-  if (parseIsoDate(s) !== null) return "date";
+  const date = parseIsoDate(s);
+  if (date !== null) {
+    onDate?.(date);
+    return "date";
+  }
   return "string";
 }
 

@@ -28,6 +28,19 @@ describe("parseIsoDate: accepted forms", () => {
     expect(parseIsoDate("2024-01-01T00:00")?.ms).toBe(Date.UTC(2024, 0, 1));
   });
 
+  it("agrees with Date for every day across several centuries", () => {
+    // Walk 1899-12-25 .. 2101-01-05 one day at a time, plus a few far years.
+    const start = Date.UTC(1899, 11, 25);
+    const end = Date.UTC(2101, 0, 5);
+    for (let ms = start; ms <= end; ms += 86_400_000) {
+      const iso = new Date(ms).toISOString().slice(0, 10);
+      expect(parseIsoDate(iso)?.ms).toBe(ms);
+    }
+    for (const iso of ["0001-01-01", "0400-02-29", "1600-03-01", "9999-12-31"]) {
+      expect(parseIsoDate(iso)?.ms).toBe(Date.parse(`${iso}T00:00:00Z`));
+    }
+  });
+
   it("does not map two-digit years to the 1900s", () => {
     const parsed = parseIsoDate("0050-06-15");
     expect(parsed).not.toBeNull();

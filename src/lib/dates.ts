@@ -71,11 +71,29 @@ export function parseIsoDate(value: string): ParsedDate | null {
     offsetMinutes = (zone[0] === "-" ? -1 : 1) * (offHours * 60 + offMins);
   }
 
-  // Date.UTC maps years 0-99 to 1900-1999, so set the full year explicitly.
-  const date = new Date(0);
-  date.setUTCFullYear(year, month - 1, day);
-  date.setUTCHours(hour, minute, second, millis);
-  return { ms: date.getTime() - offsetMinutes * 60_000, hasTime };
+  // Plain arithmetic instead of a Date object: no allocation per value, and
+  // no Date.UTC quirk that maps years 0-99 to 1900-1999.
+  const ms =
+    daysFromCivil(year, month, day) * 86_400_000 +
+    hour * 3_600_000 +
+    minute * 60_000 +
+    second * 1_000 +
+    millis -
+    offsetMinutes * 60_000;
+  return { ms, hasTime };
+}
+
+/**
+ * Days since 1970-01-01 for a proleptic Gregorian date (Howard Hinnant's
+ * days_from_civil algorithm). Valid for any year, including 0-99.
+ */
+function daysFromCivil(year: number, month: number, day: number): number {
+  const y = month <= 2 ? year - 1 : year;
+  const era = Math.floor(y / 400);
+  const yearOfEra = y - era * 400;
+  const dayOfYear = Math.floor((153 * (month + (month > 2 ? -3 : 9)) + 2) / 5) + day - 1;
+  const dayOfEra = yearOfEra * 365 + Math.floor(yearOfEra / 4) - Math.floor(yearOfEra / 100) + dayOfYear;
+  return era * 146_097 + dayOfEra - 719_468;
 }
 
 /**

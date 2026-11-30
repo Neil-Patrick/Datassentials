@@ -1,4 +1,4 @@
-import { formatIsoDate, parseIsoDate } from "./dates";
+import { formatIsoDate, type ParsedDate } from "./dates";
 import { ValueCounter } from "./counter";
 import { classifyValue, conformsTo, emptyKindCounts, inferColumnType } from "./infer";
 import {
@@ -44,11 +44,14 @@ export const ENGINE_VERSION = "0.1.0";
 const KINDS: readonly ValueKind[] = ["boolean", "integer", "float", "date", "string"];
 const MISSING_CODE = 255;
 
+/** Progress steps: columns report 0..1; duplicate detection has no fraction. */
+export type ProfileStep = "columns" | "duplicates";
+
 export function profileTable(
   table: Table,
   source: DatasetSource,
   issues: ParseIssue[] = [],
-  onProgress?: (fraction: number) => void,
+  onProgress?: (step: ProfileStep, fraction: number | null) => void,
 ): DatasetProfile {
   const rowCount = table.rows.length;
   const columnCount = table.columns.length;
@@ -59,15 +62,18 @@ export function profileTable(
     const column = profileColumn(table.rows, header, rowCount);
     missingCellCount += column.missingCount;
     columns.push(column);
-    onProgress?.((i + 1) / columnCount);
+    onProgress?.("columns", (i + 1) / columnCount);
   });
+
+  onProgress?.("duplicates", null);
+  const duplicateRowCount = countDuplicateRows(table.rows);
 
   const totalCells = rowCount * columnCount;
   return {
     source,
     rowCount,
     columnCount,
-    duplicateRowCount: countDuplicateRows(table.rows),
+    duplicateRowCount,
     totalCells,
     missingCellCount,
     missingPct: totalCells === 0 ? 0 : (missingCellCount / totalCells) * 100,
@@ -89,6 +95,19 @@ function profileColumn(rows: readonly Cell[][], header: ColumnHeader, rowCount: 
   // Keeps first-seen order, which gives the examples.
   const counts = new ValueCounter();
   let missingCount = 0;
+  // Date range is collected while classifying, so dates are parsed once.
+  // Only date-kind values reach onDate, and only those count toward a
+  // date column, so this equals the range of the conforming values.
+  let dateMin = Infinity;
+  let dateMax = -Infinity;
+  let dateCount = 0;
+  let dateHasTime = false;
+  const onDate = (parsed: ParsedDate) => {
+    dateCount++;
+    if (parsed.ms < dateMin) dateMin = parsed.ms;
+    if (parsed.ms > dateMax) dateMax = parsed.ms;
+    if (parsed.hasTime) dateHasTime = true;
+  };
 
   for (let r = 0; r < rowCount; r++) {
     const value = rows[r][col];
@@ -97,7 +116,7 @@ function profileColumn(rows: readonly Cell[][], header: ColumnHeader, rowCount: 
       missingCount++;
       continue;
     }
-    const kind = classifyValue(value);
+    const kind = classifyValue(value, onDate);
     kinds[r] = KINDS.indexOf(kind);
     kindCounts[kind]++;
     counts.add(String(value));
@@ -108,10 +127,6 @@ function profileColumn(rows: readonly Cell[][], header: ColumnHeader, rowCount: 
 
   // Second pass: values for stats, and samples of values that don't fit.
   const numbers: number[] = [];
-  let dateMin = Infinity;
-  let dateMax = -Infinity;
-  let dateCount = 0;
-  let dateHasTime = false;
   // A small array, not a Set: at most a few entries, compared with ===.
   const nonConforming: string[] = [];
 
@@ -128,12 +143,6 @@ function profileColumn(rows: readonly Cell[][], header: ColumnHeader, rowCount: 
     }
     if (type === "integer" || type === "float") {
       numbers.push(typeof value === "number" ? value : Number(String(value).trim()));
-    } else if (type === "date") {
-      const parsed = parseIsoDate(String(value).trim())!;
-      dateCount++;
-      if (parsed.ms < dateMin) dateMin = parsed.ms;
-      if (parsed.ms > dateMax) dateMax = parsed.ms;
-      if (parsed.hasTime) dateHasTime = true;
     }
   }
 
@@ -182,8 +191,8 @@ function profileColumn(rows: readonly Cell[][], header: ColumnHeader, rowCount: 
  * Rows that exactly repeat an earlier row; missing values compare equal,
  * and the JSON number 1 differs from the string "1".
  *
- * Memory-light but exact: each row gets a 53-bit hash, row indices are
- * sorted by hash, and rows that share a hash are compared cell by cell.
+ * Memory-light but exact: each row gets a 53-bit hash, and only rows that
+ * share a hash with another row are compared cell by cell.
  * A hash collision can only cost time, never change the count.
  * `hashRow` is injectable so tests can force collisions.
  */
@@ -193,28 +202,26 @@ export function countDuplicateRows(
 ): number {
   const n = rows.length;
   const hashes = new Float64Array(n);
-  const order = new Uint32Array(n);
-  for (let i = 0; i < n; i++) {
-    hashes[i] = hashRow(rows[i]);
-    order[i] = i;
-  }
-  // Equal hashes end up adjacent, in original row order.
-  order.sort((a, b) => hashes[a] - hashes[b] || a - b);
+  for (let i = 0; i < n; i++) hashes[i] = hashRow(rows[i]);
 
+  // Find hashes that occur more than once. Sorting a plain copy uses the
+  // engine's fast native numeric sort (no comparator).
+  const sorted = hashes.slice().sort();
+  const repeated = new Set<number>();
+  for (let i = 1; i < n; i++) if (sorted[i] === sorted[i - 1]) repeated.add(sorted[i]);
+  if (repeated.size === 0) return 0;
+
+  // Only rows with a repeated hash can be duplicates. Walk them in row order
+  // and compare against the distinct rows already seen with that hash.
   let duplicates = 0;
-  const distinct: number[] = [];
-  for (let start = 0; start < n; ) {
-    let end = start + 1;
-    while (end < n && hashes[order[end]] === hashes[order[start]]) end++;
-    if (end - start > 1) {
-      distinct.length = 0;
-      for (let k = start; k < end; k++) {
-        const row = rows[order[k]];
-        if (distinct.some((d) => rowsEqual(rows[d], row))) duplicates++;
-        else distinct.push(order[k]);
-      }
-    }
-    start = end;
+  const groups = new Map<number, number[]>();
+  for (let i = 0; i < n; i++) {
+    const h = hashes[i];
+    if (!repeated.has(h)) continue;
+    const seen = groups.get(h);
+    if (seen === undefined) groups.set(h, [i]);
+    else if (seen.some((d) => rowsEqual(rows[d], rows[i]))) duplicates++;
+    else seen.push(i);
   }
   return duplicates;
 }

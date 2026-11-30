@@ -24,6 +24,7 @@ export const copy = {
       reading: "Reading the file…",
       parsing: "Parsing rows…",
       profiling: "Profiling columns…",
+      duplicates: "Checking for duplicate rows…",
     } satisfies Record<AnalysisPhase, string>,
     progressLabel: "Analysis progress",
     done: (fileName: string, rows: number, columns: number) =>

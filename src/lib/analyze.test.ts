@@ -24,7 +24,7 @@ describe("runAnalysis: success", () => {
   it("emits progress through each phase, then one result", async () => {
     const events = await collect(input("a,b\n1,2\n3,4"));
     const phases = events.filter((e) => e.type === "progress").map((e) => e.phase);
-    expect([...new Set(phases)]).toEqual(["reading", "parsing", "profiling"]);
+    expect([...new Set(phases)]).toEqual(["reading", "parsing", "profiling", "duplicates"]);
 
     const result = final(events);
     expect(result.type).toBe("result");
@@ -33,11 +33,11 @@ describe("runAnalysis: success", () => {
     expect(result.profile.source).toEqual({ fileName: "data.csv", format: "csv", sizeBytes: 11, delimiter: "," });
   });
 
-  it("keeps progress fractions within 0..1 (or null while reading)", async () => {
+  it("keeps progress fractions within 0..1 (null while reading and checking duplicates)", async () => {
     const events = await collect(input("a\n1"));
     for (const e of events) {
       if (e.type !== "progress") continue;
-      if (e.phase === "reading") expect(e.fraction).toBeNull();
+      if (e.phase === "reading" || e.phase === "duplicates") expect(e.fraction).toBeNull();
       else expect(e.fraction).toBeGreaterThanOrEqual(0);
       if (e.fraction !== null) expect(e.fraction).toBeLessThanOrEqual(1);
     }

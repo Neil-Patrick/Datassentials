@@ -68,11 +68,19 @@ describe("profileTable: dataset level", () => {
     }
   });
 
-  it("reports progress per column, ending at 1", () => {
+  it("reports progress per column, then the duplicate check", () => {
     const { table } = parseDelimited("a,b,c,d\n1,2,3,4", { format: "csv" });
-    const fractions: number[] = [];
-    profileTable(table, CSV_SOURCE, [], (f) => fractions.push(f));
-    expect(fractions).toEqual([0.25, 0.5, 0.75, 1]);
+    const steps: string[] = [];
+    profileTable(table, CSV_SOURCE, [], (step, f) => steps.push(`${step}:${f}`));
+    expect(steps).toEqual(["columns:0.25", "columns:0.5", "columns:0.75", "columns:1", "duplicates:null"]);
+  });
+
+  it("finds the date range of a date column with a few non-dates", () => {
+    const dates = Array.from({ length: 40 }, (_, i) => `2024-02-${String((i % 28) + 1).padStart(2, "0")}`);
+    const c = col(profileCsv(`d\n${[...dates, "unknown", "2023-12-31"].join("\n")}`), "d");
+    expect(c.type).toBe("date");
+    expect(c.stats).toEqual({ kind: "date", count: 41, min: "2023-12-31", max: "2024-02-28" });
+    expect(c.nonConformingExamples).toEqual(["unknown"]);
   });
 
   it("is deterministic", () => {
