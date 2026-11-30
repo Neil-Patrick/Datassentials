@@ -1,11 +1,16 @@
 "use client";
 
-import { useId, useRef, useState, type DragEvent } from "react";
+import { useId, useRef, useState, type DragEvent, type ReactNode } from "react";
 import { copy } from "@/content/copy";
 import { FILE_INPUT_ACCEPT } from "@/lib/parse/format";
+import { buttonPrimary, buttonSecondary, sheet, sheetHeading } from "./ui";
 
 interface FileDropZoneProps {
   onFile: (file: File, extraFilesIgnored: boolean) => void;
+  /** Shown under the drop area inside the same sheet (status, Clear). */
+  children?: ReactNode;
+  /** Once a dataset is loaded, choosing another file is no longer the main action. */
+  secondary?: boolean;
 }
 
 /**
@@ -14,7 +19,7 @@ interface FileDropZoneProps {
  * The input is cleared right after a pick, so the page never keeps the
  * file in the DOM and choosing the same file again still works.
  */
-export function FileDropZone({ onFile }: FileDropZoneProps) {
+export function FileDropZone({ onFile, children, secondary = false }: FileDropZoneProps) {
   const inputRef = useRef<HTMLInputElement>(null);
   const [dragging, setDragging] = useState(false);
   const hintId = useId();
@@ -47,22 +52,29 @@ export function FileDropZone({ onFile }: FileDropZoneProps) {
       onDragOver={onDragOver}
       onDragLeave={onDragLeave}
       onDrop={onDrop}
-      className={`flex flex-col items-start gap-3 rounded-lg border-2 border-dashed p-6 ${
-        dragging ? "border-foreground" : "border-foreground/40"
-      }`}
+      className={`${sheet} flex flex-col gap-4`}
     >
-      <h2 id={`${hintId}-label`} className="text-lg font-semibold">
+      <h2 id={`${hintId}-label`} className={sheetHeading}>
         {copy.dropZone.label}
       </h2>
-      <p id={hintId}>{dragging ? copy.dropZone.dragActive : copy.dropZone.hint}</p>
-      <button
-        type="button"
-        aria-describedby={hintId}
-        onClick={() => inputRef.current?.click()}
-        className="min-h-11 rounded-md bg-foreground px-4 py-2 font-medium text-background focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-foreground"
+      <div
+        className={`flex flex-col items-center gap-3 rounded-sheet border-2 border-dashed px-4 py-6 text-center ${
+          dragging ? "border-req bg-surface" : "border-rule-strong bg-sunken"
+        }`}
       >
-        {copy.dropZone.button}
-      </button>
+        <p id={hintId} className="max-w-prose">
+          {dragging ? copy.dropZone.dragActive : copy.dropZone.hint}
+        </p>
+        <button
+          type="button"
+          aria-describedby={hintId}
+          onClick={() => inputRef.current?.click()}
+          className={secondary ? buttonSecondary : buttonPrimary}
+        >
+          {copy.dropZone.button}
+        </button>
+      </div>
+      {children}
       <input
         ref={inputRef}
         type="file"

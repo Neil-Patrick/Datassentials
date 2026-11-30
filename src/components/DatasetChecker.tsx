@@ -18,6 +18,7 @@ import { FitReportView } from "./FitReportView";
 import { ProfileView } from "./ProfileView";
 import { RequirementsForm } from "./RequirementsForm";
 import { StatusRegion } from "./StatusRegion";
+import { buttonSecondary, sheet } from "./ui";
 
 /** The tool: file input, analysis status, requirements, results, and Clear. */
 export function DatasetChecker() {
@@ -63,31 +64,36 @@ export function DatasetChecker() {
     clear();
   }
 
+  const done = state.status === "done";
+
+  // Desktop: load and requirements on the left (5/12), report and export on
+  // the right (7/12), profile across the bottom. Phones: one column in that
+  // same task order. Before a dataset is loaded, only the load sheet shows.
   return (
-    <div className="mt-6 flex flex-col gap-4">
-      <FileDropZone
-        onFile={(file, extraFilesIgnored) => {
-          setNote(extraFilesIgnored ? copy.errors.multipleFiles : null);
-          setFormMessage(null);
-          setReport(null);
-          analyze(file);
-        }}
-      />
-
-      <StatusRegion state={state} note={note} />
-
-      {state.status !== "idle" && (
-        <button
-          type="button"
-          onClick={clearAll}
-          className="min-h-11 self-start rounded-md border border-foreground px-4 py-2 font-medium focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-foreground"
+    <div
+      className={`mt-6 grid gap-5 ${
+        done ? "lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:items-start" : "max-w-2xl"
+      }`}
+    >
+      <div className="flex min-w-0 flex-col gap-5">
+        <FileDropZone
+          secondary={done}
+          onFile={(file, extraFilesIgnored) => {
+            setNote(extraFilesIgnored ? copy.errors.multipleFiles : null);
+            setFormMessage(null);
+            setReport(null);
+            analyze(file);
+          }}
         >
-          {copy.clear}
-        </button>
-      )}
+          <StatusRegion state={state} note={note} />
+          {state.status !== "idle" && (
+            <button type="button" onClick={clearAll} className={`${buttonSecondary} self-start`}>
+              {copy.clear}
+            </button>
+          )}
+        </FileDropZone>
 
-      {state.status === "done" && (
-        <>
+        {done && (
           <RequirementsForm
             columnNames={state.profile.columns.map((c) => c.name)}
             draft={draft}
@@ -97,9 +103,22 @@ export function DatasetChecker() {
             onSubmit={checkFit}
             submitCount={submitCount}
           />
-          {report && <FitReportView report={report} />}
-          <ExportButtons profile={state.profile} report={report} />
-          <ProfileView profile={state.profile} />
+        )}
+      </div>
+
+      {done && (
+        <>
+          <div className="flex min-w-0 flex-col gap-5">
+            {report && (
+              <div className={sheet}>
+                <FitReportView report={report} />
+              </div>
+            )}
+            <ExportButtons profile={state.profile} report={report} />
+          </div>
+          <div className={`${sheet} min-w-0 lg:col-span-2`}>
+            <ProfileView profile={state.profile} />
+          </div>
         </>
       )}
     </div>

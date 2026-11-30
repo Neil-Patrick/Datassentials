@@ -9,6 +9,7 @@ import {
   type FieldKey,
   type RequirementsDraft,
 } from "@/lib/requirements";
+import { buttonPrimary, buttonSecondary, field, hint, ruling, sheet, sheetHeading } from "./ui";
 
 const t = copy.requirements;
 
@@ -24,9 +25,6 @@ interface RequirementsFormProps {
   /** Increases on each submit, so focus moves to the first error each time. */
   submitCount: number;
 }
-
-const inputClass =
-  "min-h-11 w-full rounded-md border border-foreground/50 bg-background px-3 py-2 aria-invalid:border-2 aria-invalid:border-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-foreground";
 
 /**
  * Requirements form. Controlled: the parent owns the draft so Clear can
@@ -63,11 +61,11 @@ export function RequirementsForm({
   }
 
   return (
-    <section aria-labelledby={`${id}-heading`}>
-      <h2 id={`${id}-heading`} className="text-lg font-semibold">
+    <section aria-labelledby={`${id}-heading`} className={sheet}>
+      <h2 id={`${id}-heading`} className={sheetHeading}>
         {t.heading}
       </h2>
-      <p className="mt-1">{t.intro}</p>
+      <p className={`mt-1 ${hint}`}>{t.intro}</p>
 
       <datalist id={listId}>
         {columnNames.map((name, i) => (
@@ -75,7 +73,7 @@ export function RequirementsForm({
         ))}
       </datalist>
 
-      <form ref={formRef} noValidate onSubmit={handleSubmit} className="mt-4 flex flex-col gap-6">
+      <form ref={formRef} noValidate onSubmit={handleSubmit} className="mt-5 flex flex-col gap-7">
         <Group legend={t.rows.legend}>
           <TextField
             id={`${id}-minRows`}
@@ -89,10 +87,10 @@ export function RequirementsForm({
 
         <Group legend={t.columns.legend}>
           <div className="flex flex-col gap-1">
-            <label htmlFor={`${id}-required`} className="font-medium">
+            <label htmlFor={`${id}-required`} className="font-semibold">
               {t.columns.required}
             </label>
-            <p id={`${id}-required-hint`} className="text-sm">
+            <p id={`${id}-required-hint`} className={hint}>
               {t.columns.requiredHint}
             </p>
             <textarea
@@ -101,13 +99,13 @@ export function RequirementsForm({
               onChange={(e) => set({ requiredColumns: e.target.value })}
               aria-describedby={`${id}-required-hint`}
               rows={3}
-              className={inputClass}
+              className={field}
             />
           </div>
 
           <fieldset className="flex flex-col gap-2">
-            <legend className="font-medium">{t.columns.expectedTypes}</legend>
-            <p className="text-sm">{t.columns.expectedTypesHint}</p>
+            <legend className="font-semibold">{t.columns.expectedTypes}</legend>
+            <p className={hint}>{t.columns.expectedTypesHint}</p>
             {draft.expectedTypes.length > 0 && (
               <ul className="flex flex-col gap-3">
                 {draft.expectedTypes.map((row, i) => {
@@ -134,7 +132,7 @@ export function RequirementsForm({
                           onChange={(e) => setRow(i, { type: e.target.value as ExpectableType | "" })}
                           aria-invalid={typeError ? true : undefined}
                           aria-describedby={typeError ? `${id}-et-${i}-type-error` : undefined}
-                          className={inputClass}
+                          className={field}
                         >
                           <option value="">{t.columns.chooseType}</option>
                           {EXPECTABLE_TYPES.map((type) => (
@@ -149,7 +147,7 @@ export function RequirementsForm({
                         type="button"
                         aria-label={t.columns.remove(i + 1)}
                         onClick={() => set({ expectedTypes: draft.expectedTypes.filter((_, j) => j !== i) })}
-                        className="min-h-11 rounded-md border border-foreground/50 px-3 py-2 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-foreground"
+                        className={buttonSecondary}
                       >
                         {t.columns.removeVisible}
                       </button>
@@ -161,7 +159,7 @@ export function RequirementsForm({
             <button
               type="button"
               onClick={() => set({ expectedTypes: [...draft.expectedTypes, { column: "", type: "" }] })}
-              className="min-h-11 self-start rounded-md border border-foreground/50 px-4 py-2 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-foreground"
+              className={`${buttonSecondary} self-start`}
             >
               {t.columns.add}
             </button>
@@ -208,7 +206,7 @@ export function RequirementsForm({
         </Group>
 
         <fieldset className="flex flex-col gap-2">
-          <legend className="font-semibold">{t.duplicates.legend}</legend>
+          <legend className={ruling}>{t.duplicates.legend}</legend>
           {(["any", "none"] as const).map((value) => (
             <label key={value} className="flex min-h-11 items-center gap-3">
               <input
@@ -217,7 +215,7 @@ export function RequirementsForm({
                 value={value}
                 checked={draft.duplicates === value}
                 onChange={() => set({ duplicates: value })}
-                className="size-5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-foreground"
+                className="size-5 shrink-0"
               />
               {t.duplicates[value]}
             </label>
@@ -227,7 +225,7 @@ export function RequirementsForm({
         <div className="flex flex-col gap-2">
           <button
             type="submit"
-            className="min-h-11 self-start rounded-md bg-foreground px-4 py-2 font-medium text-background focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-foreground"
+            className={`${buttonPrimary} self-start`}
           >
             {t.submit}
           </button>
@@ -243,7 +241,7 @@ export function RequirementsForm({
 function Group({ legend, children }: { legend: string; children: ReactNode }) {
   return (
     <fieldset className="flex flex-col gap-4">
-      <legend className="font-semibold">{legend}</legend>
+      <legend className={ruling}>{legend}</legend>
       {children}
     </fieldset>
   );
@@ -265,11 +263,11 @@ function TextField({ id, label, hideLabel, hint, value, onChange, error, inputMo
   const describedBy = [hint ? `${id}-hint` : null, error ? `${id}-error` : null].filter(Boolean).join(" ");
   return (
     <div className="flex flex-col gap-1">
-      <label htmlFor={id} className={hideLabel ? "sr-only" : "font-medium"}>
+      <label htmlFor={id} className={hideLabel ? "sr-only" : "font-semibold"}>
         {label}
       </label>
       {hint && (
-        <p id={`${id}-hint`} className="text-sm">
+        <p id={`${id}-hint`} className={hint}>
           {hint}
         </p>
       )}
@@ -283,7 +281,7 @@ function TextField({ id, label, hideLabel, hint, value, onChange, error, inputMo
         autoComplete="off"
         aria-invalid={error ? true : undefined}
         aria-describedby={describedBy || undefined}
-        className={`${inputClass} sm:max-w-sm`}
+        className={field}
       />
       {error && <ErrorText id={`${id}-error`} error={error} />}
     </div>
@@ -304,7 +302,7 @@ function ErrorText({ id, error }: { id: string; error: FieldError }) {
       message = e[error.code];
   }
   return (
-    <p id={id} className="text-sm font-medium">
+    <p id={id} className="text-sm font-semibold text-fail">
       <span>{t.errorPrefix}</span> {message}
     </p>
   );

@@ -128,7 +128,7 @@ export const copy = {
       perColumn: "Maximum missing in any single column (%)",
     },
     target: {
-      legend: "Target column",
+      legend: "Class balance",
       column: "Target column",
       ratio: "Maximum class imbalance ratio",
       ratioHint: "Rows in the most common class divided by rows in the least common class. 1 means perfectly balanced.",

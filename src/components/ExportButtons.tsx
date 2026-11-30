@@ -4,6 +4,7 @@ import { useId } from "react";
 import { copy } from "@/content/copy";
 import { exportFileName, toJson, toMarkdown } from "@/lib/export";
 import type { DatasetProfile, FitReport } from "@/lib/types";
+import { buttonSecondary, hint, sheet, sheetHeading } from "./ui";
 
 const t = copy.export;
 
@@ -30,23 +31,40 @@ export function ExportButtons({ profile, report }: { profile: DatasetProfile; re
     setTimeout(() => URL.revokeObjectURL(url), 0);
   }
 
-  const buttonClass =
-    "min-h-11 rounded-md border border-foreground px-4 py-2 font-medium focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-foreground";
-
   return (
-    <section aria-labelledby={`${id}-heading`}>
-      <h2 id={`${id}-heading`} className="text-lg font-semibold">
+    <section aria-labelledby={`${id}-heading`} className={sheet}>
+      <h2 id={`${id}-heading`} className={sheetHeading}>
         {t.heading}
       </h2>
-      <p className="mt-1">{report ? t.withReport : t.withoutReport}</p>
+      <p className={`mt-1 ${hint}`}>{report ? t.withReport : t.withoutReport}</p>
       <div className="mt-3 flex flex-wrap gap-3">
-        <button type="button" onClick={() => download("md")} className={buttonClass}>
+        <button type="button" onClick={() => download("md")} className={buttonSecondary}>
+          <DownloadIcon />
           {t.markdown}
         </button>
-        <button type="button" onClick={() => download("json")} className={buttonClass}>
+        <button type="button" onClick={() => download("json")} className={buttonSecondary}>
+          <DownloadIcon />
           {t.json}
         </button>
       </div>
     </section>
+  );
+}
+
+function DownloadIcon() {
+  return (
+    <svg
+      viewBox="0 0 24 24"
+      className="size-5 shrink-0"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth={2.2}
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+      focusable="false"
+    >
+      <path d="M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 20h14" />
+    </svg>
   );
 }

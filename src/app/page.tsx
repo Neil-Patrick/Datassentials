@@ -23,7 +23,7 @@ export default function Home() {
     <>
       {/* The field book's cover band: product name and the privacy promise. */}
       <header className="border-b-4 border-band-rule bg-band text-band-ink">
-        <div className="mx-auto flex w-full max-w-5xl flex-wrap items-baseline gap-x-5 gap-y-1 px-4 py-4">
+        <div className="mx-auto flex w-full max-w-6xl flex-wrap items-baseline gap-x-5 gap-y-1 px-4 py-4">
           <h1 className="text-2xl font-bold">{copy.page.title}</h1>
           <p className="flex items-center gap-2">
             <LockIcon />
@@ -31,7 +31,7 @@ export default function Home() {
           </p>
         </div>
       </header>
-      <main className="mx-auto w-full max-w-5xl px-4 py-8">
+      <main className="mx-auto w-full max-w-6xl px-4 py-8">
         <p>{copy.page.intro}</p>
         <DatasetChecker />
       </main>

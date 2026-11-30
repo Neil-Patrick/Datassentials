@@ -31,11 +31,11 @@ export function StatusRegion({ state, note }: StatusRegionProps) {
           max={1}
           // Omitting value makes the bar indeterminate while reading.
           value={state.fraction ?? undefined}
-          className="h-2 w-full"
+          className="h-2 w-full accent-req"
         />
       )}
       <div role="alert">
-        {state.status === "error" && <p className="font-medium">{state.message}</p>}
+        {state.status === "error" && <p className="font-semibold text-fail">{state.message}</p>}
       </div>
     </div>
   );
