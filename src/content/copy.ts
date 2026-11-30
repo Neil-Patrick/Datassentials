@@ -169,6 +169,16 @@ export const copy = {
     announcement: (verdict: string, summary: string) => `Fit report: ${verdict}. ${summary}.`,
     checksHeading: "Checks",
     notCheckedHeading: "Not checked (left blank)",
+    columns: { check: "Check", need: "You need", found: "Found", result: "Result" },
+    /** "You need" cell for checks the user did not ask for (file structure). */
+    alwaysChecked: "Always checked",
+    /** Decorative stamp beside the verdict; the verdict text carries the meaning. */
+    stamps: {
+      fits: "Accepted",
+      fits_with_warnings: "Accepted with notes",
+      does_not_fit: "Rejected",
+    } satisfies Record<Verdict, string>,
+    legend: { need: "Blue ink: what you asked for", found: "Graphite: what the file contains" },
   },
   export: {
     heading: "Export",

@@ -41,10 +41,6 @@
   --color-warn: #8a5300;
   --color-fail: #b02a1f;
 
-  /* Aliases kept so existing components render until they are restyled */
-  --color-background: var(--color-surface);
-  --color-foreground: var(--color-ink);
-
   /* Type: system stacks only (no web fonts, no third-party requests) */
   --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   --font-mono: ui-monospace, "Cascadia Mono", Menlo, Consolas, monospace;

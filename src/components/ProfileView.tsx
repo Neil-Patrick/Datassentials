@@ -1,8 +1,15 @@
 import { copy } from "@/content/copy";
 import { formatBytes, formatCount, formatNumber, formatPercent } from "@/lib/format";
 import type { ColumnProfile, DatasetProfile, ValueKind } from "@/lib/types";
+import { sheetHeading } from "./ui";
 
 const t = copy.profile;
+
+/** Column heads: small tracked caps, like printed level-book rulings. */
+const headCell = "p-2 text-xs font-bold tracking-rule whitespace-nowrap text-muted uppercase";
+
+/** A dataset value: monospace on a light code ground, so it reads as data from the file. */
+const valueChip = "rounded-sm bg-code px-1 font-mono text-xs break-words whitespace-pre-wrap";
 
 /**
  * Dataset profile: summary, file structure notes, and a per-column table.
@@ -35,14 +42,14 @@ function Summary({ profile }: { profile: DatasetProfile }) {
 
   return (
     <section aria-labelledby="summary-heading">
-      <h2 id="summary-heading" className="text-lg font-semibold">
+      <h2 id="summary-heading" className={sheetHeading}>
         {t.summaryHeading}
       </h2>
-      <dl className="mt-2 grid grid-cols-[auto_1fr] gap-x-4 gap-y-1">
+      <dl className="mt-3 grid grid-cols-2 gap-px overflow-hidden rounded-sheet border border-rule bg-rule sm:grid-cols-4">
         {items.map(([label, value]) => (
-          <div key={label} className="contents">
-            <dt className="font-medium">{label}</dt>
-            <dd className="min-w-0 break-words">{value}</dd>
+          <div key={label} className="min-w-0 bg-surface px-3 py-2">
+            <dt className="text-xs font-bold tracking-rule text-muted uppercase">{label}</dt>
+            <dd className="mt-0.5 min-w-0 font-semibold break-words">{value}</dd>
           </div>
         ))}
       </dl>
@@ -53,7 +60,7 @@ function Summary({ profile }: { profile: DatasetProfile }) {
 function Issues({ profile }: { profile: DatasetProfile }) {
   return (
     <section aria-labelledby="issues-heading">
-      <h2 id="issues-heading" className="text-lg font-semibold">
+      <h2 id="issues-heading" className={sheetHeading}>
         {t.issuesHeading}
       </h2>
       <ul className="mt-2 list-disc pl-6">
@@ -61,7 +68,7 @@ function Issues({ profile }: { profile: DatasetProfile }) {
           <li key={issue.code}>
             {issue.message}
             {issue.sampleRows && issue.sampleRows.length > 0 && (
-              <span className="block text-sm">{t.issueRows(issue.sampleRows)}</span>
+              <span className="block text-sm text-muted">{t.issueRows(issue.sampleRows)}</span>
             )}
           </li>
         ))}
@@ -74,7 +81,7 @@ function ColumnTable({ columns }: { columns: ColumnProfile[] }) {
   const h = t.headers;
   return (
     <section aria-labelledby="columns-heading">
-      <h2 id="columns-heading" className="text-lg font-semibold">
+      <h2 id="columns-heading" className={sheetHeading}>
         {t.columnsHeading}
       </h2>
       {/* Keyboard users can focus the region to scroll it horizontally. */}
@@ -82,21 +89,21 @@ function ColumnTable({ columns }: { columns: ColumnProfile[] }) {
         role="region"
         aria-label={t.tableScrollLabel}
         tabIndex={0}
-        className="mt-2 max-w-full overflow-x-auto rounded-md border border-foreground/30 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-foreground"
+        className="mt-3 max-w-full overflow-x-auto rounded-sheet border border-rule"
       >
         <table className="w-full border-collapse text-left text-sm">
           <caption className="sr-only">{t.tableCaption}</caption>
           <thead>
-            <tr className="border-b border-foreground/30">
-              <th scope="col" className="sticky left-0 z-10 bg-background p-2">
+            <tr className="border-b-[3px] border-double border-ink">
+              <th scope="col" className={`sticky left-0 z-10 bg-surface ${headCell}`}>
                 {h.column}
               </th>
-              <th scope="col" className="p-2">{h.type}</th>
-              <th scope="col" className="p-2">{h.missing}</th>
-              <th scope="col" className="p-2">{h.unique}</th>
-              <th scope="col" className="p-2">{h.examples}</th>
-              <th scope="col" className="p-2">{h.details}</th>
-              <th scope="col" className="p-2">{h.nonMatching}</th>
+              <th scope="col" className={headCell}>{h.type}</th>
+              <th scope="col" className={headCell}>{h.missing}</th>
+              <th scope="col" className={headCell}>{h.unique}</th>
+              <th scope="col" className={headCell}>{h.examples}</th>
+              <th scope="col" className={headCell}>{h.details}</th>
+              <th scope="col" className={headCell}>{h.nonMatching}</th>
             </tr>
           </thead>
           <tbody>
@@ -113,11 +120,11 @@ function ColumnTable({ columns }: { columns: ColumnProfile[] }) {
 function ColumnRow({ column }: { column: ColumnProfile }) {
   const renamed = column.originalName !== column.name;
   return (
-    <tr className="border-b border-foreground/15 align-top">
-      <th scope="row" className="sticky left-0 z-10 max-w-48 bg-background p-2 font-medium break-words">
-        {column.name}
+    <tr className="border-b border-rule align-top last:border-b-0">
+      <th scope="row" className="sticky left-0 z-10 max-w-48 bg-surface p-2 font-semibold break-words">
+        <span className="font-mono text-sm">{column.name}</span>
         {renamed && (
-          <span className="block text-xs font-normal">
+          <span className="block text-xs font-normal text-muted">
             {column.originalName.trim() === "" ? t.blankHeader : t.originalHeader(column.originalName)}
           </span>
         )}
@@ -145,8 +152,8 @@ function ValueList({ values }: { values: string[] }) {
   return (
     <ul className="flex min-w-32 max-w-xs flex-col gap-1">
       {values.map((value, i) => (
-        <li key={i} className="font-mono text-xs break-words whitespace-pre-wrap">
-          {value}
+        <li key={i}>
+          <span className={valueChip}>{value}</span>
         </li>
       ))}
     </ul>
@@ -174,11 +181,11 @@ function Details({ column }: { column: ColumnProfile }) {
   } else if (column.topValues) {
     return (
       <div className="min-w-40">
-        <p className="font-medium">{s.top}</p>
+        <p className="text-xs font-bold tracking-rule text-muted uppercase">{s.top}</p>
         <ol className="flex max-w-xs flex-col gap-1">
           {column.topValues.map(({ value, count }, i) => (
             <li key={i} className="flex justify-between gap-3">
-              <span className="font-mono text-xs break-words whitespace-pre-wrap">{value}</span>
+              <span className={valueChip}>{value}</span>
               <span className="whitespace-nowrap">{formatCount(count)}</span>
             </li>
           ))}
@@ -195,7 +202,7 @@ function Details({ column }: { column: ColumnProfile }) {
     <dl className="grid min-w-40 grid-cols-[auto_1fr] gap-x-3">
       {rows.map(([label, value]) => (
         <div key={label} className="contents">
-          <dt className="whitespace-nowrap">{label}</dt>
+          <dt className="whitespace-nowrap text-muted">{label}</dt>
           <dd className="break-words">{value}</dd>
         </div>
       ))}

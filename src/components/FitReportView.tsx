@@ -1,7 +1,9 @@
 import { useId } from "react";
 import { copy } from "@/content/copy";
 import { countByStatus, REQUIREMENT_LABELS, uncheckedRequirements } from "@/lib/evaluate";
+import { requirementText } from "@/lib/needs";
 import type { CheckStatus, FitReport, Verdict } from "@/lib/types";
+import { sheetHeading } from "./ui";
 
 const t = copy.report;
 
@@ -11,54 +13,113 @@ const VERDICT_STATUS: Record<Verdict, CheckStatus> = {
   does_not_fit: "fail",
 };
 
+const STATUS_INK: Record<CheckStatus, string> = {
+  pass: "text-pass",
+  warn: "text-warn",
+  fail: "text-fail",
+};
+
+/** Level-book columns: Check, You need, Found, Result. */
+const ROW_GRID = "sm:grid-cols-[minmax(0,1.1fr)_minmax(0,0.9fr)_minmax(0,1.7fr)_6.5rem] sm:gap-4";
+
 /**
- * Fit report: verdict, one entry per check, and the requirements that were
- * not checked. Status is always shown as a shape plus a word, never colour
- * alone. The verdict is announced by the form's status message, so this
- * component has no live region of its own.
+ * Fit report, laid out like a surveyor's level book: the boxed verdict, then
+ * one ruled entry per check with what the user asked for (blue ink) beside
+ * what the file contains (graphite). Status is always a shape plus a word,
+ * never colour alone; screen readers hear "Fail: Minimum rows. You need: ...
+ * Found: ..." per entry. The verdict is announced by the form's status
+ * message, so this component has no live region of its own.
  */
 export function FitReportView({ report }: { report: FitReport }) {
   const id = useId();
   const counts = countByStatus(report.checks);
   const unchecked = uncheckedRequirements(report.requirements);
+  const verdictStatus = VERDICT_STATUS[report.verdict];
+  const c = t.columns;
 
   return (
-    <section aria-labelledby={`${id}-heading`} className="flex flex-col gap-4">
-      <h2 id={`${id}-heading`} className="text-lg font-semibold">
+    <section aria-labelledby={`${id}-heading`} className="flex flex-col gap-5">
+      <h2 id={`${id}-heading`} className={sheetHeading}>
         {t.heading}
       </h2>
 
-      <div className="flex items-start gap-3 rounded-md border-2 border-foreground p-4">
-        <StatusIcon status={VERDICT_STATUS[report.verdict]} className="mt-0.5 size-7 shrink-0" />
-        <div>
-          <p className="text-xl font-semibold">{t.verdicts[report.verdict]}</p>
-          <p>{t.summary(counts)}</p>
+      <div className="flex flex-wrap items-start gap-x-4 gap-y-3 rounded-sheet border-2 border-ink bg-verdict p-4">
+        <StatusIcon status={verdictStatus} className={`mt-0.5 size-8 shrink-0 ${STATUS_INK[verdictStatus]}`} />
+        <div className="min-w-0 flex-1 basis-48">
+          <p className="text-2xl leading-tight font-extrabold">{t.verdicts[report.verdict]}</p>
+          <p className="mt-1">{t.summary(counts)}</p>
         </div>
+        <span
+          aria-hidden="true"
+          className={`ml-12 self-center rounded-sheet border-2 border-current px-2 py-1 text-xs font-extrabold tracking-rule uppercase sm:ml-0 ${STATUS_INK[verdictStatus]}`}
+        >
+          {t.stamps[report.verdict]}
+        </span>
       </div>
 
       <div>
         <h3 className="font-semibold">{t.checksHeading}</h3>
-        <ul className="mt-2 flex flex-col gap-3">
-          {report.checks.map((check) => (
-            <li key={check.id} className="flex items-start gap-3">
-              <StatusIcon status={check.status} className="mt-0.5 size-5 shrink-0" />
-              <div className="min-w-0 break-words">
-                <p>
-                  <span className="font-semibold">{t.statuses[check.status]}:</span> {check.label}
+        <div
+          aria-hidden="true"
+          className={`mt-2 hidden border-b-[3px] border-double border-ink pb-1 text-xs font-bold tracking-rule text-muted uppercase sm:grid ${ROW_GRID}`}
+        >
+          <span>{c.check}</span>
+          <span>{c.need}</span>
+          <span>{c.found}</span>
+          <span>{c.result}</span>
+        </div>
+        <ul className="mt-2 border-t-[3px] border-double border-ink sm:mt-0 sm:border-t-0">
+          {report.checks.map((check) => {
+            const need = requirementText(check, report.requirements);
+            return (
+              <li key={check.id} className={`grid gap-1 border-b border-rule py-3 ${ROW_GRID}`}>
+                <p className="min-w-0 font-semibold break-words">
+                  <span className="sr-only">{t.statuses[check.status]}: </span>
+                  {check.label}
                 </p>
-                <p className="text-sm">{check.reason}</p>
-              </div>
-            </li>
-          ))}
+                <p className="min-w-0 break-words">
+                  <span className="text-sm text-muted sm:sr-only">{c.need}: </span>
+                  {need === null ? (
+                    <span className="text-muted">{t.alwaysChecked}</span>
+                  ) : (
+                    <span className="font-semibold text-req">{need}</span>
+                  )}
+                </p>
+                <p className="min-w-0 break-words">
+                  <span className="text-sm text-muted sm:sr-only">{c.found}: </span>
+                  {check.reason}
+                </p>
+                <p
+                  aria-hidden="true"
+                  className={`order-first flex items-center gap-1.5 font-bold sm:order-none ${STATUS_INK[check.status]}`}
+                >
+                  <StatusIcon status={check.status} className="size-5 shrink-0" />
+                  {t.statuses[check.status]}
+                </p>
+              </li>
+            );
+          })}
         </ul>
+        <p className="mt-3 flex flex-wrap gap-x-5 gap-y-1 text-sm text-muted">
+          <span className="inline-flex items-center gap-2">
+            <span aria-hidden="true" className="h-1 w-4 bg-req" />
+            {t.legend.need}
+          </span>
+          <span className="inline-flex items-center gap-2">
+            <span aria-hidden="true" className="h-1 w-4 bg-ink" />
+            {t.legend.found}
+          </span>
+        </p>
       </div>
 
       {unchecked.length > 0 && (
         <div>
           <h3 className="font-semibold">{t.notCheckedHeading}</h3>
-          <ul className="mt-2 list-disc pl-6">
+          <ul className="mt-2 flex flex-wrap gap-2">
             {unchecked.map((key) => (
-              <li key={key}>{REQUIREMENT_LABELS[key]}</li>
+              <li key={key} className="rounded-sheet border border-dashed border-rule-strong px-2 py-1 text-sm text-muted">
+                {REQUIREMENT_LABELS[key]}
+              </li>
             ))}
           </ul>
         </div>
