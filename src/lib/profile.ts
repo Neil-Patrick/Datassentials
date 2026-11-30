@@ -1,4 +1,5 @@
 import { formatIsoDate, parseIsoDate } from "./dates";
+import { ValueCounter } from "./counter";
 import { classifyValue, conformsTo, emptyKindCounts, inferColumnType } from "./infer";
 import {
   DISPLAY_VALUE_MAX_CHARS,
@@ -85,8 +86,8 @@ function profileColumn(rows: readonly Cell[][], header: ColumnHeader, rowCount: 
   const kindCounts = emptyKindCounts();
   // Kind of each row's value, so the second pass doesn't re-classify.
   const kinds = new Uint8Array(rowCount);
-  // Insertion order of a Map is first-seen order, which gives the examples.
-  const counts = new Map<string, number>();
+  // Keeps first-seen order, which gives the examples.
+  const counts = new ValueCounter();
   let missingCount = 0;
 
   for (let r = 0; r < rowCount; r++) {
@@ -99,8 +100,7 @@ function profileColumn(rows: readonly Cell[][], header: ColumnHeader, rowCount: 
     const kind = classifyValue(value);
     kinds[r] = KINDS.indexOf(kind);
     kindCounts[kind]++;
-    const key = String(value);
-    counts.set(key, (counts.get(key) ?? 0) + 1);
+    counts.add(String(value));
   }
 
   const uniqueCount = counts.size;
@@ -112,14 +112,18 @@ function profileColumn(rows: readonly Cell[][], header: ColumnHeader, rowCount: 
   let dateMax = -Infinity;
   let dateCount = 0;
   let dateHasTime = false;
-  const nonConforming = new Set<string>();
+  // A small array, not a Set: at most a few entries, compared with ===.
+  const nonConforming: string[] = [];
 
   for (let r = 0; r < rowCount; r++) {
     if (kinds[r] === MISSING_CODE) continue;
     const kind = KINDS[kinds[r]];
     const value = rows[r][col] as Exclude<Cell, null>;
     if (!conformsTo(kind, type)) {
-      if (nonConforming.size < NON_CONFORMING_EXAMPLES_LIMIT) nonConforming.add(String(value));
+      if (nonConforming.length < NON_CONFORMING_EXAMPLES_LIMIT) {
+        const text = String(value);
+        if (!nonConforming.includes(text)) nonConforming.push(text);
+      }
       continue;
     }
     if (type === "integer" || type === "float") {
@@ -160,16 +164,16 @@ function profileColumn(rows: readonly Cell[][], header: ColumnHeader, rowCount: 
     uniqueCount,
     kindCounts,
     conformingCount,
-    nonConformingExamples: Array.from(nonConforming, truncateForDisplay),
-    examples: Array.from(counts.keys()).slice(0, EXAMPLES_LIMIT).map(truncateForDisplay),
+    nonConformingExamples: nonConforming.map(truncateForDisplay),
+    examples: counts.keys().slice(0, EXAMPLES_LIMIT).map(truncateForDisplay),
     stats,
     topValues:
       type === "categorical" || type === "boolean"
-        ? forDisplay(rankValueCounts(counts, TOP_VALUES_LIMIT))
+        ? forDisplay(rankValueCounts(counts.entries(), TOP_VALUES_LIMIT))
         : null,
     valueCounts:
       uniqueCount > 0 && uniqueCount <= VALUE_COUNTS_MAX_DISTINCT
-        ? forDisplay(rankValueCounts(counts))
+        ? forDisplay(rankValueCounts(counts.entries()))
         : null,
   };
 }

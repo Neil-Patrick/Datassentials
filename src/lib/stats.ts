@@ -55,7 +55,10 @@ function compareStrings(a: string, b: string): number {
  * code-unit order so the result is the same on every machine.
  * @param limit keep only the first `limit` entries
  */
-export function rankValueCounts(counts: ReadonlyMap<string, number>, limit?: number): ValueCount[] {
+export function rankValueCounts(
+  counts: Iterable<readonly [string, number]>,
+  limit?: number,
+): ValueCount[] {
   const ranked = Array.from(counts, ([value, count]) => ({ value, count }));
   ranked.sort((a, b) => b.count - a.count || compareStrings(a.value, b.value));
   return limit === undefined ? ranked : ranked.slice(0, limit);
