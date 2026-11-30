@@ -40,7 +40,8 @@ const CHECK_LABELS = {
   fileStructure: "File structure",
 };
 
-const TYPE_NAMES: Record<ColumnType, string> = {
+/** Display names of column types. Shared by reasons and exports. */
+export const TYPE_NAMES: Record<ColumnType, string> = {
   integer: "Integer",
   float: "Decimal",
   boolean: "Boolean",
