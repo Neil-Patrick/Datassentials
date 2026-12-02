@@ -41,8 +41,10 @@ Your spec in magenta against neutral facts, plus hatching wherever the file is o
 
 ## Unresolved
 
-- The hero headline and the step wording are proposals, not approved yet.
-- Whether the stamp words ("Accepted" / "Accepted with notes" / "Rejected") stay as they are in the new style. The user kept them on 2026-12-01.
+Nothing open. Resolved on 2026-12-02:
+- The hero headline, lead, buttons, example caption and step wording were approved by the user verbatim (src/content/copy.ts).
+- The stamp words ("Accepted" / "Accepted with notes" / "Rejected") stay.
+- Finish review: the user declined the open steps row and the larger hero proof card.
 
 ## Direction contract
 

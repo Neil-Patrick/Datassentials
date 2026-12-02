@@ -73,7 +73,7 @@ node scripts/generate-samples.mjs
 ## Stack
 
 - [Next.js](https://nextjs.org) 16 (App Router, Turbopack), React 19, TypeScript (strict)
-- Tailwind CSS v4, with design tokens in [src/app/globals.css](src/app/globals.css)
+- Tailwind CSS v4, with design tokens in [src/app/globals.css](src/app/globals.css); fonts self-hosted through `next/font`
 - [Papa Parse](https://www.papaparse.com) for CSV and TSV, and the native `JSON.parse` for JSON
 - Vitest for unit tests and Playwright for end-to-end tests
 - Hosted on Vercel
@@ -138,4 +138,4 @@ scripts/        sample generator
   - status announced through live regions
   - 44px targets and WCAG AA contrast in light and dark
   - reduced motion respected
-- **Design:** a "field book" look, like a surveyor's level book. Your requirements are always in blue ink and what the file contains is in graphite, so the report shows at a glance where your spec meets the data.
+- **Design:** "The Exposure Record", dark-first with a light theme that follows your system. Your requirements are always in magenta and what the file contains stays neutral; hatching marks every place the data misses the target, so the verdict reads at a glance even without colour. Fonts (Barlow Condensed, Manrope, JetBrains Mono) are self-hosted, and all motion is CSS that stops under reduced motion. The full system is in [DESIGN.md](DESIGN.md).

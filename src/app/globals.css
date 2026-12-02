@@ -30,7 +30,7 @@
   --color-on-accent: #1a0313; /* primary button text */
   --color-focus: #ff7ad6;
 
-  /* Status inks (always paired with an icon and a word; hatching in step 4) */
+  /* Status inks (always paired with an icon and a word; hatched where they mark a bar) */
   --color-pass: #6ee7a0;
   --color-warn: #fbbf6a;
   --color-fail: #ff6f7d;
