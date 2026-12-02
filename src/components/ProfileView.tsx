@@ -8,8 +8,8 @@ import { hint, sheetHeading, valueChip } from "./ui";
 
 const t = copy.profile;
 
-/** Stat tiles: a raised card, a small caps label, and the number in display caps. */
-const tile = "min-w-0 rounded-control border border-line bg-surface-a p-4";
+/** Stat tiles: open, divided by a hairline above, with the number in display caps. */
+const tile = "min-w-0 border-t border-line-strong pt-3";
 const tileLabel = "text-xs font-bold tracking-rule text-muted uppercase";
 const tileValue = "mt-1 font-display text-display font-bold tracking-display proportional-nums";
 
@@ -53,7 +53,7 @@ function Summary({ profile }: { profile: DatasetProfile }) {
         {t.summaryHeading}
       </h2>
       {/* The headline numbers as stat tiles; missing cells also as a hatched share bar. */}
-      <dl className="mt-3 grid grid-cols-2 gap-3 sm:grid-cols-4">
+      <dl className="mt-3 grid grid-cols-2 gap-x-6 gap-y-5 sm:grid-cols-4">
         {tiles.map(([label, value]) => (
           <div key={label} className={tile}>
             <dt className={tileLabel}>{label}</dt>
@@ -71,8 +71,9 @@ function Summary({ profile }: { profile: DatasetProfile }) {
       </dl>
       {/* File facts: smaller, one line each. */}
       <dl className="mt-4 grid grid-cols-2 gap-x-6 gap-y-2 sm:grid-cols-4">
-        {facts.map(([label, value]) => (
-          <div key={label} className="min-w-0">
+        {facts.map(([label, value], i) => (
+          // The file name is the longest value: give it both columns on phones.
+          <div key={label} className={`min-w-0 ${i === 0 ? "col-span-2 sm:col-span-1" : ""}`}>
             <dt className={tileLabel}>{label}</dt>
             <dd className="mt-0.5 min-w-0 font-semibold break-words">{value}</dd>
           </div>

@@ -35,6 +35,10 @@ test("the verdict meter splits by the same counts as the summary", async ({ page
     els.map((el) => getComputedStyle(el).backgroundImage),
   );
   for (const image of images) expect(image).toContain("repeating-linear-gradient");
+
+  // The check table hatches off-target results too: one mark per warn or fail row, none for pass.
+  const marks = await report.locator("[data-hatch]").evaluateAll((els) => els.map((el) => el.getAttribute("data-hatch")));
+  expect(marks.sort()).toEqual(["fail", "fail", "warn"]);
 });
 
 test("profile visuals: stat tiles, type badges, missing bars", async ({ page }) => {

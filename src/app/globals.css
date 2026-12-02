@@ -22,7 +22,7 @@
   --color-ink: #f3f2f4; /* everything the file contains */
   --color-muted: #a6a3ab; /* secondary text */
   --color-line: #24232a; /* hairlines, card borders */
-  --color-line-strong: #46444e; /* input borders, dashed drop zone */
+  --color-line-strong: #67666e; /* input borders, dashed drop zone: 3:1 on every surface */
 
   /* The user's spec and the main action */
   --color-spec: #ff7ad6; /* everything the user asked for */
@@ -104,7 +104,7 @@
     --color-ink: #0b0b0d;
     --color-muted: #55525a;
     --color-line: #e5e4e8;
-    --color-line-strong: #a3a0a8;
+    --color-line-strong: #8c8a90;
 
     --color-spec: #a3106f;
     --color-accent: #b0127f;
@@ -188,6 +188,7 @@
   *::before,
   *::after {
     animation-duration: 0.01ms !important;
+    animation-delay: 0s !important; /* a delayed "from" state would show, e.g. an empty meter */
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;

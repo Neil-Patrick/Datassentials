@@ -1,7 +1,7 @@
 import type { CheckStatus } from "@/lib/types";
 
 /** Pass solid, warn single-hatched, fail cross-hatched: reads without colour. */
-const FILL: Record<CheckStatus, string> = {
+export const STATUS_FILL: Record<CheckStatus, string> = {
   pass: "bg-pass",
   warn: "hatch-warn",
   fail: "hatch-fail",
@@ -22,7 +22,7 @@ export function VerdictMeter({ counts, className = "" }: { counts: Record<CheckS
         <span
           key={s}
           data-status={s}
-          className={`origin-left animate-grow rounded-full ${FILL[s]}`}
+          className={`origin-left animate-grow rounded-full ${STATUS_FILL[s]}`}
           style={{ flexGrow: counts[s], animationDelay: `${ORDER.indexOf(s) * 120}ms` }}
         />
       ))}

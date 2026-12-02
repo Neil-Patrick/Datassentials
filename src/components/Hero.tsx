@@ -105,7 +105,7 @@ export function HowItWorks() {
       <ol className="grid gap-4 md:grid-cols-3">
         {t.steps.map((step, i) => (
           <li key={step.title} className="rounded-card border border-line bg-surface-a p-5">
-            <span aria-hidden="true" className="font-mono text-sm tracking-rule text-spec">
+            <span aria-hidden="true" className="font-display text-lg font-bold tracking-rule text-muted">
               {String(i + 1).padStart(2, "0")}
             </span>
             <h3 className="mt-1 font-display text-2xl leading-tight font-bold tracking-display uppercase">

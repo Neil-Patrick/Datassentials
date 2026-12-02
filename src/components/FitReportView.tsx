@@ -4,7 +4,7 @@ import { countByStatus, REQUIREMENT_LABELS, uncheckedRequirements } from "@/lib/
 import { requirementText } from "@/lib/needs";
 import type { CheckStatus, FitReport, Verdict } from "@/lib/types";
 import { sheetHeading } from "./ui";
-import { VerdictMeter } from "./VerdictMeter";
+import { STATUS_FILL, VerdictMeter } from "./VerdictMeter";
 
 const t = copy.report;
 
@@ -51,7 +51,7 @@ export function FitReportView({ report, stale = false }: { report: FitReport; st
         </p>
       )}
 
-      <div className="flex flex-wrap items-start gap-x-4 gap-y-3 rounded-card border border-line-strong bg-surface-b p-4 sm:p-5">
+      <div className="flex flex-wrap items-start gap-x-4 gap-y-3 rounded-card bg-surface-b p-4 sm:p-5">
         <StatusIcon status={verdictStatus} className={`mt-0.5 size-8 shrink-0 ${STATUS_INK[verdictStatus]}`} />
         <div className="min-w-0 flex-1 basis-48">
           <p className="font-display text-display font-bold tracking-display uppercase">{t.verdicts[report.verdict]}</p>
@@ -105,6 +105,10 @@ export function FitReportView({ report, stale = false }: { report: FitReport; st
                 >
                   <StatusIcon status={check.status} className="size-5 shrink-0" />
                   {t.statuses[check.status]}
+                  {/* Off target is hatched, as in the meter: single for warn, crossed for fail. */}
+                  {check.status !== "pass" && (
+                    <span data-hatch={check.status} className={`ml-1 h-2 w-6 rounded-r-sm ${STATUS_FILL[check.status]}`} />
+                  )}
                 </p>
               </li>
             );

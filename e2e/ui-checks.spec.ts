@@ -159,7 +159,12 @@ test("reduced motion: no element animates or transitions", async ({ page }) => {
     for (const el of document.querySelectorAll("*")) {
       for (const pseudo of [null, "::before", "::after"]) {
         const s = getComputedStyle(el, pseudo);
-        if (seconds(s.animationDuration) > 0.001 || seconds(s.transitionDuration) > 0.001) {
+        // A delay would hold an element at its "from" state (e.g. an empty meter).
+        if (
+          seconds(s.animationDuration) > 0.001 ||
+          seconds(s.transitionDuration) > 0.001 ||
+          seconds(s.animationDelay) > 0.001
+        ) {
           found.push(`${el.tagName.toLowerCase()}${pseudo ?? ""}`);
         }
       }
