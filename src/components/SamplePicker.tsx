@@ -47,10 +47,10 @@ export function SamplePicker({ onPick, disabled, collapsed, ref }: SamplePickerP
     return (
       <details ref={ref as Ref<HTMLDetailsElement>} className="group">
         {/* Our own chevron replaces the browser marker: points right when closed, down when open. */}
-        <summary className="inline-flex min-h-11 cursor-pointer list-none items-center gap-2 font-semibold hover:text-spec [&::-webkit-details-marker]:hidden">
+        <summary className="inline-flex min-h-11 cursor-pointer list-none items-center gap-2 font-semibold transition-colors duration-200 hover:text-spec [&::-webkit-details-marker]:hidden">
           <svg
             viewBox="0 0 24 24"
-            className="size-5 shrink-0 text-spec group-open:rotate-90"
+            className="size-5 shrink-0 text-spec transition-[rotate] duration-200 ease-settle group-open:rotate-90"
             fill="none"
             stroke="currentColor"
             strokeWidth={2.4}

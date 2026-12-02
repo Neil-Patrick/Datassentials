@@ -182,7 +182,8 @@ export function DatasetChecker({ intro }: { intro?: ReactNode }) {
           className={`flex min-w-0 flex-col gap-5 ${pinned ? "lg:sticky lg:top-4" : ""}`}
         >
           {report ? (
-            <div className={sheet}>
+            // Keyed by time, so every Check fit replays the rise.
+            <div key={report.generatedAt} className={`${sheet} animate-rise`}>
               <FitReportView report={report} stale={stale} />
             </div>
           ) : (
@@ -192,7 +193,7 @@ export function DatasetChecker({ intro }: { intro?: ReactNode }) {
         </div>
 
         {done && (
-          <div className={`${sheet} min-w-0 lg:col-span-2`}>
+          <div className={`${sheet} min-w-0 animate-rise lg:col-span-2`}>
             <ProfileView profile={state.profile} />
           </div>
         )}

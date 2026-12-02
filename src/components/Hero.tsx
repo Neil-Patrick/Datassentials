@@ -46,7 +46,7 @@ function ExampleVerdict() {
   const status: CheckStatus = "fail";
 
   return (
-    <figure className="min-w-0">
+    <figure className="min-w-0 animate-rise">
       <div className="grid gap-4 rounded-card border border-line-strong bg-surface p-5 shadow-panel sm:p-6">
         <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
           <StatusIcon status={status} className={`size-9 shrink-0 ${STATUS_INK[status]}`} />

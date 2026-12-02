@@ -40,7 +40,7 @@ export const viewport: Viewport = {
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="en" className={`${display.variable} ${sans.variable} ${mono.variable}`}>
-      <body className="min-h-dvh font-sans antialiased">
+      <body className="relative isolate min-h-dvh font-sans antialiased">
         {children}
       </body>
     </html>

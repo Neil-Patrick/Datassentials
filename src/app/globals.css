@@ -64,6 +64,33 @@
   --shadow-panel: inset 0 1px 0 rgb(255 255 255 / 0.04), 0 20px 50px -20px rgb(0 0 0 / 0.6);
   --shadow-glow: 0 8px 30px rgb(255 79 200 / 0.35);
   --shadow-live: 0 0 10px var(--color-pass); /* the "runs in your browser" dot */
+
+  /*
+   * Motion: one easing curve, three animations. Each ends on the resting
+   * look, so the global reduced-motion rule (which collapses durations and
+   * runs one iteration) leaves everything in its final state.
+   */
+  --ease-settle: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --animate-rise: rise 600ms var(--ease-settle) both; /* panels arriving */
+  --animate-grow: grow 900ms var(--ease-settle) both; /* meter parts filling from the left */
+  --animate-breathe: breathe 8s ease-in-out infinite alternate; /* the hero glow */
+
+  @keyframes rise {
+    from {
+      opacity: 0;
+      translate: 0 0.75rem;
+    }
+  }
+  @keyframes grow {
+    from {
+      scale: 0 1;
+    }
+  }
+  @keyframes breathe {
+    from {
+      opacity: 0.55;
+    }
+  }
 }
 
 /* Light: near-white canvas, white panels, deeper magenta. */
@@ -102,10 +129,6 @@
 @layer base {
   body {
     background-color: var(--color-bg);
-    /* A soft magenta glow behind the header and hero; fixed in size, so it
-       stays at the top however long the page gets. */
-    background-image: radial-gradient(50rem 28rem at 80% -4rem, var(--color-glow), transparent 60%);
-    background-repeat: no-repeat;
     color: var(--color-ink);
     font-variant-numeric: tabular-nums;
     caret-color: var(--color-spec);
@@ -150,6 +173,14 @@
     repeating-linear-gradient(45deg, var(--color-fail) 0 2px, transparent 2px 5px),
     repeating-linear-gradient(-45deg, var(--color-fail) 0 2px, transparent 2px 5px);
   box-shadow: inset 0 0 0 1px var(--color-fail);
+}
+
+/*
+ * A soft magenta glow behind the header and hero (see page.tsx). Its own
+ * layer, so only opacity animates; browsers pause it in background tabs.
+ */
+@utility hero-glow {
+  background-image: radial-gradient(50rem 28rem at 80% -4rem, var(--color-glow), transparent 60%);
 }
 
 @media (prefers-reduced-motion: reduce) {

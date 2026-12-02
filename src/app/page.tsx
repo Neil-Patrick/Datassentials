@@ -25,6 +25,8 @@ export default function Home() {
   const w = copy.page.wordmark;
   return (
     <>
+      {/* Decorative glow behind the top of the page; breathes slowly. */}
+      <div aria-hidden="true" className="hero-glow pointer-events-none absolute inset-x-0 top-0 -z-10 h-160 animate-breathe" />
       {/* Slim header: wordmark and the privacy promise as a live badge. */}
       <header className={`${shell} flex flex-wrap items-center gap-x-4 gap-y-2 py-4`}>
         <p className="font-display text-2xl font-bold tracking-rule uppercase">

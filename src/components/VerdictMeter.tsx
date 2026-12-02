@@ -18,7 +18,13 @@ export function VerdictMeter({ counts, className = "" }: { counts: Record<CheckS
   return (
     <div aria-hidden="true" className={`flex h-2 gap-0.5 ${className}`}>
       {ORDER.filter((s) => counts[s] > 0).map((s) => (
-        <span key={s} data-status={s} className={`rounded-full ${FILL[s]}`} style={{ flexGrow: counts[s] }} />
+        // Each part fills from the left, a beat after the one before it.
+        <span
+          key={s}
+          data-status={s}
+          className={`origin-left animate-grow rounded-full ${FILL[s]}`}
+          style={{ flexGrow: counts[s], animationDelay: `${ORDER.indexOf(s) * 120}ms` }}
+        />
       ))}
     </div>
   );

@@ -180,3 +180,19 @@ test("screenshots at every width, light and dark", async ({ page }) => {
     }
   }
 });
+
+test("motion: with motion allowed, the report rises in and its meter fills", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "no-preference" });
+  await showEverything(page);
+  const report = page.getByRole("region", { name: "Fit report" });
+  const names = await report.evaluate((el) => {
+    const panel = el.parentElement!;
+    const part = el.querySelector("[data-status]")!;
+    return [getComputedStyle(panel).animationName, getComputedStyle(part).animationName];
+  });
+  expect(names).toEqual(["rise", "grow"]);
+  // The breathing glow is decorative and never takes pointer events.
+  const glow = page.locator(".hero-glow");
+  await expect(glow).toHaveAttribute("aria-hidden", "true");
+  expect(await glow.evaluate((el) => getComputedStyle(el).pointerEvents)).toBe("none");
+});

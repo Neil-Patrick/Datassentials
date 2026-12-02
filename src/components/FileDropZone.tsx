@@ -76,7 +76,7 @@ export function FileDropZone({ onFile, children, buttonRef }: FileDropZoneProps)
         {copy.dropZone.label}
       </h2>
       <div
-        className={`flex flex-col items-center gap-3 rounded-control border-2 px-4 py-8 text-center ${
+        className={`flex flex-col items-center gap-3 rounded-control border-2 px-4 py-8 text-center transition-[border-color,background-color,box-shadow] duration-200 ${
           dragging ? "border-solid border-accent bg-surface-a shadow-glow" : "border-dashed border-line-strong bg-surface-b"
         }`}
       >

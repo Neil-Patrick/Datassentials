@@ -13,7 +13,7 @@ export const sheetHeading =
 
 /** Shared button shape, with pressed and disabled states. Hover is per kind. */
 const buttonBase =
-  "inline-flex min-h-11 cursor-pointer items-center justify-center gap-2 rounded-control border px-4 py-2 font-semibold active:translate-y-px disabled:cursor-not-allowed disabled:opacity-60 disabled:active:translate-y-0";
+  "inline-flex min-h-11 cursor-pointer items-center justify-center gap-2 rounded-control border px-4 py-2 font-semibold transition-[translate,background-color,border-color,box-shadow] duration-200 ease-settle hover:-translate-y-px active:translate-y-px disabled:cursor-not-allowed disabled:opacity-60 disabled:hover:translate-y-0 disabled:active:translate-y-0";
 
 /**
  * The page's one main action at a time (Load a dataset, then Check fit):
@@ -29,7 +29,7 @@ export const buttonSecondary = `${buttonBase} border-line-strong bg-surface-b te
  * written in magenta.
  */
 export const field =
-  "min-h-11 w-full rounded-control border border-line-strong bg-surface-b px-3 py-2 font-semibold text-spec hover:border-muted aria-invalid:border-2 aria-invalid:border-fail";
+  "min-h-11 w-full rounded-control border border-line-strong bg-surface-b px-3 py-2 font-semibold text-spec transition-colors duration-200 hover:border-muted aria-invalid:border-2 aria-invalid:border-fail";
 
 /** Group heading in the form: condensed caps over a hairline. */
 export const ruling =
