@@ -63,9 +63,8 @@ test("a file dropped outside the drop area is refused, not opened", async ({ pag
 
 test("a file dropped on the drop area is analyzed", async ({ page }) => {
   await page.goto("/");
-  // The load sheet is the first section on the page.
-  await expect(page.locator("main section").first()).toContainText("Load a dataset");
-  const zone = "main section";
+  const zone = "#load";
+  await expect(page.locator(zone)).toContainText("Load a dataset");
   expect(await dispatchFileDrag(page, zone, "dragover")).toBe(true);
   expect(await dispatchFileDrag(page, zone, "drop")).toBe(true);
   await expect(page.getByRole("status").first()).toContainText("Analyzed dropped.csv: 1 row, 2 columns.");

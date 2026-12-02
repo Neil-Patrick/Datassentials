@@ -28,6 +28,8 @@ test("on desktop the requirements start in the first viewport after a load", asy
   test.skip(isMobile, "desktop layout");
   await page.setViewportSize({ width: 1440, height: 900 });
   await load(page);
+  // The hero sits above the tool; "Load a dataset" scrolls the tool to the top.
+  await page.locator("#load").evaluate((el) => el.scrollIntoView({ block: "start" }));
   const heading = page.getByRole("heading", { name: "What do you need from this dataset?" });
   const box = await heading.boundingBox();
   expect(box!.y + box!.height).toBeLessThan(900);

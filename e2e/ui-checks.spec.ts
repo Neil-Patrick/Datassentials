@@ -117,7 +117,7 @@ test("keyboard: every control is reached in page order, with a visible focus rin
   // Start tabbing from the top: clicking the header moves the browser's
   // sequential focus starting point there (body.focus() does not).
   await page.evaluate(() => window.scrollTo(0, 0));
-  await page.locator("header h1").click();
+  await page.locator("header p").first().click();
   const reached: number[] = [];
   const unringed: string[] = [];
   for (let step = 0; step < expected + 5; step++) {

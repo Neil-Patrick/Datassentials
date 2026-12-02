@@ -67,6 +67,7 @@ export function FileDropZone({ onFile, children, secondary = false, buttonRef }:
 
   return (
     <section
+      id="load"
       aria-labelledby={`${hintId}-label`}
       onDragOver={onDragOver}
       onDragLeave={onDragLeave}

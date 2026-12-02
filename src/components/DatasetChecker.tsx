@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { useRef, useState, type ReactNode } from "react";
 import { copy } from "@/content/copy";
 import type { Sample } from "@/content/samples";
 import { useAnalysisWorker } from "@/hooks/useAnalysisWorker";
@@ -20,10 +20,15 @@ import { ProfileView } from "./ProfileView";
 import { RequirementsForm } from "./RequirementsForm";
 import { SamplePicker } from "./SamplePicker";
 import { StatusRegion } from "./StatusRegion";
+import { scrollBehavior, ToolActionsContext, type ToolActions } from "./ToolActions";
 import { buttonSecondary, sheet } from "./ui";
 
-/** The tool: file input, analysis status, requirements, results, and Clear. */
-export function DatasetChecker() {
+/**
+ * The tool: file input, analysis status, requirements, results, and Clear.
+ * `intro` (the hero) renders above it and can open the file picker or the
+ * sample list through ToolActions.
+ */
+export function DatasetChecker({ intro }: { intro?: ReactNode }) {
   const { state, analyze, clear } = useAnalysisWorker();
   const [note, setNote] = useState<string | null>(null);
   const [draft, setDraft] = useState<RequirementsDraft>(EMPTY_DRAFT);
@@ -34,6 +39,7 @@ export function DatasetChecker() {
   // The form values that produced the current report, to spot later edits.
   const [reportDraft, setReportDraft] = useState<RequirementsDraft | null>(null);
   const chooseRef = useRef<HTMLButtonElement>(null);
+  const samplesRef = useRef<HTMLElement>(null);
   // Bumped on every new file, sample or Clear, so a slow sample download
   // never replaces something the user chose after it.
   const loadId = useRef(0);
@@ -106,66 +112,88 @@ export function DatasetChecker() {
 
   const done = state.status === "done";
 
+  const actions: ToolActions = {
+    chooseFile() {
+      const button = chooseRef.current;
+      if (!button) return;
+      // The load panel goes to the top, so the status and form below it are in view.
+      document.getElementById("load")?.scrollIntoView({ behavior: scrollBehavior(), block: "start" });
+      button.focus({ preventScroll: true });
+      button.click();
+    },
+    showSamples() {
+      const root = samplesRef.current;
+      if (!root) return;
+      if (root instanceof HTMLDetailsElement) root.open = true;
+      root.scrollIntoView({ behavior: scrollBehavior(), block: "center" });
+      root.querySelector<HTMLButtonElement>("ul button:not(:disabled)")?.focus({ preventScroll: true });
+    },
+  };
+
   // Desktop: load and requirements on the left (5/12), report and export on
   // the right (7/12), profile across the bottom. Phones: one column in that
   // same task order. Before a dataset is loaded, only the load sheet shows.
   return (
-    <div
-      className={`mt-6 grid gap-5 ${
-        done ? "lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:items-start" : "max-w-2xl"
-      }`}
-    >
-      <div className="flex min-w-0 flex-col gap-5">
-        <FileDropZone
-          secondary={done}
-          buttonRef={chooseRef}
-          onFile={(file, extraFilesIgnored) => {
-            loadId.current++;
-            setFetchingSample(false);
-            start(file, extraFilesIgnored ? copy.errors.multipleFiles : null);
-          }}
-        >
-          <SamplePicker
-            onPick={loadSample}
-            disabled={fetchingSample || state.status === "processing"}
-            collapsed={state.status === "processing" || done}
-          />
-          <StatusRegion state={state} note={note} />
-          {state.status !== "idle" && (
-            <button type="button" onClick={clearAll} className={`${buttonSecondary} self-start`}>
-              {copy.clear}
-            </button>
+    <ToolActionsContext value={actions}>
+      {intro}
+      <div
+        className={`grid gap-5 ${
+          done ? "lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:items-start" : "max-w-2xl"
+        }`}
+      >
+        <div className="flex min-w-0 flex-col gap-5">
+          <FileDropZone
+            secondary={done}
+            buttonRef={chooseRef}
+            onFile={(file, extraFilesIgnored) => {
+              loadId.current++;
+              setFetchingSample(false);
+              start(file, extraFilesIgnored ? copy.errors.multipleFiles : null);
+            }}
+          >
+            <SamplePicker
+              ref={samplesRef}
+              onPick={loadSample}
+              disabled={fetchingSample || state.status === "processing"}
+              collapsed={state.status === "processing" || done}
+            />
+            <StatusRegion state={state} note={note} />
+            {state.status !== "idle" && (
+              <button type="button" onClick={clearAll} className={`${buttonSecondary} self-start`}>
+                {copy.clear}
+              </button>
+            )}
+          </FileDropZone>
+
+          {done && (
+            <RequirementsForm
+              columnNames={state.profile.columns.map((c) => c.name)}
+              draft={draft}
+              onChange={setDraft}
+              errors={errors}
+              formMessage={formMessage}
+              onSubmit={checkFit}
+              submitCount={submitCount}
+            />
           )}
-        </FileDropZone>
+        </div>
 
         {done && (
-          <RequirementsForm
-            columnNames={state.profile.columns.map((c) => c.name)}
-            draft={draft}
-            onChange={setDraft}
-            errors={errors}
-            formMessage={formMessage}
-            onSubmit={checkFit}
-            submitCount={submitCount}
-          />
+          <>
+            <div className="flex min-w-0 flex-col gap-5">
+              {report && (
+                <div className={sheet}>
+                  <FitReportView report={report} stale={stale} />
+                </div>
+              )}
+              <ExportButtons profile={state.profile} report={report} />
+            </div>
+            <div className={`${sheet} min-w-0 lg:col-span-2`}>
+              <ProfileView profile={state.profile} />
+            </div>
+          </>
         )}
       </div>
-
-      {done && (
-        <>
-          <div className="flex min-w-0 flex-col gap-5">
-            {report && (
-              <div className={sheet}>
-                <FitReportView report={report} stale={stale} />
-              </div>
-            )}
-            <ExportButtons profile={state.profile} report={report} />
-          </div>
-          <div className={`${sheet} min-w-0 lg:col-span-2`}>
-            <ProfileView profile={state.profile} />
-          </div>
-        </>
-      )}
-    </div>
+    </ToolActionsContext>
   );
 }

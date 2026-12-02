@@ -35,6 +35,9 @@
   --color-warn: #fbbf6a;
   --color-fail: #ff6f7d;
 
+  /* The radial magenta glow behind the header and hero (decorative) */
+  --color-glow: rgb(255 79 200 / 0.18);
+
   /*
    * Legacy names from the Field book, kept as aliases so components keep
    * working until they are restyled (redesign step 3), then removed.
@@ -74,8 +77,9 @@
   --radius-sheet: var(--radius-control); /* legacy alias, removed in step 3 */
 
   /* Depth: inner-lit panels, and one glow for the main action */
-  --shadow-panel: inset 0 1px 0 rgb(255 255 255 / 0.04), 0 1px 2px rgb(0 0 0 / 0.5);
+  --shadow-panel: inset 0 1px 0 rgb(255 255 255 / 0.04), 0 20px 50px -20px rgb(0 0 0 / 0.6);
   --shadow-glow: 0 8px 30px rgb(255 79 200 / 0.35);
+  --shadow-live: 0 0 10px var(--color-pass); /* the "runs in your browser" dot */
 }
 
 /* Light: near-white canvas, white panels, deeper magenta. */
@@ -100,8 +104,10 @@
     --color-warn: #8a5300;
     --color-fail: #be123c;
 
-    --shadow-panel: 0 1px 2px rgb(11 11 13 / 0.06), 0 4px 16px rgb(11 11 13 / 0.04);
-    --shadow-glow: 0 8px 24px rgb(176 18 127 / 0.25);
+    --color-glow: rgb(176 18 127 / 0.09);
+
+    --shadow-panel: 0 1px 2px rgb(11 11 13 / 0.05), 0 12px 30px -16px rgb(11 11 13 / 0.15);
+    --shadow-glow: 0 8px 24px rgb(176 18 127 / 0.22);
   }
 }
 
@@ -112,6 +118,10 @@
 @layer base {
   body {
     background-color: var(--color-bg);
+    /* A soft magenta glow behind the header and hero; fixed in size, so it
+       stays at the top however long the page gets. */
+    background-image: radial-gradient(50rem 28rem at 80% -4rem, var(--color-glow), transparent 60%);
+    background-repeat: no-repeat;
     color: var(--color-ink);
     font-variant-numeric: tabular-nums;
     caret-color: var(--color-spec);
@@ -132,6 +142,22 @@
   a {
     text-underline-offset: 0.2em;
   }
+}
+
+/*
+ * Hatching means "off target", so status reads without colour:
+ * warnings are single-hatched, fails cross-hatched (pass stays solid).
+ */
+@utility hatch-warn {
+  background-image: repeating-linear-gradient(45deg, var(--color-warn) 0 2px, transparent 2px 5px);
+  box-shadow: inset 0 0 0 1px var(--color-warn);
+}
+
+@utility hatch-fail {
+  background-image:
+    repeating-linear-gradient(45deg, var(--color-fail) 0 2px, transparent 2px 5px),
+    repeating-linear-gradient(-45deg, var(--color-fail) 0 2px, transparent 2px 5px);
+  box-shadow: inset 0 0 0 1px var(--color-fail);
 }
 
 @media (prefers-reduced-motion: reduce) {

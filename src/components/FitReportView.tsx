@@ -13,7 +13,7 @@ const VERDICT_STATUS: Record<Verdict, CheckStatus> = {
   does_not_fit: "fail",
 };
 
-const STATUS_INK: Record<CheckStatus, string> = {
+export const STATUS_INK: Record<CheckStatus, string> = {
   pass: "text-pass",
   warn: "text-warn",
   fail: "text-fail",
@@ -153,7 +153,7 @@ function CheckLabel({ label, column }: { label: string; column?: string }) {
 }
 
 /** Decorative status shape; the status word next to it carries the meaning. */
-function StatusIcon({ status, className }: { status: CheckStatus; className?: string }) {
+export function StatusIcon({ status, className }: { status: CheckStatus; className?: string }) {
   const common = {
     viewBox: "0 0 24 24",
     fill: "none",

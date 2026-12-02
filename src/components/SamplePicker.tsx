@@ -1,4 +1,4 @@
-import { useId } from "react";
+import { useId, type Ref } from "react";
 import { copy } from "@/content/copy";
 import { SAMPLES, type Sample } from "@/content/samples";
 import { buttonSecondary, hint } from "./ui";
@@ -11,10 +11,12 @@ interface SamplePickerProps {
    * toggle so the requirements form starts near the top of the page.
    */
   collapsed: boolean;
+  /** The picker's root (a <details> when collapsed), for the hero's "Try a sample". */
+  ref?: Ref<HTMLElement>;
 }
 
 /** "Try a sample" buttons: generated example files served from this site. */
-export function SamplePicker({ onPick, disabled, collapsed }: SamplePickerProps) {
+export function SamplePicker({ onPick, disabled, collapsed, ref }: SamplePickerProps) {
   const id = useId();
 
   const list = (
@@ -43,7 +45,7 @@ export function SamplePicker({ onPick, disabled, collapsed }: SamplePickerProps)
 
   if (collapsed) {
     return (
-      <details>
+      <details ref={ref as Ref<HTMLDetailsElement>}>
         <summary className="inline-flex min-h-11 cursor-pointer items-center font-semibold underline underline-offset-4">
           {copy.samples.collapsed}
         </summary>
@@ -53,7 +55,7 @@ export function SamplePicker({ onPick, disabled, collapsed }: SamplePickerProps)
   }
 
   return (
-    <div>
+    <div ref={ref as Ref<HTMLDivElement>}>
       <h3 id={`${id}-heading`} className="font-semibold">
         {copy.samples.heading}
       </h3>

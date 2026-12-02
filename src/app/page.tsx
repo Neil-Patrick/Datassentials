@@ -1,4 +1,5 @@
 import { DatasetChecker } from "@/components/DatasetChecker";
+import { Hero, HowItWorks } from "@/components/Hero";
 import { copy } from "@/content/copy";
 
 function LockIcon() {
@@ -18,23 +19,40 @@ function LockIcon() {
   );
 }
 
+const shell = "mx-auto w-full max-w-6xl px-4 sm:px-6";
+
 export default function Home() {
+  const w = copy.page.wordmark;
   return (
     <>
-      {/* The field book's cover band: product name and the privacy promise. */}
-      <header className="border-b-4 border-band-rule bg-band text-band-ink">
-        <div className="mx-auto flex w-full max-w-6xl flex-wrap items-baseline gap-x-5 gap-y-1 px-4 py-4">
-          <h1 className="text-2xl font-bold">{copy.page.title}</h1>
-          <p className="flex items-center gap-2">
-            <LockIcon />
-            {copy.page.privacy}
-          </p>
-        </div>
+      {/* Slim header: wordmark and the privacy promise as a live badge. */}
+      <header className={`${shell} flex flex-wrap items-center gap-x-4 gap-y-2 py-4`}>
+        <p className="font-display text-2xl font-bold tracking-rule uppercase">
+          {w.before}
+          <span className="text-accent">{w.mark}</span>
+          {w.after}
+        </p>
+        <p className="inline-flex items-center gap-2 rounded-full border border-line-strong px-3 py-1 text-sm text-muted sm:ml-auto">
+          <span aria-hidden="true" className="size-2 rounded-full bg-pass shadow-live" />
+          {copy.page.badge}
+        </p>
       </header>
-      <main className="mx-auto w-full max-w-6xl px-4 py-8">
-        <p>{copy.page.intro}</p>
-        <DatasetChecker />
+      <main className={`${shell} pb-16`}>
+        <DatasetChecker
+          intro={
+            <>
+              <Hero />
+              <HowItWorks />
+            </>
+          }
+        />
       </main>
+      <footer className="border-t border-line">
+        <p className={`${shell} flex items-center gap-2 py-6 text-sm text-muted`}>
+          <LockIcon />
+          {copy.page.privacy}
+        </p>
+      </footer>
     </>
   );
 }

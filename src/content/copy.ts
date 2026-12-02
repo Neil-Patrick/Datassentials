@@ -9,9 +9,35 @@ const maxMb = Math.round(MAX_FILE_BYTES / (1024 * 1024));
 
 export const copy = {
   page: {
-    title: "Datassentials",
-    intro: "Find out if a dataset is ready for your project. Load a file, say what you need, and get a clear answer.",
+    /** The wordmark splits around the magenta "ss". */
+    wordmark: { before: "Data", mark: "ss", after: "entials" },
+    badge: "Runs in your browser · nothing uploaded",
     privacy: "Your file stays on this device. Nothing is uploaded or saved.",
+  },
+  hero: {
+    /** The headline splits around the one magenta word. */
+    headline: { before: "Know if your data ", mark: "fits", after: " before you build on it." },
+    lead: `Load a CSV, TSV or JSON file, say what you need, and get a clear verdict with a reason for every check. Your file never leaves this device.`,
+    load: "Load a dataset",
+    sample: "Try a sample",
+    /**
+     * The example card. Numbers come from running the engine on the
+     * customer churn sample with six requirements (2026-12-02): minimum 1,000
+     * rows; columns churned and Tenure_Months (case mismatch, so a warning);
+     * at most 2% missing per column; churned balance ratio at most 3; no
+     * duplicate rows. Result: 3 passed, 1 warning, 2 failed.
+     */
+    example: {
+      caption: "Example: the customer churn sample checked against six requirements",
+      verdict: "does_not_fit" as Verdict,
+      counts: { pass: 3, warn: 1, fail: 2 } satisfies Record<CheckStatus, number>,
+    },
+    stepsHeading: "How it works",
+    steps: [
+      { title: "Load a file", body: `Drop it in or try a sample. CSV, TSV or JSON up to ${maxMb} MB.` },
+      { title: "Say what you need", body: "Rows, columns, types, missing values, class balance, duplicates." },
+      { title: "Get a verdict", body: "Fits, fits with warnings, or does not fit, with every reason." },
+    ],
   },
   dropZone: {
     label: "Load a dataset",
@@ -160,12 +186,15 @@ export const copy = {
       does_not_fit: "Does not fit",
     } satisfies Record<Verdict, string>,
     statuses: { pass: "Pass", warn: "Warn", fail: "Fail" } satisfies Record<CheckStatus, string>,
-    summary: (counts: Record<CheckStatus, number>) =>
-      [
-        `${formatCount(counts.pass)} passed`,
-        `${formatCount(counts.warn)} ${counts.warn === 1 ? "warning" : "warnings"}`,
-        `${formatCount(counts.fail)} failed`,
-      ].join(", "),
+    /** "3 passed", "1 warning", "2 failed". */
+    count: (status: CheckStatus, n: number) =>
+      status === "pass"
+        ? `${formatCount(n)} passed`
+        : status === "warn"
+          ? `${formatCount(n)} ${n === 1 ? "warning" : "warnings"}`
+          : `${formatCount(n)} failed`,
+    summary: (counts: Record<CheckStatus, number>): string =>
+      (["pass", "warn", "fail"] as const).map((s) => copy.report.count(s, counts[s])).join(", "),
     announcement: (verdict: string, summary: string) => `Fit report: ${verdict}. ${summary}.`,
     /** What to do next, under the verdict. Built from the counts, so it is always exact. */
     nextStep: (verdict: Verdict, counts: Record<CheckStatus, number>) => {
