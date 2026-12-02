@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef, useState, type ReactNode } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 import { copy } from "@/content/copy";
 import type { Sample } from "@/content/samples";
 import { useAnalysisWorker } from "@/hooks/useAnalysisWorker";
@@ -17,6 +17,7 @@ import { ExportButtons } from "./ExportButtons";
 import { FileDropZone } from "./FileDropZone";
 import { FitReportView } from "./FitReportView";
 import { ProfileView } from "./ProfileView";
+import { ReportPlaceholder } from "./ReportPlaceholder";
 import { RequirementsForm } from "./RequirementsForm";
 import { SamplePicker } from "./SamplePicker";
 import { StatusRegion } from "./StatusRegion";
@@ -111,6 +112,7 @@ export function DatasetChecker({ intro }: { intro?: ReactNode }) {
   }
 
   const done = state.status === "done";
+  const [pinRef, pinned] = useFitsViewport<HTMLDivElement>();
 
   const actions: ToolActions = {
     chooseFile() {
@@ -130,17 +132,14 @@ export function DatasetChecker({ intro }: { intro?: ReactNode }) {
     },
   };
 
-  // Desktop: load and requirements on the left (5/12), report and export on
-  // the right (7/12), profile across the bottom. Phones: one column in that
-  // same task order. Before a dataset is loaded, only the load sheet shows.
+  // Desktop: load and requirements on the left (5/12), the report (or its
+  // placeholder) and export on the right (7/12), profile across the bottom.
+  // The right column stays pinned beside the long form while it fits on
+  // screen. Phones: one column in that same task order.
   return (
     <ToolActionsContext value={actions}>
       {intro}
-      <div
-        className={`grid gap-5 ${
-          done ? "lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:items-start" : "max-w-2xl"
-        }`}
-      >
+      <div className="grid gap-5 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:items-start">
         <div className="flex min-w-0 flex-col gap-5">
           <FileDropZone
             buttonRef={chooseRef}
@@ -177,22 +176,50 @@ export function DatasetChecker({ intro }: { intro?: ReactNode }) {
           )}
         </div>
 
+        <div
+          ref={pinRef}
+          data-pinned={pinned || undefined}
+          className={`flex min-w-0 flex-col gap-5 ${pinned ? "lg:sticky lg:top-4" : ""}`}
+        >
+          {report ? (
+            <div className={sheet}>
+              <FitReportView report={report} stale={stale} />
+            </div>
+          ) : (
+            <ReportPlaceholder />
+          )}
+          {done && <ExportButtons profile={state.profile} report={report} />}
+        </div>
+
         {done && (
-          <>
-            <div className="flex min-w-0 flex-col gap-5">
-              {report && (
-                <div className={sheet}>
-                  <FitReportView report={report} stale={stale} />
-                </div>
-              )}
-              <ExportButtons profile={state.profile} report={report} />
-            </div>
-            <div className={`${sheet} min-w-0 lg:col-span-2`}>
-              <ProfileView profile={state.profile} />
-            </div>
-          </>
+          <div className={`${sheet} min-w-0 lg:col-span-2`}>
+            <ProfileView profile={state.profile} />
+          </div>
         )}
       </div>
     </ToolActionsContext>
   );
+}
+
+/**
+ * True while the element is shorter than the viewport (less a small margin),
+ * so pinning it with position: sticky never hides its bottom edge.
+ */
+function useFitsViewport<T extends HTMLElement>() {
+  const ref = useRef<T>(null);
+  const [fits, setFits] = useState(false);
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    const measure = () => setFits(el.offsetHeight <= window.innerHeight - 32);
+    measure();
+    const observer = new ResizeObserver(measure);
+    observer.observe(el);
+    window.addEventListener("resize", measure);
+    return () => {
+      observer.disconnect();
+      window.removeEventListener("resize", measure);
+    };
+  }, []);
+  return [ref, fits] as const;
 }

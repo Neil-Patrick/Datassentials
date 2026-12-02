@@ -87,3 +87,38 @@ test("the column table says it scrolls only when it does", async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 900 });
   await expect(hint).toHaveCount(0);
 });
+
+test("before a report, a placeholder says where it will appear", async ({ page, isMobile }) => {
+  await page.goto("/");
+  const placeholder = page.getByText("Load a dataset and say what you need. Your verdict and every check will appear here.");
+  await expect(placeholder).toBeVisible();
+  // Not a "Fit report" region until there is a real report.
+  await expect(page.getByRole("region", { name: "Fit report" })).toHaveCount(0);
+  if (!isMobile) {
+    // Desktop: beside the load panel, not under it.
+    await page.setViewportSize({ width: 1440, height: 900 });
+    const load = await page.locator("#load").boundingBox();
+    const box = await placeholder.boundingBox();
+    expect(box!.x).toBeGreaterThan(load!.x + load!.width);
+  }
+  // Still there after a load, until Check fit; then the real report replaces it.
+  await load(page);
+  await expect(placeholder).toBeVisible();
+  await page.getByLabel("Minimum number of rows").fill("1");
+  await page.getByRole("button", { name: "Check fit" }).click();
+  await expect(page.getByRole("region", { name: "Fit report" })).toBeVisible();
+  await expect(placeholder).toHaveCount(0);
+});
+
+test("on desktop the verdict stays in view while scrolling the form", async ({ page, isMobile }) => {
+  test.skip(isMobile, "desktop layout");
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await load(page);
+  await page.getByLabel("Minimum number of rows").fill("10");
+  await page.getByRole("button", { name: "Check fit" }).click();
+  const verdict = page.getByRole("region", { name: "Fit report" }).getByText("Does not fit", { exact: true });
+  await expect(verdict).toBeVisible();
+  // Scroll so the bottom of the form (Check fit) is at the bottom of the screen.
+  await page.getByRole("button", { name: "Check fit" }).evaluate((el) => el.scrollIntoView({ block: "end" }));
+  await expect(verdict).toBeInViewport();
+});

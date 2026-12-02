@@ -217,7 +217,11 @@ export const copy = {
       fits_with_warnings: "Accepted with notes",
       does_not_fit: "Rejected",
     } satisfies Record<Verdict, string>,
-    legend: { need: "Blue ink: what you asked for", found: "Graphite: what the file contains" },
+    legend: { need: "Magenta: what you asked for", found: "Plain text: what the file contains" },
+    placeholder: {
+      heading: "Fit report",
+      body: "Load a dataset and say what you need. Your verdict and every check will appear here.",
+    },
   },
   export: {
     heading: "Export",
