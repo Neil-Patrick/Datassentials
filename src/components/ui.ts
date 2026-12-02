@@ -1,37 +1,35 @@
 /**
- * Shared class names for the Field book look, so buttons, fields and sheets
+ * Shared class names for the D · Mix look, so buttons, fields and panels
  * are styled in one place. Values come from the tokens in globals.css.
  * Focus rings come from the global :focus-visible rule.
  */
 
-/** A sheet of the field book: one section of the tool. */
-export const sheet = "rounded-sheet border border-rule bg-surface p-4 sm:p-6";
+/** A panel: one section of the tool. Rounded and inner-lit. */
+export const sheet = "rounded-card border border-line bg-surface p-4 shadow-panel sm:p-6";
 
-/** Section heading inside a sheet. */
-export const sheetHeading = "text-lg font-semibold leading-snug";
+/** Section heading inside a panel: condensed display caps. */
+export const sheetHeading =
+  "font-display text-2xl leading-tight font-bold tracking-display uppercase sm:text-3xl";
 
 const buttonBase =
-  "inline-flex min-h-11 items-center justify-center gap-2 rounded-sheet border-2 px-4 py-2 font-semibold";
+  "inline-flex min-h-11 items-center justify-center gap-2 rounded-control border px-4 py-2 font-semibold";
 
-/** The one main action in a sheet (Choose file, Check fit). */
-export const buttonPrimary = `${buttonBase} border-accent bg-accent text-on-accent`;
+/** The one main action in a panel (Choose file, Check fit): magenta with a glow. */
+export const buttonPrimary = `${buttonBase} border-accent bg-accent text-on-accent shadow-glow`;
 
-/** Every other action: outlined in graphite. */
-export const buttonSecondary = `${buttonBase} border-ink bg-surface text-ink`;
+/** Every other action: a quiet raised button. */
+export const buttonSecondary = `${buttonBase} border-line-strong bg-surface-b text-ink`;
 
 /**
- * Text inputs and selects. What the user types is their requirement, so it
- * is written in blue ink.
+ * Text inputs and selects. What the user types is their spec, so it is
+ * written in magenta.
  */
 export const field =
-  "min-h-11 w-full rounded-sheet border border-rule-strong bg-surface px-3 py-2 font-semibold text-req aria-invalid:border-2 aria-invalid:border-fail";
+  "min-h-11 w-full rounded-control border border-line-strong bg-surface-b px-3 py-2 font-semibold text-spec aria-invalid:border-2 aria-invalid:border-fail";
 
-/**
- * Group heading in the form: tracked caps over a heavy rule, like a printed
- * ruling. Full ink and bold, so it reads above the field labels it groups.
- */
+/** Group heading in the form: condensed caps over a hairline. */
 export const ruling =
-  "w-full border-b-2 border-ink pb-1 text-sm font-bold uppercase tracking-rule text-ink";
+  "w-full border-b border-line pb-1 font-display text-lg leading-tight font-semibold tracking-rule uppercase text-ink";
 
 /** Hints under labels. */
 export const hint = "text-sm text-muted";

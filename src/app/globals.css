@@ -1,107 +1,126 @@
 @import "tailwindcss";
 
 /*
- * Design tokens: "Field book" direction (see .impeccable/surfaces/src-app-page-tsx.md).
- * A surveyor's weatherproof level book: yellow cover band, faint grid paper,
- * graphite ink, and the user's own requirements always in blue ink.
- * All colors, type, radii and tracking come from here; components use the
- * generated utilities (bg-surface, text-req, border-rule, rounded-sheet, ...).
- * Every text/background pair below meets WCAG AA (4.5:1) in light and dark.
- * "static" emits every token even before a utility uses it, so the light
- * values always exist alongside the dark overrides below.
+ * Design tokens: "D · Mix" direction (see .impeccable/surfaces/src-app-page-tsx.md).
+ * Dark-first: a near-black canvas with inner-lit rounded panels. Magenta is
+ * reserved for the user's own spec and the one main action; everything the
+ * file contains stays neutral. Light follows prefers-color-scheme: light.
+ * All colors, type, radii and shadows come from here; components use the
+ * generated utilities (bg-surface, text-spec, border-line, rounded-card, ...).
+ * Every text/background pair below meets WCAG AA (4.5:1) in dark and light.
+ * "static" emits every token even before a utility uses it, so the dark
+ * values always exist alongside the light overrides below.
  */
 @theme static {
-  /* Cover band (page header) */
-  --color-band: #f2c414;
-  --color-band-ink: #1d1f17;
-  --color-band-rule: #1d1f17;
-
-  /* Paper */
-  --color-ground: #eef1e6; /* page background, carries the grid */
-  --color-grid: rgb(60 90 40 / 0.07); /* grid lines, decorative only */
-  --color-surface: #fbfcf7; /* sheets: sections, tables */
-  --color-sunken: #f4f6ec; /* drop zone, inset areas */
-  --color-code: #eef1e6; /* background behind dataset values */
-  --color-verdict: #fff6dc; /* boxed verdict entry */
+  /* Canvas and panels (dark, the default) */
+  --color-bg: #0b0b0d; /* page canvas */
+  --color-surface: #131316; /* cards */
+  --color-surface-a: #111114; /* inset areas inside a card */
+  --color-surface-b: #19191d; /* raised: fields, chips, secondary buttons */
 
   /* Ink */
-  --color-ink: #20241b; /* graphite: everything the file contains */
-  --color-muted: #545b4a; /* secondary text */
-  --color-req: #1c4f9c; /* blue ink: everything the user asked for */
-  --color-rule: #c9cfbb; /* hairlines */
-  --color-rule-strong: #7d8670; /* input borders, dashed drop zone */
+  --color-ink: #f3f2f4; /* everything the file contains */
+  --color-muted: #a6a3ab; /* secondary text */
+  --color-line: #24232a; /* hairlines, card borders */
+  --color-line-strong: #46444e; /* input borders, dashed drop zone */
 
-  /* Actions */
-  --color-accent: #1d1f17; /* primary button fill */
-  --color-on-accent: #f2c414; /* primary button text */
-  --color-focus: #1c4f9c;
+  /* The user's spec and the main action */
+  --color-spec: #ff7ad6; /* everything the user asked for */
+  --color-accent: #ff4fc8; /* primary button fill */
+  --color-on-accent: #1a0313; /* primary button text */
+  --color-focus: #ff7ad6;
 
-  /* Status inks (always paired with an icon and a word) */
-  --color-pass: #2c6a2c;
-  --color-warn: #8a5300;
-  --color-fail: #b02a1f;
+  /* Status inks (always paired with an icon and a word; hatching in step 4) */
+  --color-pass: #6ee7a0;
+  --color-warn: #fbbf6a;
+  --color-fail: #ff6f7d;
 
-  /* Type: system stacks only (no web fonts, no third-party requests) */
-  --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-  --font-mono: ui-monospace, "Cascadia Mono", Menlo, Consolas, monospace;
-  --tracking-rule: 0.12em; /* small caps column heads, like printed rulings */
+  /*
+   * Legacy names from the Field book, kept as aliases so components keep
+   * working until they are restyled (redesign step 3), then removed.
+   */
+  --color-band: var(--color-surface);
+  --color-band-ink: var(--color-ink);
+  --color-band-rule: var(--color-line);
+  --color-ground: var(--color-bg);
+  --color-sunken: var(--color-surface-a);
+  --color-code: var(--color-surface-b);
+  --color-verdict: var(--color-surface-b);
+  --color-rule: var(--color-line);
+  --color-rule-strong: var(--color-line-strong);
+  --color-req: var(--color-spec);
 
-  /* Shape: field-book sheets have small, square-ish corners and no shadows */
-  --radius-sheet: 0.25rem;
+  /*
+   * Type: self-hosted through next/font in layout.tsx (no third-party
+   * requests). Display is tall condensed caps for headings, the verdict and
+   * numbers; sans is the body; mono is for dataset values only.
+   */
+  --font-display: var(--font-barlow-condensed), "Arial Narrow", sans-serif;
+  --font-sans: var(--font-manrope), system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-mono: var(--font-jetbrains-mono), ui-monospace, "Cascadia Mono", Menlo, Consolas, monospace;
+  --tracking-rule: 0.12em; /* tracked caps for small labels */
+  --tracking-display: 0.01em;
+
+  /* Display sizes: fluid, so the hero never overflows a small phone */
+  --text-hero: clamp(2.75rem, 1.4rem + 6vw, 5.8rem);
+  --text-hero--line-height: 0.95;
+  --text-display: clamp(1.75rem, 1.3rem + 1.6vw, 2.5rem);
+  --text-display--line-height: 1;
+
+  /* Shape */
+  --radius-chip: 0.375rem; /* 6px: badges, value chips */
+  --radius-control: 0.625rem; /* 10px: buttons, fields */
+  --radius-card: 1rem; /* 16px: panels */
+  --radius-sheet: var(--radius-control); /* legacy alias, removed in step 3 */
+
+  /* Depth: inner-lit panels, and one glow for the main action */
+  --shadow-panel: inset 0 1px 0 rgb(255 255 255 / 0.04), 0 1px 2px rgb(0 0 0 / 0.5);
+  --shadow-glow: 0 8px 30px rgb(255 79 200 / 0.35);
 }
 
-/* Dark: a graphite board under the same yellow cover band. */
-@media (prefers-color-scheme: dark) {
+/* Light: near-white canvas, white panels, deeper magenta. */
+@media (prefers-color-scheme: light) {
   :root {
-    --color-band: #e0b40f;
-    --color-band-ink: #16180f;
-    --color-band-rule: #000000;
+    --color-bg: #fafafa;
+    --color-surface: #ffffff;
+    --color-surface-a: #fafafa;
+    --color-surface-b: #f4f4f5;
 
-    --color-ground: #161a12;
-    --color-grid: rgb(200 220 170 / 0.05);
-    --color-surface: #1f241a;
-    --color-sunken: #1b2016;
-    --color-code: #2a3022;
-    --color-verdict: #2a2614;
+    --color-ink: #0b0b0d;
+    --color-muted: #55525a;
+    --color-line: #e5e4e8;
+    --color-line-strong: #a3a0a8;
 
-    --color-ink: #e6e9dc;
-    --color-muted: #a9b09b;
-    --color-req: #8ab4f2;
-    --color-rule: #3a4232;
-    --color-rule-strong: #6b745d;
+    --color-spec: #a3106f;
+    --color-accent: #b0127f;
+    --color-on-accent: #ffffff;
+    --color-focus: #a3106f;
 
-    --color-accent: #e0b40f;
-    --color-on-accent: #16180f;
-    --color-focus: #8ab4f2;
+    --color-pass: #15803d;
+    --color-warn: #8a5300;
+    --color-fail: #be123c;
 
-    --color-pass: #86c97f;
-    --color-warn: #e8b04a;
-    --color-fail: #f28b82;
+    --shadow-panel: 0 1px 2px rgb(11 11 13 / 0.06), 0 4px 16px rgb(11 11 13 / 0.04);
+    --shadow-glow: 0 8px 24px rgb(176 18 127 / 0.25);
   }
 }
 
 :root {
-  --grid-size: 1.5rem;
-  color-scheme: light dark; /* native controls and scrollbars follow the theme */
+  color-scheme: dark light; /* native controls and scrollbars follow the theme */
 }
 
 @layer base {
   body {
-    background-color: var(--color-ground);
-    /* Faint grid paper on the page ground only; sheets sit on top of it. */
-    background-image:
-      linear-gradient(var(--color-grid) 1px, transparent 1px),
-      linear-gradient(90deg, var(--color-grid) 1px, transparent 1px);
-    background-size: var(--grid-size) var(--grid-size);
+    background-color: var(--color-bg);
     color: var(--color-ink);
     font-variant-numeric: tabular-nums;
-    caret-color: var(--color-req);
-    accent-color: var(--color-req); /* checkboxes and radios */
-    scrollbar-color: var(--color-rule-strong) var(--color-ground);
+    caret-color: var(--color-spec);
+    accent-color: var(--color-accent); /* checkboxes and radios */
+    scrollbar-color: var(--color-line-strong) var(--color-bg);
   }
 
   ::selection {
-    background-color: color-mix(in srgb, var(--color-req) 25%, transparent);
+    background-color: color-mix(in srgb, var(--color-spec) 30%, transparent);
     color: inherit;
   }
 

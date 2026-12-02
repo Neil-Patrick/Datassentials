@@ -33,7 +33,7 @@ test("on desktop the requirements start in the first viewport after a load", asy
   expect(box!.y + box!.height).toBeLessThan(900);
 });
 
-test("the user's own column name in a check is written in blue ink", async ({ page }) => {
+test("the user's own column name in a check is written in the spec colour", async ({ page }) => {
   await load(page);
   await page.getByLabel("Required columns").fill("City");
   await page.getByRole("button", { name: "Check fit" }).click();
@@ -44,7 +44,7 @@ test("the user's own column name in a check is written in blue ink", async ({ pa
     getComputedStyle(el).color,
     (() => {
       const probe = document.createElement("span");
-      probe.style.color = "var(--color-req)";
+      probe.style.color = "var(--color-spec)";
       document.body.append(probe);
       const c = getComputedStyle(probe).color;
       probe.remove();
