@@ -4,6 +4,7 @@ import { countByStatus, REQUIREMENT_LABELS, uncheckedRequirements } from "@/lib/
 import { requirementText } from "@/lib/needs";
 import type { CheckStatus, FitReport, Verdict } from "@/lib/types";
 import { sheetHeading } from "./ui";
+import { VerdictMeter } from "./VerdictMeter";
 
 const t = copy.report;
 
@@ -55,6 +56,7 @@ export function FitReportView({ report, stale = false }: { report: FitReport; st
         <div className="min-w-0 flex-1 basis-48">
           <p className="font-display text-display font-bold tracking-display uppercase">{t.verdicts[report.verdict]}</p>
           <p className="mt-2">{t.summary(counts)}</p>
+          <VerdictMeter counts={counts} className="mt-3" />
           <p className="mt-2 font-semibold">{t.nextStep(report.verdict, counts)}</p>
         </div>
         <span

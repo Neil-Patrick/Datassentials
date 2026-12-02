@@ -8,6 +8,11 @@ import { hint, sheetHeading, valueChip } from "./ui";
 
 const t = copy.profile;
 
+/** Stat tiles: a raised card, a small caps label, and the number in display caps. */
+const tile = "min-w-0 rounded-control border border-line bg-surface-a p-4";
+const tileLabel = "text-xs font-bold tracking-rule text-muted uppercase";
+const tileValue = "mt-1 font-display text-display font-bold tracking-display proportional-nums";
+
 /** Column heads: small tracked caps. */
 const headCell = "p-2 text-xs font-bold tracking-rule whitespace-nowrap text-muted uppercase";
 
@@ -28,17 +33,18 @@ export function ProfileView({ profile }: { profile: DatasetProfile }) {
 
 function Summary({ profile }: { profile: DatasetProfile }) {
   const { source } = profile;
-  const items: [string, string][] = [
+  const facts: [string, string][] = [
     [t.file, source.fileName],
     [t.format, t.formatLabels[source.format]],
     [t.size, formatBytes(source.sizeBytes)],
     ...(source.delimiter !== null
       ? [[t.delimiter, t.delimiterLabels[source.delimiter] ?? source.delimiter] as [string, string]]
       : []),
+  ];
+  const tiles: [string, string][] = [
     [t.rows, formatCount(profile.rowCount)],
     [t.columns, formatCount(profile.columnCount)],
     [t.duplicateRows, formatCount(profile.duplicateRowCount)],
-    [t.missingCells, `${formatCount(profile.missingCellCount)} (${formatPercent(profile.missingPct)})`],
   ];
 
   return (
@@ -46,10 +52,28 @@ function Summary({ profile }: { profile: DatasetProfile }) {
       <h2 id="summary-heading" className={sheetHeading}>
         {t.summaryHeading}
       </h2>
-      <dl className="mt-3 grid grid-cols-2 gap-px overflow-hidden rounded-control border border-line bg-line sm:grid-cols-4">
-        {items.map(([label, value]) => (
-          <div key={label} className="min-w-0 bg-surface-a px-3 py-2.5">
-            <dt className="text-xs font-bold tracking-rule text-muted uppercase">{label}</dt>
+      {/* The headline numbers as stat tiles; missing cells also as a hatched share bar. */}
+      <dl className="mt-3 grid grid-cols-2 gap-3 sm:grid-cols-4">
+        {tiles.map(([label, value]) => (
+          <div key={label} className={tile}>
+            <dt className={tileLabel}>{label}</dt>
+            <dd className={tileValue}>{value}</dd>
+          </div>
+        ))}
+        <div className={tile}>
+          <dt className={tileLabel}>{t.missingCells}</dt>
+          <dd className={tileValue}>
+            {formatCount(profile.missingCellCount)}{" "}
+            <span className="font-sans text-base font-semibold text-muted">({formatPercent(profile.missingPct)})</span>
+            <MissingBar pct={profile.missingPct} className="mt-3" />
+          </dd>
+        </div>
+      </dl>
+      {/* File facts: smaller, one line each. */}
+      <dl className="mt-4 grid grid-cols-2 gap-x-6 gap-y-2 sm:grid-cols-4">
+        {facts.map(([label, value]) => (
+          <div key={label} className="min-w-0">
+            <dt className={tileLabel}>{label}</dt>
             <dd className="mt-0.5 min-w-0 font-semibold break-words">{value}</dd>
           </div>
         ))}
@@ -156,9 +180,14 @@ function ColumnRow({ column }: { column: ColumnProfile }) {
           </span>
         )}
       </th>
-      <td className="p-2 whitespace-nowrap">{t.typeLabels[column.type]}</td>
+      <td className="p-2 whitespace-nowrap">
+        <span className="inline-block rounded-chip border border-line-strong px-2 py-0.5 text-xs font-semibold">
+          {t.typeLabels[column.type]}
+        </span>
+      </td>
       <td className="p-2 whitespace-nowrap">
         {formatCount(column.missingCount)} ({formatPercent(column.missingPct)})
+        <MissingBar pct={column.missingPct} className="mt-1.5 w-24" />
       </td>
       <td className="p-2">{formatCount(column.uniqueCount)}</td>
       <td className="p-2">
@@ -211,9 +240,12 @@ function Details({ column }: { column: ColumnProfile }) {
         <p className="text-xs font-bold tracking-rule text-muted uppercase">{s.top}</p>
         <ol className="flex max-w-xs flex-col gap-1">
           {column.topValues.map(({ value, count }, i) => (
-            <li key={i} className="flex justify-between gap-3">
-              <span className={valueChip}>{value}</span>
-              <span className="whitespace-nowrap">{formatCount(count)}</span>
+            <li key={i} className="flex flex-col gap-1">
+              <span className="flex justify-between gap-3">
+                <span className={valueChip}>{value}</span>
+                <span className="whitespace-nowrap">{formatCount(count)}</span>
+              </span>
+              <ShareBar share={column.nonMissingCount > 0 ? count / column.nonMissingCount : 0} />
             </li>
           ))}
         </ol>
@@ -234,5 +266,33 @@ function Details({ column }: { column: ColumnProfile }) {
         </div>
       ))}
     </dl>
+  );
+}
+
+/**
+ * Share of missing values as a thin hatched bar on a hairline track.
+ * Decorative: the count and percent are always printed beside it.
+ * Any missing value shows at least a sliver, so 0.1% never looks like 0%.
+ */
+function MissingBar({ pct, className = "" }: { pct: number; className?: string }) {
+  return (
+    <span aria-hidden="true" className={`block h-2 rounded-r-sm bg-line ${className}`}>
+      {pct > 0 && (
+        <span className="block h-full rounded-r-sm hatch-missing" style={{ width: `max(4px, ${Math.min(pct, 100)}%)` }} />
+      )}
+    </span>
+  );
+}
+
+/**
+ * A value's share of the column's non-missing values: one neutral bar per
+ * value, on a common baseline, so the most common values compare at a glance.
+ * Decorative: the count is printed above it.
+ */
+function ShareBar({ share }: { share: number }) {
+  return (
+    <span aria-hidden="true" className="block h-1.5 rounded-r-sm bg-line">
+      <span className="block h-full rounded-r-sm bg-muted" style={{ width: `${Math.min(share, 1) * 100}%` }} />
+    </span>
   );
 }

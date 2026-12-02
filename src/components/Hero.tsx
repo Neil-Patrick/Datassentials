@@ -4,16 +4,10 @@ import { copy } from "@/content/copy";
 import type { CheckStatus } from "@/lib/types";
 import { STATUS_INK, StatusIcon } from "./FitReportView";
 import { useToolActions } from "./ToolActions";
+import { VerdictMeter } from "./VerdictMeter";
 import { buttonPrimary, buttonSecondary } from "./ui";
 
 const t = copy.hero;
-
-/** Meter segment per status: pass solid, warn single-hatched, fail cross-hatched. */
-const SEGMENT: Record<CheckStatus, string> = {
-  pass: "bg-pass",
-  warn: "hatch-warn",
-  fail: "hatch-fail",
-};
 
 const ORDER: CheckStatus[] = ["pass", "warn", "fail"];
 
@@ -50,7 +44,6 @@ export function Hero() {
 function ExampleVerdict() {
   const { verdict, counts, caption } = t.example;
   const status: CheckStatus = "fail";
-  const segments = ORDER.flatMap((s) => Array.from({ length: counts[s] }, () => s));
 
   return (
     <figure className="min-w-0">
@@ -68,11 +61,7 @@ function ExampleVerdict() {
           </span>
         </div>
         {/* Decorative: the legend below states the same counts in text. */}
-        <div aria-hidden="true" className="flex h-3 gap-1">
-          {segments.map((s, i) => (
-            <span key={i} className={`flex-1 rounded-full ${SEGMENT[s]}`} />
-          ))}
-        </div>
+        <VerdictMeter counts={counts} className="h-2.5" />
         <p className="flex flex-wrap gap-x-5 gap-y-1 text-sm">
           {ORDER.map((s) => (
             <span key={s} className={`inline-flex items-center gap-1.5 font-semibold ${STATUS_INK[s]}`}>
