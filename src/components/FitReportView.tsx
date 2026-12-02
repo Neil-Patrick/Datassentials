@@ -19,13 +19,12 @@ export const STATUS_INK: Record<CheckStatus, string> = {
   fail: "text-fail",
 };
 
-/** Level-book columns: Check, You need, Found, Result. */
+/** Check table columns: Check, You need, Found, Result. */
 const ROW_GRID = "sm:grid-cols-[minmax(0,1.1fr)_minmax(0,0.9fr)_minmax(0,1.7fr)_6.5rem] sm:gap-4";
 
 /**
- * Fit report, laid out like a surveyor's level book: the boxed verdict, then
- * one ruled entry per check with what the user asked for (blue ink) beside
- * what the file contains (graphite). Status is always a shape plus a word,
+ * Fit report: the verdict panel, then one row per check with what the user
+ * asked for (spec ink, magenta) beside what the file contains (neutral). Status is always a shape plus a word,
  * never colour alone; screen readers hear "Fail: Minimum rows. You need: ...
  * Found: ..." per entry. The verdict is announced by the form's status
  * message, so this component has no live region of its own.
@@ -45,22 +44,22 @@ export function FitReportView({ report, stale = false }: { report: FitReport; st
 
       {/* Not a live region: it would speak on every keystroke. Check fit announces the new result. */}
       {stale && (
-        <p className="flex items-start gap-2 rounded-sheet border-2 border-dashed border-warn p-3 font-semibold text-warn">
+        <p className="flex items-start gap-2 rounded-control border border-dashed border-warn p-3 font-semibold text-warn">
           <StatusIcon status="warn" className="mt-0.5 size-5 shrink-0" />
           <span>{t.stale}</span>
         </p>
       )}
 
-      <div className="flex flex-wrap items-start gap-x-4 gap-y-3 rounded-sheet border-2 border-ink bg-verdict p-4">
+      <div className="flex flex-wrap items-start gap-x-4 gap-y-3 rounded-card border border-line-strong bg-surface-b p-4 sm:p-5">
         <StatusIcon status={verdictStatus} className={`mt-0.5 size-8 shrink-0 ${STATUS_INK[verdictStatus]}`} />
         <div className="min-w-0 flex-1 basis-48">
-          <p className="text-2xl leading-tight font-extrabold">{t.verdicts[report.verdict]}</p>
-          <p className="mt-1">{t.summary(counts)}</p>
+          <p className="font-display text-display font-bold tracking-display uppercase">{t.verdicts[report.verdict]}</p>
+          <p className="mt-2">{t.summary(counts)}</p>
           <p className="mt-2 font-semibold">{t.nextStep(report.verdict, counts)}</p>
         </div>
         <span
           aria-hidden="true"
-          className={`ml-12 self-center rounded-sheet border-2 border-current px-2 py-1 text-xs font-extrabold tracking-rule uppercase sm:ml-0 ${STATUS_INK[verdictStatus]}`}
+          className={`ml-12 self-center rounded-chip border-2 border-current px-2 py-1 text-xs font-extrabold tracking-rule uppercase sm:ml-0 ${STATUS_INK[verdictStatus]}`}
         >
           {t.stamps[report.verdict]}
         </span>
@@ -70,18 +69,18 @@ export function FitReportView({ report, stale = false }: { report: FitReport; st
         <h3 className="font-semibold">{t.checksHeading}</h3>
         <div
           aria-hidden="true"
-          className={`mt-2 hidden border-b-[3px] border-double border-ink pb-1 text-xs font-bold tracking-rule text-muted uppercase sm:grid ${ROW_GRID}`}
+          className={`mt-2 hidden border-b border-line-strong pb-2 text-xs font-bold tracking-rule text-muted uppercase sm:grid ${ROW_GRID}`}
         >
           <span>{c.check}</span>
           <span>{c.need}</span>
           <span>{c.found}</span>
           <span>{c.result}</span>
         </div>
-        <ul className="mt-2 border-t-[3px] border-double border-ink sm:mt-0 sm:border-t-0">
+        <ul className="mt-2 border-t border-line-strong sm:mt-0 sm:border-t-0">
           {report.checks.map((check) => {
             const need = requirementText(check, report.requirements);
             return (
-              <li key={check.id} className={`grid gap-1 border-b border-rule py-3 ${ROW_GRID}`}>
+              <li key={check.id} className={`grid gap-1 border-b border-line py-3 ${ROW_GRID}`}>
                 <p className="min-w-0 font-semibold break-words">
                   <span className="sr-only">{t.statuses[check.status]}: </span>
                   <CheckLabel label={check.label} column={check.column} />
@@ -91,7 +90,7 @@ export function FitReportView({ report, stale = false }: { report: FitReport; st
                   {need === null ? (
                     <span className="text-muted">{t.alwaysChecked}</span>
                   ) : (
-                    <span className="font-semibold text-req">{need}</span>
+                    <span className="font-semibold text-spec">{need}</span>
                   )}
                 </p>
                 <p className="min-w-0 break-words">
@@ -111,11 +110,11 @@ export function FitReportView({ report, stale = false }: { report: FitReport; st
         </ul>
         <p className="mt-3 flex flex-wrap gap-x-5 gap-y-1 text-sm text-muted">
           <span className="inline-flex items-center gap-2">
-            <span aria-hidden="true" className="h-1 w-4 bg-req" />
+            <span aria-hidden="true" className="h-1 w-4 rounded-full bg-spec" />
             {t.legend.need}
           </span>
           <span className="inline-flex items-center gap-2">
-            <span aria-hidden="true" className="h-1 w-4 bg-ink" />
+            <span aria-hidden="true" className="h-1 w-4 rounded-full bg-ink" />
             {t.legend.found}
           </span>
         </p>
@@ -126,7 +125,7 @@ export function FitReportView({ report, stale = false }: { report: FitReport; st
           <h3 className="font-semibold">{t.notCheckedHeading}</h3>
           <ul className="mt-2 flex flex-wrap gap-2">
             {unchecked.map((key) => (
-              <li key={key} className="rounded-sheet border border-dashed border-rule-strong px-2 py-1 text-sm text-muted">
+              <li key={key} className="rounded-full border border-dashed border-line-strong px-3 py-1 text-sm text-muted">
                 {REQUIREMENT_LABELS[key]}
               </li>
             ))}
@@ -138,7 +137,7 @@ export function FitReportView({ report, stale = false }: { report: FitReport; st
 }
 
 /**
- * A check's label, with the column name the user typed in blue ink, e.g.
+ * A check's label, with the column name the user typed in spec ink, e.g.
  * "Required column: <City>". Labels that do not end with the column name
  * are shown unchanged.
  */
@@ -147,7 +146,7 @@ function CheckLabel({ label, column }: { label: string; column?: string }) {
   return (
     <>
       {label.slice(0, label.length - column.length)}
-      <span className="text-req">{column}</span>
+      <span className="text-spec">{column}</span>
     </>
   );
 }

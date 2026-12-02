@@ -143,7 +143,6 @@ export function DatasetChecker({ intro }: { intro?: ReactNode }) {
       >
         <div className="flex min-w-0 flex-col gap-5">
           <FileDropZone
-            secondary={done}
             buttonRef={chooseRef}
             onFile={(file, extraFilesIgnored) => {
               loadId.current++;

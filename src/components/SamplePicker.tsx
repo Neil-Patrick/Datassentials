@@ -45,8 +45,22 @@ export function SamplePicker({ onPick, disabled, collapsed, ref }: SamplePickerP
 
   if (collapsed) {
     return (
-      <details ref={ref as Ref<HTMLDetailsElement>}>
-        <summary className="inline-flex min-h-11 cursor-pointer items-center font-semibold underline underline-offset-4">
+      <details ref={ref as Ref<HTMLDetailsElement>} className="group">
+        {/* Our own chevron replaces the browser marker: points right when closed, down when open. */}
+        <summary className="inline-flex min-h-11 cursor-pointer list-none items-center gap-2 font-semibold hover:text-spec [&::-webkit-details-marker]:hidden">
+          <svg
+            viewBox="0 0 24 24"
+            className="size-5 shrink-0 text-spec group-open:rotate-90"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth={2.4}
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            aria-hidden="true"
+            focusable="false"
+          >
+            <path d="m9 6 6 6-6 6" />
+          </svg>
           {copy.samples.collapsed}
         </summary>
         {list}

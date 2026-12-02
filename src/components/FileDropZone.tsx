@@ -3,14 +3,12 @@
 import { useEffect, useId, useRef, useState, type DragEvent, type ReactNode, type Ref } from "react";
 import { copy } from "@/content/copy";
 import { FILE_INPUT_ACCEPT } from "@/lib/parse/format";
-import { buttonPrimary, buttonSecondary, sheet, sheetHeading } from "./ui";
+import { buttonSecondary, sheet, sheetHeading } from "./ui";
 
 interface FileDropZoneProps {
   onFile: (file: File, extraFilesIgnored: boolean) => void;
   /** Shown under the drop area inside the same sheet (status, Clear). */
   children?: ReactNode;
-  /** Once a dataset is loaded, choosing another file is no longer the main action. */
-  secondary?: boolean;
   /** The "Choose file" button, so the parent can move focus to it (after Clear). */
   buttonRef?: Ref<HTMLButtonElement>;
 }
@@ -21,7 +19,7 @@ interface FileDropZoneProps {
  * The input is cleared right after a pick, so the page never keeps the
  * file in the DOM and choosing the same file again still works.
  */
-export function FileDropZone({ onFile, children, secondary = false, buttonRef }: FileDropZoneProps) {
+export function FileDropZone({ onFile, children, buttonRef }: FileDropZoneProps) {
   const inputRef = useRef<HTMLInputElement>(null);
   const [dragging, setDragging] = useState(false);
   const hintId = useId();
@@ -78,8 +76,8 @@ export function FileDropZone({ onFile, children, secondary = false, buttonRef }:
         {copy.dropZone.label}
       </h2>
       <div
-        className={`flex flex-col items-center gap-3 rounded-sheet border-2 border-dashed px-4 py-6 text-center ${
-          dragging ? "border-req bg-surface" : "border-rule-strong bg-sunken"
+        className={`flex flex-col items-center gap-3 rounded-control border-2 px-4 py-8 text-center ${
+          dragging ? "border-solid border-accent bg-surface-a shadow-glow" : "border-dashed border-line-strong bg-surface-b"
         }`}
       >
         <p id={hintId} className="max-w-prose">
@@ -90,7 +88,7 @@ export function FileDropZone({ onFile, children, secondary = false, buttonRef }:
           type="button"
           aria-describedby={hintId}
           onClick={() => inputRef.current?.click()}
-          className={secondary ? buttonSecondary : buttonPrimary}
+          className={buttonSecondary}
         >
           {copy.dropZone.button}
         </button>

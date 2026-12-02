@@ -56,6 +56,17 @@ test("the user's own column name in a check is written in the spec colour", asyn
   expect(nameColor).toBe(reqColor);
 });
 
+test("the folded sample toggle shows whether it is open", async ({ page }) => {
+  await load(page);
+  const summary = page.locator("summary", { hasText: "Try a sample instead" });
+  const marker = summary.locator("svg");
+  const closed = await marker.evaluate((el) => getComputedStyle(el).rotate);
+  await summary.click();
+  const open = await marker.evaluate((el) => getComputedStyle(el).rotate);
+  expect(closed).not.toBe(open);
+  expect(open).toBe("90deg");
+});
+
 test("form groups have headings, but a single field has none", async ({ page }) => {
   await load(page);
   const form = page.locator("form");

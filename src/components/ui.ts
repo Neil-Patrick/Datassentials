@@ -11,21 +11,25 @@ export const sheet = "rounded-card border border-line bg-surface p-4 shadow-pane
 export const sheetHeading =
   "font-display text-2xl leading-tight font-bold tracking-display uppercase sm:text-3xl";
 
+/** Shared button shape, with pressed and disabled states. Hover is per kind. */
 const buttonBase =
-  "inline-flex min-h-11 items-center justify-center gap-2 rounded-control border px-4 py-2 font-semibold";
+  "inline-flex min-h-11 cursor-pointer items-center justify-center gap-2 rounded-control border px-4 py-2 font-semibold active:translate-y-px disabled:cursor-not-allowed disabled:opacity-60 disabled:active:translate-y-0";
 
-/** The one main action in a panel (Choose file, Check fit): magenta with a glow. */
-export const buttonPrimary = `${buttonBase} border-accent bg-accent text-on-accent shadow-glow`;
+/**
+ * The page's one main action at a time (Load a dataset, then Check fit):
+ * magenta with a glow. Hover lightens it to the spec ink.
+ */
+export const buttonPrimary = `${buttonBase} border-accent bg-accent text-on-accent shadow-glow hover:border-spec hover:bg-spec`;
 
-/** Every other action: a quiet raised button. */
-export const buttonSecondary = `${buttonBase} border-line-strong bg-surface-b text-ink`;
+/** Every other action: a quiet raised button; hover hints magenta at the edge. */
+export const buttonSecondary = `${buttonBase} border-line-strong bg-surface-b text-ink hover:border-accent`;
 
 /**
  * Text inputs and selects. What the user types is their spec, so it is
  * written in magenta.
  */
 export const field =
-  "min-h-11 w-full rounded-control border border-line-strong bg-surface-b px-3 py-2 font-semibold text-spec aria-invalid:border-2 aria-invalid:border-fail";
+  "min-h-11 w-full rounded-control border border-line-strong bg-surface-b px-3 py-2 font-semibold text-spec hover:border-muted aria-invalid:border-2 aria-invalid:border-fail";
 
 /** Group heading in the form: condensed caps over a hairline. */
 export const ruling =
@@ -33,3 +37,7 @@ export const ruling =
 
 /** Hints under labels. */
 export const hint = "text-sm text-muted";
+
+/** A value from the dataset: monospace on a raised chip, so it reads as data from the file. */
+export const valueChip =
+  "rounded-chip bg-surface-b px-1.5 py-0.5 font-mono text-xs break-words whitespace-pre-wrap";

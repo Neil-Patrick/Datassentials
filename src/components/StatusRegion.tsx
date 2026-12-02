@@ -31,7 +31,7 @@ export function StatusRegion({ state, note }: StatusRegionProps) {
           max={1}
           // Omitting value makes the bar indeterminate while reading.
           value={state.fraction ?? undefined}
-          className="h-2 w-full accent-req"
+          className="h-2 w-full accent-accent"
         />
       )}
       <div role="alert">

@@ -39,21 +39,6 @@
   --color-glow: rgb(255 79 200 / 0.18);
 
   /*
-   * Legacy names from the Field book, kept as aliases so components keep
-   * working until they are restyled (redesign step 3), then removed.
-   */
-  --color-band: var(--color-surface);
-  --color-band-ink: var(--color-ink);
-  --color-band-rule: var(--color-line);
-  --color-ground: var(--color-bg);
-  --color-sunken: var(--color-surface-a);
-  --color-code: var(--color-surface-b);
-  --color-verdict: var(--color-surface-b);
-  --color-rule: var(--color-line);
-  --color-rule-strong: var(--color-line-strong);
-  --color-req: var(--color-spec);
-
-  /*
    * Type: self-hosted through next/font in layout.tsx (no third-party
    * requests). Display is tall condensed caps for headings, the verdict and
    * numbers; sans is the body; mono is for dataset values only.
@@ -74,7 +59,6 @@
   --radius-chip: 0.375rem; /* 6px: badges, value chips */
   --radius-control: 0.625rem; /* 10px: buttons, fields */
   --radius-card: 1rem; /* 16px: panels */
-  --radius-sheet: var(--radius-control); /* legacy alias, removed in step 3 */
 
   /* Depth: inner-lit panels, and one glow for the main action */
   --shadow-panel: inset 0 1px 0 rgb(255 255 255 / 0.04), 0 20px 50px -20px rgb(0 0 0 / 0.6);

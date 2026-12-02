@@ -4,15 +4,13 @@ import { useEffect, useId, useRef, useState } from "react";
 import { copy } from "@/content/copy";
 import { formatBytes, formatCount, formatNumber, formatPercent } from "@/lib/format";
 import type { ColumnProfile, DatasetProfile, ValueKind } from "@/lib/types";
-import { hint, sheetHeading } from "./ui";
+import { hint, sheetHeading, valueChip } from "./ui";
 
 const t = copy.profile;
 
-/** Column heads: small tracked caps, like printed level-book rulings. */
+/** Column heads: small tracked caps. */
 const headCell = "p-2 text-xs font-bold tracking-rule whitespace-nowrap text-muted uppercase";
 
-/** A dataset value: monospace on a light code ground, so it reads as data from the file. */
-const valueChip = "rounded-sm bg-code px-1 font-mono text-xs break-words whitespace-pre-wrap";
 
 /**
  * Dataset profile: summary, file structure notes, and a per-column table.
@@ -48,9 +46,9 @@ function Summary({ profile }: { profile: DatasetProfile }) {
       <h2 id="summary-heading" className={sheetHeading}>
         {t.summaryHeading}
       </h2>
-      <dl className="mt-3 grid grid-cols-2 gap-px overflow-hidden rounded-sheet border border-rule bg-rule sm:grid-cols-4">
+      <dl className="mt-3 grid grid-cols-2 gap-px overflow-hidden rounded-control border border-line bg-line sm:grid-cols-4">
         {items.map(([label, value]) => (
-          <div key={label} className="min-w-0 bg-surface px-3 py-2">
+          <div key={label} className="min-w-0 bg-surface-a px-3 py-2.5">
             <dt className="text-xs font-bold tracking-rule text-muted uppercase">{label}</dt>
             <dd className="mt-0.5 min-w-0 font-semibold break-words">{value}</dd>
           </div>
@@ -118,13 +116,13 @@ function ColumnTable({ columns }: { columns: ColumnProfile[] }) {
         aria-label={t.tableScrollLabel}
         aria-describedby={overflows ? hintId : undefined}
         tabIndex={0}
-        className="mt-3 max-w-full overflow-x-auto rounded-sheet border border-rule"
+        className="mt-3 max-w-full overflow-x-auto rounded-control border border-line"
       >
         <table className="w-full border-collapse text-left text-sm">
           <caption className="sr-only">{t.tableCaption}</caption>
           <thead>
-            <tr className="border-b-[3px] border-double border-ink">
-              <th scope="col" className={`sticky left-0 z-10 bg-surface ${headCell}`}>
+            <tr className="border-b border-line-strong bg-surface-a">
+              <th scope="col" className={`sticky left-0 z-10 bg-surface-a ${headCell}`}>
                 {h.column}
               </th>
               <th scope="col" className={headCell}>{h.type}</th>
@@ -149,7 +147,7 @@ function ColumnTable({ columns }: { columns: ColumnProfile[] }) {
 function ColumnRow({ column }: { column: ColumnProfile }) {
   const renamed = column.originalName !== column.name;
   return (
-    <tr className="border-b border-rule align-top last:border-b-0">
+    <tr className="border-b border-line align-top last:border-b-0">
       <th scope="row" className="sticky left-0 z-10 max-w-48 bg-surface p-2 font-semibold break-words">
         <span className="font-mono text-sm">{column.name}</span>
         {renamed && (
