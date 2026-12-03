@@ -16,6 +16,8 @@ export const copy = {
     facts: { browser: "In your browser", uploads: "No uploads", saved: "Nothing saved" },
     privacy: "Your file stays on this device. Nothing is uploaded or saved.",
     copyright: "© 2026 Neil Patrick Pajadan",
+    /** The floating button's accessible name. */
+    backToTop: "Back to top",
     contact: {
       heading: "Contact",
       links: [

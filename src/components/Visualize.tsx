@@ -16,7 +16,7 @@ import {
 import { suggestCharts, type Aggregate, type ChartForm, type ChartQuery, type ChartResult, type TimeUnit } from "@/lib/charts";
 import type { DatasetProfile } from "@/lib/types";
 import { ChartView, chartTitle } from "./charts/ChartView";
-import { scrollBehavior } from "./ToolActions";
+import { scrollToElement } from "./smoothScroll";
 import { ChartTypeSelect } from "./ChartTypeSelect";
 import { Select } from "./Select";
 import { buttonSecondary, hint, ruling, sheetHeading } from "./ui";
@@ -70,7 +70,7 @@ export function Visualize({ profile, query }: { profile: DatasetProfile; query: 
   }, [focusFrom]);
 
   useEffect(() => {
-    if (addedId !== null) addedRef.current?.scrollIntoView({ behavior: scrollBehavior(), block: "nearest" });
+    if (addedId !== null && addedRef.current) scrollToElement(addedRef.current, "nearest");
   }, [addedId]);
 
   function add(form: ChartForm, result: ChartResult) {

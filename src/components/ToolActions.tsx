@@ -21,8 +21,3 @@ export const ToolActionsContext = createContext<ToolActions>({ chooseFile: noop,
 export function useToolActions(): ToolActions {
   return useContext(ToolActionsContext);
 }
-
-/** Smooth scrolling, unless the visitor asked for reduced motion. */
-export function scrollBehavior(): ScrollBehavior {
-  return window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth";
-}

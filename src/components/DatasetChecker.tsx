@@ -20,7 +20,8 @@ import { ProfileView } from "./ProfileView";
 import { RequirementsForm } from "./RequirementsForm";
 import { SamplePicker } from "./SamplePicker";
 import { StatusRegion } from "./StatusRegion";
-import { scrollBehavior, ToolActionsContext, type ToolActions } from "./ToolActions";
+import { scrollToElement } from "./smoothScroll";
+import { ToolActionsContext, type ToolActions } from "./ToolActions";
 import { buttonPrimary, buttonSecondary, sheet, sheetHeading } from "./ui";
 import { Visualize } from "./Visualize";
 
@@ -88,7 +89,7 @@ export function DatasetChecker({ intro }: { intro?: ReactNode }) {
     if (!heading) return;
     heading.tabIndex = -1;
     heading.focus({ preventScroll: true });
-    reportRef.current?.scrollIntoView({ behavior: scrollBehavior(), block: "start" });
+    if (reportRef.current) scrollToElement(reportRef.current, "start");
   }, [report]);
 
   function openRequirements() {
@@ -147,7 +148,8 @@ export function DatasetChecker({ intro }: { intro?: ReactNode }) {
       const button = chooseRef.current;
       if (!button) return;
       // The load panel goes to the top, so the status and form below it are in view.
-      document.getElementById("load")?.scrollIntoView({ behavior: scrollBehavior(), block: "start" });
+      const load = document.getElementById("load");
+      if (load) scrollToElement(load, "start");
       button.focus({ preventScroll: true });
       button.click();
     },
@@ -155,7 +157,7 @@ export function DatasetChecker({ intro }: { intro?: ReactNode }) {
       const root = samplesRef.current;
       if (!root) return;
       if (root instanceof HTMLDetailsElement) root.open = true;
-      root.scrollIntoView({ behavior: scrollBehavior(), block: "center" });
+      scrollToElement(root, "center");
       root.querySelector<HTMLButtonElement>("ul button:not(:disabled)")?.focus({ preventScroll: true });
     },
   };

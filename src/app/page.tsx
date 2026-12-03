@@ -1,3 +1,4 @@
+import { BackToTop } from "@/components/BackToTop";
 import { DatasetChecker } from "@/components/DatasetChecker";
 import { Faq } from "@/components/Faq";
 import { Hero, HowItWorks } from "@/components/Hero";
@@ -79,7 +80,8 @@ export default function Home() {
         <Faq />
       </main>
       <footer className="border-t border-line bg-surface">
-        <div className={`${shell} flex flex-col gap-4 py-8 sm:flex-row sm:items-end sm:justify-between`}>
+        {/* Extra bottom room below 96rem, so the floating Back to top button never covers a link. */}
+        <div className={`${shell} flex flex-col gap-4 pt-8 pb-24 sm:flex-row 2xl:pb-8 sm:items-end sm:justify-between`}>
           <div className="flex flex-col gap-2">
             <Wordmark />
             <p className="flex items-center gap-2 text-sm text-muted">
@@ -108,6 +110,7 @@ export default function Home() {
           </nav>
         </div>
       </footer>
+      <BackToTop />
     </>
   );
 }
