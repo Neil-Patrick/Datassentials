@@ -1,6 +1,6 @@
 import path from "node:path";
 import { expect, test, type Page } from "@playwright/test";
-import { expectLoaded, openRequirements } from "./helpers";
+import { expectLoaded, openRequirements, pick } from "./helpers";
 
 const SMALL_CSV = path.join(__dirname, "fixtures", "small.csv");
 
@@ -96,10 +96,10 @@ test("adds and removes expected type rows", async ({ page }) => {
   await page.getByRole("button", { name: "Add expected type" }).click();
   await page.getByRole("button", { name: "Add expected type" }).click();
   await page.getByLabel("Column for expected type 1").fill("id");
-  await page.getByLabel("Expected type 1", { exact: true }).selectOption("integer");
+  await pick(page, "Expected type 1", "Integer");
   await page.getByLabel("Column for expected type 2").fill("score");
   await checkFit(page);
-  await expect(page.getByLabel("Expected type 2", { exact: true })).toHaveAccessibleDescription(/Error: Choose a type\./);
+  await expect(page.getByRole("combobox", { name: "Expected type 2", exact: true })).toHaveAccessibleDescription(/Error: Choose a type\./);
 
   await page.getByRole("button", { name: "Remove expected type 2" }).click();
   await expect(page.getByLabel("Column for expected type 2")).toHaveCount(0);
@@ -147,4 +147,46 @@ test("page does not scroll horizontally with the form open", async ({ page }) =>
     () => document.documentElement.scrollWidth - document.documentElement.clientWidth,
   );
   expect(overflow).toBeLessThanOrEqual(0);
+});
+
+test("a dropdown in the popup opens on top, unclipped, and Escape closes only the list", async ({ page, isMobile }) => {
+  test.skip(isMobile, "keyboard test");
+  await loadSmall(page);
+  await page.getByRole("button", { name: "Add expected type" }).click();
+  const combo = page.getByRole("combobox", { name: "Expected type 1", exact: true });
+  await combo.focus();
+  await page.keyboard.press("Enter");
+  const list = page.getByRole("listbox", { name: "Expected type 1", exact: true });
+  await expect(list).toBeVisible();
+  // Fully on screen, and nothing (such as the popup's scrolling body) covers it.
+  const box = (await list.boundingBox())!;
+  const viewport = page.viewportSize()!;
+  expect(box.y).toBeGreaterThanOrEqual(0);
+  expect(box.y + box.height).toBeLessThanOrEqual(viewport.height);
+  const onTop = await list.evaluate((el) => {
+    const r = el.getBoundingClientRect();
+    const hit = document.elementFromPoint(r.left + r.width / 2, r.bottom - 8);
+    return el.contains(hit);
+  });
+  expect(onTop).toBe(true);
+
+  await page.keyboard.press("ArrowDown");
+  await page.keyboard.press("Enter");
+  await expect(combo).toHaveText("Integer");
+  await page.keyboard.press("Enter");
+  await expect(list).toBeVisible();
+  await page.keyboard.press("Escape");
+  await expect(list).toBeHidden();
+  await expect(page.getByRole("dialog")).toBeVisible();
+  await expect(combo).toBeFocused();
+});
+
+test("an empty dropdown choice is a muted prompt, not magenta", async ({ page }) => {
+  await loadSmall(page);
+  await page.getByRole("button", { name: "Add expected type" }).click();
+  const combo = page.getByRole("combobox", { name: "Expected type 1", exact: true });
+  const ink = () => combo.evaluate((el) => getComputedStyle(el).color);
+  const muted = await ink();
+  await pick(page, "Expected type 1", "Integer");
+  expect(await ink()).not.toBe(muted);
 });

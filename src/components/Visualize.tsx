@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useId, useMemo, useRef, useState, type FormEvent, type ReactNode, type RefObject } from "react";
+import { useEffect, useId, useMemo, useRef, useState, type FormEvent, type RefObject } from "react";
 import { copy } from "@/content/copy";
 import { ChartQueryError } from "@/hooks/useAnalysisWorker";
 import {
@@ -13,12 +13,12 @@ import {
   resolveDraft,
   type BuilderDraft,
 } from "@/lib/chartBuilder";
-import { suggestCharts, type Aggregate, type ChartForm, type ChartQuery, type ChartResult, type TimeUnit } from "@/lib/charts";
+import { suggestCharts, type ChartForm, type ChartQuery, type ChartResult } from "@/lib/charts";
 import type { DatasetProfile } from "@/lib/types";
 import { ChartView, chartTitle } from "./charts/ChartView";
 import { scrollToElement } from "./smoothScroll";
 import { ChartTypeSelect } from "./ChartTypeSelect";
-import { Select } from "./Select";
+import { ListSelect } from "./ListSelect";
 import { buttonSecondary, hint, ruling, sheetHeading } from "./ui";
 
 const v = copy.visualize;
@@ -296,35 +296,23 @@ function Builder({ profile, query, onAdd, addRef }: BuilderProps) {
           )}
 
           {d.type === "line" && (
-            <Field id={`${id}-unit`} label={f.unit}>
-              <Select
-                id={`${id}-unit`}
-                value={d.unit}
-                onChange={(e) => set({ unit: e.target.value as TimeUnit | "auto" })}
-              >
-                {(["auto", "day", "month", "year"] as const).map((u) => (
-                  <option key={u} value={u}>
-                    {v.units[u]}
-                  </option>
-                ))}
-              </Select>
-            </Field>
+            <ListSelect
+              id={`${id}-unit`}
+              label={f.unit}
+              value={d.unit}
+              onChange={(unit) => set({ unit })}
+              options={(["auto", "day", "month", "year"] as const).map((u) => ({ value: u, label: v.units[u] }))}
+            />
           )}
 
           {aggregates && (
-            <Field id={`${id}-show`} label={f.show}>
-              <Select
-                id={`${id}-show`}
-                value={d.aggregate}
-                onChange={(e) => set({ aggregate: e.target.value as Aggregate })}
-              >
-                {(["count", "sum", "mean"] as const).map((a) => (
-                  <option key={a} value={a}>
-                    {v.shows[a]}
-                  </option>
-                ))}
-              </Select>
-            </Field>
+            <ListSelect
+              id={`${id}-show`}
+              label={f.show}
+              value={d.aggregate}
+              onChange={(aggregate) => set({ aggregate })}
+              options={(["count", "sum", "mean"] as const).map((a) => ({ value: a, label: v.shows[a] }))}
+            />
           )}
           {aggregates && d.aggregate !== "count" && (
             <ColumnSelect id={`${id}-value`} label={f.value} value={d.value} options={cols.number} onChange={(value) => set({ value })} />
@@ -342,17 +330,6 @@ function Builder({ profile, query, onAdd, addRef }: BuilderProps) {
         </div>
       </form>
     </section>
-  );
-}
-
-function Field({ id, label, children }: { id: string; label: string; children: ReactNode }) {
-  return (
-    <div className="flex min-w-0 flex-col gap-1.5">
-      <label htmlFor={id} className="font-semibold">
-        {label}
-      </label>
-      {children}
-    </div>
   );
 }
 
@@ -374,20 +351,14 @@ function ColumnSelect({
   errorId?: string;
 }) {
   return (
-    <Field id={id} label={label}>
-      <Select
-        id={id}
-        value={value}
-        onChange={(e) => onChange(e.target.value)}
-        aria-invalid={invalid || undefined}
-        aria-describedby={errorId}
-      >
-        {options.map((name, i) => (
-          <option key={i} value={name}>
-            {name}
-          </option>
-        ))}
-      </Select>
-    </Field>
+    <ListSelect
+      id={id}
+      label={label}
+      value={value}
+      onChange={onChange}
+      invalid={invalid}
+      describedBy={errorId}
+      options={options.map((name) => ({ value: name, label: name }))}
+    />
   );
 }

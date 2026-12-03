@@ -45,6 +45,8 @@ function collectConsoleErrors(page: Page) {
 
 test("layout holds at every width: no sideways scroll, 44px targets, no overlap", async ({ page }) => {
   const errors = collectConsoleErrors(page);
+  // Measure the resting layout: with motion, a section waiting to rise in sits 24px low.
+  await page.emulateMedia({ reducedMotion: "reduce" });
   await showEverything(page);
 
   for (const width of WIDTHS) {

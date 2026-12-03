@@ -1,21 +1,4 @@
-import type { ComponentProps } from "react";
-import { field } from "./ui";
-
-/**
- * A native <select> in the field style, with the browser's arrow replaced by
- * a chevron that has room to breathe. Native, so the keyboard, the phone
- * pickers and form behaviour all stay the browser's own.
- */
-export function Select({ className = "", ...props }: ComponentProps<"select">) {
-  return (
-    <div className="relative min-w-0">
-      <select {...props} className={`${field} cursor-pointer appearance-none pr-11 ${className}`} />
-      <SelectChevron className="pointer-events-none absolute top-1/2 right-3 -translate-y-1/2 text-muted" />
-    </div>
-  );
-}
-
-/** The down chevron shared by every dropdown (native and the chart-type list). */
+/** The down chevron in every dropdown (ListSelect). */
 export function SelectChevron({ className = "" }: { className?: string }) {
   return (
     <svg

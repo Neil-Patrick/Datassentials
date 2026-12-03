@@ -258,7 +258,7 @@ Lifted and precise: rounded panels, hairline edges, one glowing action.
 ### Inputs / Fields
 - **Style:** Panel Raised fill, Edge Gray outline, 10px radius, 44px tall; what the user types or picks is in Spec Magenta, semibold.
 - **Hover:** the outline darkens to Smoke Gray.
-- **Selects:** native selects drop the browser arrow for the same chevron as the FAQ, inside the field on the right. The chart builder's Chart type is a custom select-only combobox (ARIA pattern) so each type can show its icon: a white list with the panel shadow, 44px rows, the chosen type in Spec Magenta with a check, unavailable types dimmed with their reason and skipped by the arrow keys. It opens above the field when there is no room below.
+- **Dropdowns:** every dropdown is one custom select-only combobox (ARIA pattern, `ListSelect`): the field style with a chevron on the right, then a white list with the panel shadow, 44px rows, the chosen option in Spec Magenta with a check, the highlighted row tinted with the focus ring. Options can carry an icon (chart types) or be unavailable, dimmed with their reason and skipped by the arrow keys. The list opens in the top layer under the field, or above it when there is more room, so the requirements popup never clips it; Escape closes only the list. An empty choice ("Choose a type") is a muted prompt, not magenta.
 - **Error:** a 2px Fail Red outline, plus a Fail Red message under the field that starts with the word "Error:", so it never relies on colour. The chart builder's one error ("Pick two different columns.") sits beside "Add chart" in Fail Red, with the second column marked invalid.
 
 ### Panels

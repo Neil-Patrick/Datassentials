@@ -1,6 +1,6 @@
 import path from "node:path";
 import { expect, test, type Locator, type Page } from "@playwright/test";
-import { expectLoaded } from "./helpers";
+import { expectLoaded, pick } from "./helpers";
 
 const CHURN = path.join(__dirname, "..", "public", "samples", "customer_churn.csv");
 
@@ -46,9 +46,9 @@ test("the builder adds a chart with values to 2 decimals, and Remove takes it aw
   await loadChurn(page);
   const b = builder(page);
   await pickType(b, "Bar chart");
-  await b.getByLabel("Group by").selectOption("contract");
-  await b.getByLabel("Show").selectOption({ label: "Average" });
-  await b.getByLabel("Of column").selectOption("monthly_charges");
+  await pick(b, "Group by", "contract");
+  await pick(b, "Show", "Average");
+  await pick(b, "Of column", "monthly_charges");
   await b.getByRole("button", { name: "Add chart" }).click();
 
   const chart = yours(page).getByRole("figure");
@@ -75,23 +75,23 @@ test("each builder chart type draws, newest first", async ({ page }) => {
   const add = b.getByRole("button", { name: "Add chart" });
 
   await pickType(b, "Pivot table");
-  await b.getByLabel("Rows").selectOption("contract");
-  await b.getByLabel("Columns").selectOption("churned");
+  await pick(b, "Rows", "contract");
+  await pick(b, "Columns", "churned");
   await add.click();
   await expect(figure(page, "Rows by contract and churned")).toBeVisible();
 
   await pickType(b, "Pie chart");
-  await b.getByLabel("Column").selectOption("contract");
+  await pick(b, "Column", "contract");
   await add.click();
   await expect(figure(page, "Share of rows by contract").last()).toBeVisible();
 
   await pickType(b, "Scatter plot");
-  await b.getByLabel("Across (x)").selectOption("tenure_months");
-  await b.getByLabel("Up (y)").selectOption("total_charges");
+  await pick(b, "Across (x)", "tenure_months");
+  await pick(b, "Up (y)", "total_charges");
   await add.click();
 
   await pickType(b, "Line over time");
-  await b.getByLabel("Per").selectOption({ label: "Year" });
+  await pick(b, "Per", "Year");
   await add.click();
 
   await expect(yours(page).locator("figcaption")).toHaveText([
@@ -106,11 +106,11 @@ test("the same column twice is refused with a message", async ({ page }) => {
   await loadChurn(page);
   const b = builder(page);
   await pickType(b, "Scatter plot");
-  await b.getByLabel("Across (x)").selectOption("tenure_months");
-  await b.getByLabel("Up (y)").selectOption("tenure_months");
+  await pick(b, "Across (x)", "tenure_months");
+  await pick(b, "Up (y)", "tenure_months");
   await b.getByRole("button", { name: "Add chart" }).click();
   await expect(b.getByText("Pick two different columns.")).toBeVisible();
-  await expect(b.getByLabel("Up (y)")).toHaveAttribute("aria-invalid", "true");
+  await expect(b.getByRole("combobox", { name: "Up (y)" })).toHaveAttribute("aria-invalid", "true");
   await expect(yours(page)).toHaveCount(0);
 });
 
@@ -164,7 +164,7 @@ test("the chart type list works from the keyboard", async ({ page, isMobile }) =
   await page.keyboard.press("ArrowDown");
   await page.keyboard.press(" ");
   await expect(type).toHaveText("Part-to-whole bar");
-  await expect(builder(page).getByLabel("Column")).toBeVisible();
+  await expect(builder(page).getByRole("combobox", { name: "Column", exact: true })).toBeVisible();
 });
 
 test("the chart type list closes on an outside click", async ({ page }) => {

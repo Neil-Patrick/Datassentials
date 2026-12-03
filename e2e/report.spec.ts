@@ -1,6 +1,6 @@
 import path from "node:path";
 import { expect, test, type Page } from "@playwright/test";
-import { expectLoaded, openRequirements } from "./helpers";
+import { expectLoaded, openRequirements, pick } from "./helpers";
 
 // small.csv: 4 rows (1 duplicate), columns id, city, score, joined; 2 of 16 cells missing.
 const SMALL_CSV = path.join(__dirname, "fixtures", "small.csv");
@@ -57,7 +57,7 @@ test("checks types, missing limits, and target balance together", async ({ page 
   await loadSmall(page);
   await page.getByRole("button", { name: "Add expected type" }).click();
   await page.getByLabel("Column for expected type 1").fill("joined");
-  await page.getByLabel("Expected type 1", { exact: true }).selectOption("date");
+  await pick(page, "Expected type 1", "Date");
   await page.getByLabel("Maximum missing across all cells (%)").fill("12.5");
   await page.getByLabel("Maximum missing in any single column (%)").fill("20");
   await page.getByLabel("Target column").fill("city");

@@ -9,7 +9,7 @@ import {
   type FieldKey,
   type RequirementsDraft,
 } from "@/lib/requirements";
-import { Select } from "./Select";
+import { ListSelect } from "./ListSelect";
 import { buttonPrimary, buttonSecondary, field, hint, ruling, sheetHeading } from "./ui";
 
 const t = copy.requirements;
@@ -143,23 +143,19 @@ export function RequirementsForm({
                           list={listId}
                         />
                         <div className="flex flex-col gap-1">
-                          <label htmlFor={`${id}-et-${i}-type`} className="sr-only">
-                            {t.columns.type(i + 1)}
-                          </label>
-                          <Select
+                          <ListSelect<ExpectableType | "">
                             id={`${id}-et-${i}-type`}
+                            label={t.columns.type(i + 1)}
+                            hideLabel
                             value={row.type}
-                            onChange={(e) => setRow(i, { type: e.target.value as ExpectableType | "" })}
-                            aria-invalid={typeError ? true : undefined}
-                            aria-describedby={typeError ? `${id}-et-${i}-type-error` : undefined}
-                          >
-                            <option value="">{t.columns.chooseType}</option>
-                            {EXPECTABLE_TYPES.map((type) => (
-                              <option key={type} value={type}>
-                                {copy.profile.typeLabels[type]}
-                              </option>
-                            ))}
-                          </Select>
+                            onChange={(type) => setRow(i, { type })}
+                            invalid={Boolean(typeError)}
+                            describedBy={typeError ? `${id}-et-${i}-type-error` : undefined}
+                            options={[
+                              { value: "", label: t.columns.chooseType },
+                              ...EXPECTABLE_TYPES.map((type) => ({ value: type, label: copy.profile.typeLabels[type] })),
+                            ]}
+                          />
                           {typeError && <ErrorText id={`${id}-et-${i}-type-error`} error={typeError} />}
                         </div>
                         <button

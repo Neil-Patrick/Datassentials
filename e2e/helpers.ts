@@ -1,4 +1,4 @@
-import { expect, type Page } from "@playwright/test";
+import { expect, type Locator, type Page } from "@playwright/test";
 
 /**
  * Opens the requirements popup if it is not already open. The button reads
@@ -19,4 +19,12 @@ export async function expectLoaded(page: Page) {
 /** The samples start folded; open them with the toggle under the drop zone. */
 export async function openSamples(page: Page) {
   await page.locator("summary", { hasText: "No file handy? Try a sample" }).click();
+}
+
+/** Pick an option in one of the site's dropdowns (ListSelect, an ARIA combobox). */
+export async function pick(scope: Page | Locator, label: string, option: string) {
+  const combo = scope.getByRole("combobox", { name: label, exact: true });
+  await combo.click();
+  await scope.getByRole("option", { name: option, exact: true }).click();
+  await expect(combo).toHaveText(option);
 }
