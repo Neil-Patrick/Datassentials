@@ -51,7 +51,7 @@ test("reports Fits with warnings for a case-insensitive column match", async ({ 
   await page.getByLabel("Required columns").fill("City");
   await checkFit(page);
   await expect(formStatus(page)).toHaveText("Fit report: Fits with warnings. 0 passed, 1 warning, 0 failed.");
-  await expect(report(page).getByText("Warn: Required column: City")).toBeVisible();
+  await expect(report(page).getByText("Warning: Required column: City")).toBeVisible();
 });
 
 test("checks types, missing limits, and target balance together", async ({ page }) => {
@@ -69,7 +69,7 @@ test("checks types, missing limits, and target balance together", async ({ page 
   await expect(report(page).getByText("Pass: Missing values overall")).toBeVisible();
   await expect(report(page).getByText("Fail: Missing values per column")).toBeVisible();
   // city: Paris 2, Rome 1 -> ratio 2, plus 1 missing target value -> warn.
-  await expect(report(page).getByText("Warn: Class balance of city")).toBeVisible();
+  await expect(report(page).getByText("Warning: Class balance of city")).toBeVisible();
   await expect(report(page)).toContainText("Does not fit");
 });
 
@@ -110,18 +110,17 @@ test("Clear removes the report", async ({ page }) => {
   await expect(report(page)).toHaveCount(0);
 });
 
-test("shows each status as a word, not only an icon", async ({ page }) => {
+test("shows each status as a word, with no icons", async ({ page }) => {
   await loadSmall(page);
   await page.getByLabel("Minimum number of rows").fill("3");
   await page.getByLabel("Required columns").fill("City\nnope");
   await checkFit(page);
-  for (const word of ["Pass:", "Warn:", "Fail:"]) {
+  for (const word of ["Pass:", "Warning:", "Fail:"]) {
     await expect(report(page).getByText(word, { exact: false }).first()).toBeVisible();
   }
-  // Icons are decorative.
-  for (const svg of await report(page).locator("svg").all()) {
-    await expect(svg).toHaveAttribute("aria-hidden", "true");
-  }
+  // Words only: no status icons, no stamp.
+  await expect(report(page).locator("svg")).toHaveCount(0);
+  await expect(report(page)).not.toContainText(/Accepted|Rejected/i);
 });
 
 test("page does not scroll horizontally with a report shown", async ({ page }) => {

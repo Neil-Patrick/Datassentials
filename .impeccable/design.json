@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-03T12:10:04.496Z",
+  "generatedAt": "2026-12-03T13:00:17.333Z",
   "title": "Design System: Datassentials",
   "extensions": {
     "colorMeta": {
@@ -392,7 +392,7 @@
       },
       "label": {
         "displayName": "Label",
-        "purpose": "Table heads, stat-tile labels, the stamp."
+        "purpose": "Table heads, stat-tile labels."
       },
       "data": {
         "displayName": "Data",
@@ -513,7 +513,7 @@
       "name": "Verdict with Meter",
       "kind": "custom",
       "refersTo": "verdict",
-      "description": "Signature: the verdict tint with display-caps verdict, counts, and a hatched segmented meter.",
+      "description": "Signature: the verdict tint with display-caps verdict, counts, and a solid continuous meter.",
       "html": "<div class=\"ds-verdict\"><p class=\"ds-verdict-word\">Does not fit</p><p class=\"ds-verdict-sum\">3 passed, 1 warning, 2 failed</p><div class=\"ds-meter\" aria-hidden=\"true\"><span class=\"ds-p\" style=\"flex-grow:3\"></span><span class=\"ds-w\" style=\"flex-grow:1\"></span><span class=\"ds-f\" style=\"flex-grow:2\"></span></div></div>",
       "css": ".ds-verdict{padding:20px;border-radius:16px;background:var(--color-surface-b,#f4f4f5);color:var(--color-ink,#0b0b0d)}.ds-verdict-word{margin:0;font:700 2.5rem/1 'Barlow Condensed', 'Arial Narrow', sans-serif;letter-spacing:.01em;text-transform:uppercase}.ds-verdict-sum{margin:8px 0 12px;font:400 1rem Manrope, system-ui, sans-serif}.ds-meter{display:flex;gap:2px;height:8px}.ds-meter span{border-radius:9999px}.ds-p{background:var(--color-pass,#15803d)}.ds-w{background:repeating-linear-gradient(45deg,var(--color-warn,#8a5300) 0 2px,transparent 2px 5px);box-shadow:inset 0 0 0 1px var(--color-warn,#8a5300)}.ds-f{background:repeating-linear-gradient(45deg,var(--color-fail,#be123c) 0 2px,transparent 2px 5px),repeating-linear-gradient(-45deg,var(--color-fail,#be123c) 0 2px,transparent 2px 5px);box-shadow:inset 0 0 0 1px var(--color-fail,#be123c)}"
     },
@@ -559,13 +559,12 @@
   ],
   "narrative": {
     "northStar": "The Exposure Record",
-    "overview": "Datassentials reads like a darkroom printer's record card, laid out on contact paper. The file's facts are the print: neutral, exact, set on white panels over a near-white canvas. The user's own requirements are the one filtration colour on the card, filter magenta, so anything the user asked for is visibly different from anything the file contains. Wherever the print misses the target, the record is hatched: a warning gets a single hatch, a failure a cross-hatch, a missing value a hatched bar. The verdict can be read at a glance, in colour or without it.\n\nThe voice is polished and exact. Modern product polish, quiet neutrals, and one bold accent carry the page; numbers stay precise and nothing is decorative. Tall condensed capitals give headings, the verdict and the headline numbers their weight. The page opens with one persuasive moment (the promise and two ways in, centred) and then becomes a working tool. The site is light only: the dark theme was removed on 2026-12-03, and `color-scheme` is fixed to light.\n\nThis system replaced the \"Field book\" direction (yellow cover band, grid paper, system fonts), which read as plain. It is a sibling to the author's portfolio with its own identity: it does not use the portfolio's teal, its Saira Condensed or IBM Plex type, its notched corners, or its pulse-grid background.",
+    "overview": "Datassentials reads like a darkroom printer's record card, laid out on contact paper. The file's facts are the print: neutral, exact, set on white panels over a near-white canvas. The user's own requirements are the one filtration colour on the card, filter magenta, so anything the user asked for is visibly different from anything the file contains. Every result is written out in a word (Pass, Warning, Fail; Fits, Fits with warnings, Does not fit), so the verdict reads at a glance, in colour or without it. Missing values in the profile are a hatched bar.\n\nThe voice is polished and exact. Modern product polish, quiet neutrals, and one bold accent carry the page; numbers stay precise and nothing is decorative. Tall condensed capitals give headings, the verdict and the headline numbers their weight. The page opens with one persuasive moment (the promise and two ways in, centred) and then becomes a working tool. The site is light only: the dark theme was removed on 2026-12-03, and `color-scheme` is fixed to light.\n\nThis system replaced the \"Field book\" direction (yellow cover band, grid paper, system fonts), which read as plain. It is a sibling to the author's portfolio with its own identity: it does not use the portfolio's teal, its Saira Condensed or IBM Plex type, its notched corners, or its pulse-grid background.",
     "keyCharacteristics": [
       "Light only: Contact Paper canvas, white rounded panels with a soft lift.",
       "Filter magenta only for the user's spec and the one main action on screen.",
-      "Hatching means \"off target\": warn single, fail crossed, missing values hatched bars.",
       "Barlow Condensed caps for headings, the verdict and numbers; Manrope for reading; JetBrains Mono only for values from the file.",
-      "Status is never colour alone: always an icon and a word, and hatching where there is a mark.",
+      "Status is never colour alone: always a word. No status icons, no stamps.",
       "Single-series charts are chart blue; more hues appear only to tell parts of a whole apart.",
       "Motion is soft and settles: a short loading screen that draws the logo, a breathing glow, panels rising in, sections revealed on scroll, meters filling, small hover lifts, eased page jumps; all still under reduced motion."
     ],
@@ -576,8 +575,8 @@
         "section": "colors"
       },
       {
-        "name": "The Hatch Rule",
-        "body": "Off target is hatched, not just tinted: warn is a single 45° hatch, fail a cross-hatch, missing values a single 135° hatch in fail red. Pass stays solid. A mark must read in greyscale.",
+        "name": "The Word Rule",
+        "body": "A status is always spelled out; colour only adds to the word. The meter is a solid, continuous bar beside the counts in text. Missing values in the profile keep a single 135° hatch in fail red.",
         "section": "colors"
       },
       {
@@ -608,8 +607,7 @@
     ],
     "dos": [
       "write everything the user asked for in Spec Magenta and everything the file contains in neutral ink.",
-      "hatch every off-target mark: warn single, fail crossed, missing values at 135°.",
-      "pair every status with an icon and a word; a bar or meter always sits beside its number in text.",
+      "spell out every status in a word; a bar or meter always sits beside its number in text.",
       "keep one Filter Magenta button on screen at a time.",
       "draw single-series charts in Chart Blue, and give every chart a table view and notes on what it leaves out.",
       "check new colour pairs by calculation: 4.5:1 for text, 3:1 for control outlines; run new chart colours through the validator.",
@@ -617,6 +615,7 @@
     ],
     "donts": [
       "use magenta for status, decoration, charts, or anything from the file.",
+      "add status icons, stamps or hatched swatches to results; the word is the mark.",
       "use status colours in charts, or chart hues for text.",
       "use JetBrains Mono outside dataset values.",
       "put a bordered card inside a panel.",

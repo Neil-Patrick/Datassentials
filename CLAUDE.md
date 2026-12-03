@@ -92,7 +92,7 @@ Prefer native HTML, CSS, and JS when they are sufficient. Before proposing a lib
 
 ## Accessibility
 
-Semantic HTML, full keyboard access (including the file drop zone), visible focus states, WCAG AA contrast, labeled form fields, no hover-only interactions. Pass, warn, and fail are never shown by color alone: always pair with an icon and text. Announce processing status and results with an aria-live region. Data tables use proper table markup with headers.
+Semantic HTML, full keyboard access (including the file drop zone), visible focus states, WCAG AA contrast, labeled form fields, no hover-only interactions. Pass, warn, and fail are never shown by color alone: always pair with text (the word itself; no status icons). Announce processing status and results with an aria-live region. Data tables use proper table markup with headers.
 
 ## Performance
 

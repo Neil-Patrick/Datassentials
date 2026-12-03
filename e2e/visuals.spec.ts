@@ -32,15 +32,10 @@ test("the verdict meter splits by the same counts as the summary", async ({ page
     ["warn", "1"],
     ["fail", "2"],
   ]);
-  // Warn and fail are hatched, so the meter reads without colour.
-  const images = await meter.locator('[data-status="warn"], [data-status="fail"]').evaluateAll((els) =>
-    els.map((el) => getComputedStyle(el).backgroundImage),
-  );
-  for (const image of images) expect(image).toContain("repeating-linear-gradient");
-
-  // The check table hatches off-target results too: one mark per warn or fail row, none for pass.
-  const marks = await report.locator("[data-hatch]").evaluateAll((els) => els.map((el) => el.getAttribute("data-hatch")));
-  expect(marks.sort()).toEqual(["fail", "fail", "warn"]);
+  // One continuous bar: no gaps between the parts, and solid fills (no hatching).
+  expect(await meter.evaluate((el) => getComputedStyle(el).columnGap)).toMatch(/^(normal|0px)$/);
+  const images = await meter.locator("[data-status]").evaluateAll((els) => els.map((el) => getComputedStyle(el).backgroundImage));
+  expect(images).toEqual(["none", "none", "none"]);
 });
 
 test("profile visuals: stat tiles, type badges, missing bars", async ({ page }) => {

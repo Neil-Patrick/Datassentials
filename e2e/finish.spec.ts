@@ -59,7 +59,7 @@ test("the user's own column name in a check is written in the spec colour", asyn
   await page.getByRole("button", { name: "Check fit" }).click();
   const report = page.getByRole("region", { name: "Fit report" });
   // Screen readers still hear the whole label in one piece.
-  await expect(report.getByText("Warn: Required column: City")).toBeVisible();
+  await expect(report.getByText("Warning: Required column: City")).toBeVisible();
   const [nameColor, reqColor] = await report.getByText("City", { exact: true }).first().evaluate((el) => [
     getComputedStyle(el).color,
     (() => {

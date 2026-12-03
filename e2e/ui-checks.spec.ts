@@ -275,7 +275,7 @@ test("motion: with motion allowed, the report rises in and its meter fills", asy
   const report = page.getByRole("region", { name: "Fit report" });
   const names = await report.evaluate((el) => {
     const panel = el.parentElement!;
-    const part = el.querySelector("[data-status]")!;
+    const part = el.querySelector("[data-status]")!.parentElement!;
     return [getComputedStyle(panel).animationName, getComputedStyle(part).animationName];
   });
   expect(names).toEqual(["rise", "grow"]);

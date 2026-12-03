@@ -1,6 +1,6 @@
 ---
 name: Datassentials
-description: A one-time dataset checker drawn as an exposure record on contact paper, with neutral facts, the user's spec in filter magenta, hatching wherever the data misses the target, and charts in one calm blue.
+description: A one-time dataset checker drawn as an exposure record on contact paper, with neutral facts, the user's spec in filter magenta, verdicts in plain words, and charts in one calm blue.
 colors:
   contact-paper: "#fafafa"
   paper-panel: "#ffffff"
@@ -142,7 +142,7 @@ components:
 
 **Creative North Star: "The Exposure Record"**
 
-Datassentials reads like a darkroom printer's record card, laid out on contact paper. The file's facts are the print: neutral, exact, set on white panels over a near-white canvas. The user's own requirements are the one filtration colour on the card, filter magenta, so anything the user asked for is visibly different from anything the file contains. Wherever the print misses the target, the record is hatched: a warning gets a single hatch, a failure a cross-hatch, a missing value a hatched bar. The verdict can be read at a glance, in colour or without it.
+Datassentials reads like a darkroom printer's record card, laid out on contact paper. The file's facts are the print: neutral, exact, set on white panels over a near-white canvas. The user's own requirements are the one filtration colour on the card, filter magenta, so anything the user asked for is visibly different from anything the file contains. Every result is written out in a word (Pass, Warning, Fail; Fits, Fits with warnings, Does not fit), so the verdict reads at a glance, in colour or without it. Missing values in the profile are a hatched bar.
 
 The voice is polished and exact. Modern product polish, quiet neutrals, and one bold accent carry the page; numbers stay precise and nothing is decorative. Tall condensed capitals give headings, the verdict and the headline numbers their weight. The page opens with one persuasive moment (the promise and two ways in, centred) and then becomes a working tool. The site is light only: the dark theme was removed on 2026-12-03, and `color-scheme` is fixed to light.
 
@@ -151,9 +151,8 @@ This system replaced the "Field book" direction (yellow cover band, grid paper, 
 **Key Characteristics:**
 - Light only: Contact Paper canvas, white rounded panels with a soft lift.
 - Filter magenta only for the user's spec and the one main action on screen.
-- Hatching means "off target": warn single, fail crossed, missing values hatched bars.
 - Barlow Condensed caps for headings, the verdict and numbers; Manrope for reading; JetBrains Mono only for values from the file.
-- Status is never colour alone: always an icon and a word, and hatching where there is a mark.
+- Status is never colour alone: always a word. No status icons, no stamps.
 - Single-series charts are chart blue; more hues appear only to tell parts of a whole apart.
 - Motion is soft and settles: a short loading screen that draws the logo, a breathing glow, panels rising in, sections revealed on scroll, meters filling, small hover lifts, eased page jumps; all still under reduced motion.
 
@@ -174,7 +173,7 @@ A near-white neutral record with one filtration colour, three status inks, and a
 - **Edge Gray** (`paper-edge`): control outlines (fields, secondary buttons, the dashed drop zone, badges, stat-tile rules). It meets 3:1 against every surface.
 
 ### Status
-- **Pass Green, Warn Amber, Fail Red** (`pass-green`, `warn-amber`, `fail-red`): the three verdict states, used as text with an icon, and as meter fills. Fail red also draws the missing-value hatching and builder errors. Status colours are never used in charts.
+- **Pass Green, Warn Amber, Fail Red** (`pass-green`, `warn-amber`, `fail-red`): the three verdict states, used for the status words (and the verdict itself), and as solid meter fills. Fail red also draws the missing-value hatching and builder errors. Status colours are never used in charts.
 
 ### Charts
 Checked with the dataviz palette validator against the white surface (adjacent pairs, including the donut's wrap-around: worst colour-blind ΔE 12.6, worst normal-vision ΔE 23.0).
@@ -186,7 +185,7 @@ Checked with the dataviz palette validator against the white surface (adjacent p
 ### Named Rules
 **The One Filter Rule.** Magenta means "you asked for this" or "this is the next step". It never decorates, never marks status, never colours a fact from the file, and never appears in a chart.
 
-**The Hatch Rule.** Off target is hatched, not just tinted: warn is a single 45° hatch, fail a cross-hatch, missing values a single 135° hatch in fail red. Pass stays solid. A mark must read in greyscale.
+**The Word Rule.** A status is always spelled out; colour only adds to the word. The meter is a solid, continuous bar beside the counts in text. Missing values in the profile keep a single 135° hatch in fail red.
 
 **The One Blue Series Rule.** A chart with one series is Chart Blue, the first hue of the parts order, so it never competes with magenta or the status inks. Chart hues are assigned in fixed order to parts of a whole, never cycled, never generated past four, and never used for text: labels, values and legends stay in the text inks beside a coloured swatch.
 
@@ -207,7 +206,7 @@ Checked with the dataviz palette validator against the white surface (adjacent p
 - **Ruling** (600, 1.125rem, 0.12em tracking, uppercase, over a hairline): form group headings and the Visualize sub-sections.
 - **Lead** (400, 1.125–1.25rem): the hero sentence, in Smoke Gray, about 42rem wide.
 - **Body** (400, 1rem, line-height 1.5, tabular figures): everything else, including chart titles (semibold).
-- **Label** (700, 0.75rem, 0.12em tracking, uppercase): table heads, stat-tile labels, the stamp.
+- **Label** (700, 0.75rem, 0.12em tracking, uppercase): table heads, stat-tile labels.
 - **Data** (400, 0.75rem mono): dataset values on chips, column names in the profile.
 
 ### Named Rules
@@ -221,7 +220,7 @@ A single centred column, at most 72rem wide (`max-w-6xl`), with 16px gutters on 
 
 - **Header:** the logo and wordmark only.
 - **Hero:** fills the first screen below the header, content centred: the magenta rule, the headline, the lead, the two buttons, and the three privacy facts under them.
-- **How it works:** a vertical timeline, at most 42rem wide: numbered circles joined by a hairline, each step's card beside its number. Each card has a wordless line illustration (drawn in Figma, `public/illustrations/`, decorative with empty alt) above the text on phones and on the right, 11rem wide, from 40rem. Illustrations use only the system's colours: ink lines, Edge Gray and Hairline, magenta only for what the user asks for, and the status inks with their hatching for the verdicts.
+- **How it works:** a vertical timeline, at most 42rem wide: numbered circles joined by a hairline, each step's card beside its number. Each card has a wordless line illustration (drawn in Figma, `public/illustrations/`, decorative with empty alt) above the text on phones and on the right, 11rem wide, from 40rem. Illustrations use only the system's colours: ink lines, Edge Gray and Hairline, magenta only for what the user asks for, and the status inks, as words and solid bars, for the verdicts.
 - **Tool:** one column in task order, nothing sticky: the load panel (the drop zone, then the samples folded behind one toggle, "No file handy? Try a sample", which reads "Try a sample instead" once a file is loaded; the hero's Try a sample opens it); the Set requirements section (heading, a line on what it does, a notice that every field is optional, and the button that opens the popup); the fit report and export, which only appear after a fit check; the dataset summary; then Visualize.
 - **Visualize:** chart cards in one column, two from 64rem; cards in a row share its height.
 - **Popup:** full screen on phones; from 40rem a centred panel up to 42rem wide with a scrolling body.
@@ -276,7 +275,7 @@ A native `<dialog>` opened with `showModal()`: the browser traps focus, Esc clos
 - **Skipped-requirement chip:** dashed Edge Gray pill, Smoke Gray text.
 
 ### Verdict and Meter (signature)
-The verdict is a borderless Panel Raised tint inside the report: status icon, the verdict word in display caps, the counts in words, a thin segmented meter, the next step, and a decorative stamp ("Accepted" / "Accepted with notes" / "Rejected") outlined in the status colour. The meter is one block per status, as wide as its share of the checks, 2px apart: pass solid, warn single-hatched, fail cross-hatched. Each check row repeats the mark: icon, word, and a small hatched swatch for warn and fail. Meters and bars are decorative twins of numbers printed beside them and are hidden from screen readers.
+The verdict is a borderless Panel Raised tint inside the report: the verdict in display caps in its status colour, the counts in words, a thin meter, and the next step. No icon, no stamp. The meter is one continuous rounded bar split into solid parts (pass, warn, fail), each as wide as its share of the checks, with no gaps. Each check row's result is just the word (Pass, Warning, Fail) in its status colour. Meters and bars are decorative twins of numbers printed beside them and are hidden from screen readers.
 
 ### Profile Visuals
 Stat tiles are open (a hairline above, no box) with the label in small caps and the number in display caps. Missing values show as a hatched Fail Red bar on a Hairline track under the count; the most common values show neutral share bars under each value.
@@ -290,7 +289,7 @@ Custom SVG and HTML, no chart library. Each chart is a `<figure>` on a borderles
 - **Accessibility:** the chart is `role="img"` named by its title; the table view holds every number; part identity is in the legend and the table, never colour alone.
 
 ### Logo
-"Checked sheet" (`src/components/Logo.tsx`, drawn in Figma, page "Logo"): a 3×3 data grid on a 64-unit square, cells 15 units with 2-unit rounded outlines (radius 2.5), 4.5 units apart. The first two columns are empty Print Black outlines; the last column is the verdict, in the fit report's own language and Filter Magenta: a solid cell (fit), a hatched cell (warning) and a cross-hatched cell (not fit). The grid takes the current text colour, so it follows the wordmark. It always sits beside or above the wordmark (gap 10px at 32px, the header and footer size; 96–128px on the loading screen) and is decorative there (`aria-hidden`), since the wordmark carries the name. Don't use it below 24px; the favicon (`src/app/icon.svg`) is its small form: a 2×2 sheet with one solid and one hatched cell, its outlines white in a dark browser tab.
+"Checked sheet" (`src/components/Logo.tsx`, drawn in Figma, page "Logo"): a 3×3 data grid on a 64-unit square, cells 15 units with 2-unit rounded outlines (radius 2.5), 4.5 units apart. The first two columns are empty Print Black outlines; the last column is the verdict, in Filter Magenta: a solid cell (fit), a hatched cell (warning) and a cross-hatched cell (not fit). The grid takes the current text colour, so it follows the wordmark. It always sits beside or above the wordmark (gap 10px at 32px, the header and footer size; 96–128px on the loading screen) and is decorative there (`aria-hidden`), since the wordmark carries the name. Don't use it below 24px; the favicon (`src/app/icon.svg`) is its small form: a 2×2 sheet with one solid and one hatched cell, its outlines white in a dark browser tab.
 
 ### Loading Screen
 On every full load the page opens behind a plain Paper screen showing the logo with the wordmark under it (`src/components/intro/`). An inline script in `<head>` decides before the first paint (`src/lib/intro.ts`), so the page never flashes first. About 1.85s, all CSS: the six grid cells trace in one after another (70ms apart), the verdict column pops in (fit, warning, not fit, 150ms apart), the wordmark rises, then the screen fades (350ms) and the first sections rise in as it clears. A click, tap or key press skips it with a 200ms fade (not a held-down key, so a refresh shortcut still held as the page loads, or a lone modifier); the page can't scroll while it shows; a safety net ends it 2.6s after navigation. It never plays with reduced motion or without JavaScript, shows no invented progress or numbers, is hidden from assistive technology, and writes nothing to storage.
@@ -308,14 +307,13 @@ The page has no scrollbar of its own. While it scrolls, a 6px rounded Edge Gray 
 A white list of native `<details>` rows separated by hairlines, each with a chevron that turns when open (kept level with a wrapped question's first line); rows are at least 64px tall with 20px padding, questions are semibold at 1.125rem and on hover turn magenta-ink on a light tint while the chevron nudges right, answers are Smoke Gray prose with relaxed line height. Keyboard and screen readers get the browser's own disclosure behaviour.
 
 ### Motion
-One easing curve (`cubic-bezier(0.2, 0.8, 0.2, 1)`). The loading screen draws the logo and fades to the page in about 1.85s (see Loading Screen). Panels and the popup rise in (600ms, opacity and 12px); sections rise in once as they scroll into view (opacity and 24px over 600ms, each item 80ms after its neighbour: the How it works heading and steps, the load panel, the FAQ heading, card and rows, which start only 8px low, and the footer; whatever is on screen at load shows at once, and nothing is hidden without JavaScript); meter parts fill from the left (900ms, 120ms apart); the hero glow breathes (8s); buttons, toggles and chart highlights ease over 150–200ms. Hover effects are decorative, never needed to use anything: chart and How it works cards lift 2px (the step number fills Print Black, not magenta), sample buttons slide in an arrow, table rows and FAQ rows tint, footer underlines grow, the privacy-fact icons lift. The page's own jumps (Back to top, the hero buttons, the jump to a new report, a new chart) glide with ease-in-out over 600–1400ms by distance; wheel, touch and keyboard scrolling are never altered, and any of them cancels a jump. Every animation ends on the resting look, and reduced motion removes the loading screen, durations, delays, the scroll reveal and every hover movement, and makes page jumps instant.
+One easing curve (`cubic-bezier(0.2, 0.8, 0.2, 1)`). The loading screen draws the logo and fades to the page in about 1.85s (see Loading Screen). Panels and the popup rise in (600ms, opacity and 12px); sections rise in once as they scroll into view (opacity and 24px over 600ms, each item 80ms after its neighbour: the How it works heading and steps, the load panel, the FAQ heading, card and rows, which start only 8px low, and the footer; whatever is on screen at load shows at once, and nothing is hidden without JavaScript); the meter fills from the left (900ms); the hero glow breathes (8s); buttons, toggles and chart highlights ease over 150–200ms. Hover effects are decorative, never needed to use anything: chart and How it works cards lift 2px (the step number fills Print Black, not magenta), sample buttons slide in an arrow, table rows and FAQ rows tint, footer underlines grow, the privacy-fact icons lift. The page's own jumps (Back to top, the hero buttons, the jump to a new report, a new chart) glide with ease-in-out over 600–1400ms by distance; wheel, touch and keyboard scrolling are never altered, and any of them cancels a jump. Every animation ends on the resting look, and reduced motion removes the loading screen, durations, delays, the scroll reveal and every hover movement, and makes page jumps instant.
 
 ## Do's and Don'ts
 
 ### Do:
 - **Do** write everything the user asked for in Spec Magenta and everything the file contains in neutral ink.
-- **Do** hatch every off-target mark: warn single, fail crossed, missing values at 135°.
-- **Do** pair every status with an icon and a word; a bar or meter always sits beside its number in text.
+- **Do** spell out every status in a word; a bar or meter always sits beside its number in text.
 - **Do** keep one Filter Magenta button on screen at a time.
 - **Do** draw single-series charts in Chart Blue, and give every chart a table view and notes on what it leaves out.
 - **Do** check new colour pairs by calculation: 4.5:1 for text, 3:1 for control outlines; run new chart colours through the validator.
@@ -323,6 +321,7 @@ One easing curve (`cubic-bezier(0.2, 0.8, 0.2, 1)`). The loading screen draws th
 
 ### Don't:
 - **Don't** use magenta for status, decoration, charts, or anything from the file.
+- **Don't** add status icons, stamps or hatched swatches to results; the word is the mark.
 - **Don't** use status colours in charts, or chart hues for text.
 - **Don't** use JetBrains Mono outside dataset values.
 - **Don't** put a bordered card inside a panel.

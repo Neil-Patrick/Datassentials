@@ -239,7 +239,7 @@ export const copy = {
       fits_with_warnings: "Fits with warnings",
       does_not_fit: "Does not fit",
     } satisfies Record<Verdict, string>,
-    statuses: { pass: "Pass", warn: "Warn", fail: "Fail" } satisfies Record<CheckStatus, string>,
+    statuses: { pass: "Pass", warn: "Warning", fail: "Fail" } satisfies Record<CheckStatus, string>,
     /** "3 passed", "1 warning", "2 failed". */
     count: (status: CheckStatus, n: number) =>
       status === "pass"
@@ -266,11 +266,6 @@ export const copy = {
     /** "You need" cell for checks the user did not ask for (file structure). */
     alwaysChecked: "Always checked",
     /** Decorative stamp beside the verdict; the verdict text carries the meaning. */
-    stamps: {
-      fits: "Accepted",
-      fits_with_warnings: "Accepted with notes",
-      does_not_fit: "Rejected",
-    } satisfies Record<Verdict, string>,
   },
   export: {
     heading: "Export",

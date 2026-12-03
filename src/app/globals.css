@@ -29,7 +29,7 @@
   --color-on-accent: #ffffff; /* primary button text */
   --color-focus: #a3106f;
 
-  /* Status inks (always paired with an icon and a word; hatched where they mark a bar) */
+  /* Status inks (always paired with a word, never colour alone) */
   --color-pass: #15803d;
   --color-warn: #8a5300;
   --color-fail: #be123c;
@@ -216,27 +216,11 @@
 }
 
 /*
- * Hatching means "off target", so status reads without colour:
- * warnings are single-hatched, fails cross-hatched (pass stays solid).
- */
-@utility hatch-warn {
-  background-image: repeating-linear-gradient(45deg, var(--color-warn) 0 2px, transparent 2px 5px);
-  box-shadow: inset 0 0 0 1px var(--color-warn);
-}
-
-/*
- * Missing values: a single 135° hatch in the fail ink, distinct from warn's
- * 45°. No outline: these bars are often only a few pixels wide.
+ * Missing values in the profile: a single 135° hatch in the fail ink. No
+ * outline: these bars are often only a few pixels wide.
  */
 @utility hatch-missing {
   background-image: repeating-linear-gradient(135deg, var(--color-fail) 0 2px, transparent 2px 4px);
-}
-
-@utility hatch-fail {
-  background-image:
-    repeating-linear-gradient(45deg, var(--color-fail) 0 2px, transparent 2px 5px),
-    repeating-linear-gradient(-45deg, var(--color-fail) 0 2px, transparent 2px 5px);
-  box-shadow: inset 0 0 0 1px var(--color-fail);
 }
 
 /*
