@@ -86,3 +86,46 @@ test("at the very bottom, Back to top never covers a footer link", async ({ page
     }
   }
 });
+
+const indicatorThumb = (page: Page) => page.locator("[data-scroll-indicator] > div");
+const thumbOpacity = (page: Page) => indicatorThumb(page).evaluate((el) => getComputedStyle(el).opacity);
+
+test("the page has no scrollbar of its own", async ({ page }) => {
+  expect(await page.evaluate(() => getComputedStyle(document.documentElement).scrollbarWidth)).toBe("none");
+});
+
+test("the scroll indicator shows while scrolling, then fades", async ({ page }) => {
+  await expect.poll(() => thumbOpacity(page)).toBe("0");
+  await page.evaluate(() => window.scrollTo({ top: 600, behavior: "instant" }));
+  await expect.poll(() => thumbOpacity(page)).toBe("1");
+  const box = (await indicatorThumb(page).boundingBox())!;
+  expect(box.height).toBeGreaterThanOrEqual(32);
+  // It sits in the page's right edge and follows the scroll.
+  const width = page.viewportSize()!.width;
+  expect(box.x + box.width).toBeLessThanOrEqual(width);
+  expect(box.x).toBeGreaterThan(width - 16);
+  await toBottom(page);
+  await expect
+    .poll(async () => {
+      const b = (await indicatorThumb(page).boundingBox())!;
+      return Math.round(b.y + b.height);
+    })
+    .toBeGreaterThanOrEqual(page.viewportSize()!.height - 4);
+  // A second after scrolling stops, it fades out.
+  await expect.poll(() => thumbOpacity(page), { timeout: 3000 }).toBe("0");
+});
+
+test("the scroll indicator never takes clicks and is hidden from assistive tech", async ({ page }) => {
+  const track = page.locator("[data-scroll-indicator]");
+  await expect(track).toHaveAttribute("aria-hidden", "true");
+  expect(await track.evaluate((el) => getComputedStyle(el).pointerEvents)).toBe("none");
+});
+
+test("with nothing to scroll there is no thumb", async ({ page }) => {
+  await page.evaluate(() => {
+    document.querySelector("main")!.style.display = "none";
+    document.querySelector("footer")!.style.display = "none";
+  });
+  await page.setViewportSize({ width: 800, height: 2000 });
+  await expect.poll(async () => (await indicatorThumb(page).boundingBox())?.height ?? 0).toBe(0);
+});

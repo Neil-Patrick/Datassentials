@@ -1,4 +1,5 @@
 import { BackToTop } from "@/components/BackToTop";
+import { ScrollIndicator } from "@/components/ScrollIndicator";
 import { DatasetChecker } from "@/components/DatasetChecker";
 import { Faq } from "@/components/Faq";
 import { Hero, HowItWorks } from "@/components/Hero";
@@ -111,6 +112,7 @@ export default function Home() {
         </div>
       </footer>
       <BackToTop />
+      <ScrollIndicator />
     </>
   );
 }
