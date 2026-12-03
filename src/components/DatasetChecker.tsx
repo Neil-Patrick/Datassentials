@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState, type ReactNode } from "react";
+import { useRef, useState, type ReactNode } from "react";
 import { copy } from "@/content/copy";
 import type { Sample } from "@/content/samples";
 import { useAnalysisWorker } from "@/hooks/useAnalysisWorker";
@@ -112,7 +112,6 @@ export function DatasetChecker({ intro }: { intro?: ReactNode }) {
   }
 
   const done = state.status === "done";
-  const [pinRef, pinned] = useFitsViewport<HTMLDivElement>();
 
   const actions: ToolActions = {
     chooseFile() {
@@ -132,38 +131,36 @@ export function DatasetChecker({ intro }: { intro?: ReactNode }) {
     },
   };
 
-  // Desktop: load and requirements on the left (5/12), the report (or its
-  // placeholder) and export on the right (7/12), profile across the bottom.
-  // The right column stays pinned beside the long form while it fits on
-  // screen. Phones: one column in that same task order.
+  // One column, in task order: load, requirements, the fit report (or its
+  // placeholder once a file is in) with export, then the dataset summary.
   return (
     <ToolActionsContext value={actions}>
       {intro}
-      <div className="grid gap-5 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:items-start">
-        <div className="flex min-w-0 flex-col gap-5">
-          <FileDropZone
-            buttonRef={chooseRef}
-            onFile={(file, extraFilesIgnored) => {
-              loadId.current++;
-              setFetchingSample(false);
-              start(file, extraFilesIgnored ? copy.errors.multipleFiles : null);
-            }}
-          >
-            <SamplePicker
-              ref={samplesRef}
-              onPick={loadSample}
-              disabled={fetchingSample || state.status === "processing"}
-              collapsed={state.status === "processing" || done}
-            />
-            <StatusRegion state={state} note={note} />
-            {state.status !== "idle" && (
-              <button type="button" onClick={clearAll} className={`${buttonSecondary} self-start`}>
-                {copy.clear}
-              </button>
-            )}
-          </FileDropZone>
+      <div className="flex min-w-0 flex-col gap-5">
+        <FileDropZone
+          buttonRef={chooseRef}
+          onFile={(file, extraFilesIgnored) => {
+            loadId.current++;
+            setFetchingSample(false);
+            start(file, extraFilesIgnored ? copy.errors.multipleFiles : null);
+          }}
+        >
+          <SamplePicker
+            ref={samplesRef}
+            onPick={loadSample}
+            disabled={fetchingSample || state.status === "processing"}
+            collapsed={state.status === "processing" || done}
+          />
+          <StatusRegion state={state} note={note} />
+          {state.status !== "idle" && (
+            <button type="button" onClick={clearAll} className={`${buttonSecondary} self-start`}>
+              {copy.clear}
+            </button>
+          )}
+        </FileDropZone>
 
-          {done && (
+        {done && (
+          <>
             <RequirementsForm
               columnNames={state.profile.columns.map((c) => c.name)}
               draft={draft}
@@ -173,54 +170,21 @@ export function DatasetChecker({ intro }: { intro?: ReactNode }) {
               onSubmit={checkFit}
               submitCount={submitCount}
             />
-          )}
-        </div>
-
-        <div
-          ref={pinRef}
-          data-pinned={pinned || undefined}
-          className={`flex min-w-0 flex-col gap-5 ${pinned ? "lg:sticky lg:top-4" : ""}`}
-        >
-          {report ? (
-            // Keyed by time, so every Check fit replays the rise.
-            <div key={report.generatedAt} className={`${sheet} animate-rise`}>
-              <FitReportView report={report} stale={stale} />
+            {report ? (
+              // Keyed by time, so every Check fit replays the rise.
+              <div key={report.generatedAt} className={`${sheet} animate-rise`}>
+                <FitReportView report={report} stale={stale} />
+              </div>
+            ) : (
+              <ReportPlaceholder />
+            )}
+            <ExportButtons profile={state.profile} report={report} />
+            <div className={`${sheet} min-w-0 animate-rise`}>
+              <ProfileView profile={state.profile} />
             </div>
-          ) : (
-            <ReportPlaceholder />
-          )}
-          {done && <ExportButtons profile={state.profile} report={report} />}
-        </div>
-
-        {done && (
-          <div className={`${sheet} min-w-0 animate-rise lg:col-span-2`}>
-            <ProfileView profile={state.profile} />
-          </div>
+          </>
         )}
       </div>
     </ToolActionsContext>
   );
-}
-
-/**
- * True while the element is shorter than the viewport (less a small margin),
- * so pinning it with position: sticky never hides its bottom edge.
- */
-function useFitsViewport<T extends HTMLElement>() {
-  const ref = useRef<T>(null);
-  const [fits, setFits] = useState(false);
-  useEffect(() => {
-    const el = ref.current;
-    if (!el) return;
-    const measure = () => setFits(el.offsetHeight <= window.innerHeight - 32);
-    measure();
-    const observer = new ResizeObserver(measure);
-    observer.observe(el);
-    window.addEventListener("resize", measure);
-    return () => {
-      observer.disconnect();
-      window.removeEventListener("resize", measure);
-    };
-  }, []);
-  return [ref, fits] as const;
 }

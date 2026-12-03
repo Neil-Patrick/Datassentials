@@ -208,7 +208,7 @@ export const copy = {
     legend: { need: "Magenta: what you asked for", found: "Plain text: what the file contains" },
     placeholder: {
       heading: "Fit report",
-      body: "Load a dataset and say what you need. Your verdict and every check will appear here.",
+      body: "Say what you need from this dataset and press Check fit. Your verdict and every check will appear here.",
     },
   },
   export: {

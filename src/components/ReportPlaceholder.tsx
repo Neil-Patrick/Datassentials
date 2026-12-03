@@ -4,7 +4,7 @@ import { sheet, sheetHeading } from "./ui";
 const t = copy.report.placeholder;
 
 /**
- * Where the fit report will appear, shown until there is one: a sentence
+ * Where the fit report will appear, shown after a load until there is one: a sentence
  * saying what to do, over a dashed outline of a verdict and three check
  * rows. The outline is decorative. Deliberately not a labelled region, so
  * "Fit report" as a region only exists once there is a real report.
