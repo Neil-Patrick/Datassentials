@@ -6,7 +6,7 @@ Check a dataset in your browser. Datassentials profiles a file and tells you whe
 
 ## What it does
 
-1. **Load a file**: drop it, choose it, or try one of three sample datasets.
+1. **Load a file**: drop it, choose it, or open "Try a sample" and pick one of three sample datasets.
 2. **Say what you need** in the Set requirements section, which opens the requirements popup. Every field is optional, and the step can be skipped:
    - a minimum number of rows
    - required columns
@@ -154,4 +154,4 @@ scripts/        sample generator
   - 44px targets and WCAG AA contrast
   - every chart has a table view, keyboard reading of each value, and a text summary of what it leaves out
   - reduced motion respected
-- **Design:** "The Exposure Record", light only. Your requirements are always in magenta and what the file contains stays neutral; hatching marks every place the data misses the target, so the verdict reads at a glance even without colour. Fonts (Barlow Condensed, Manrope, JetBrains Mono) are self-hosted, and motion stops under reduced motion. Motion is CSS, except the page's own scroll jumps (Back to top, the hero buttons, a new report or chart), which glide over 600–1400ms by distance and are cancelled by any wheel, touch or key input; normal scrolling is never altered. The full system is in [DESIGN.md](DESIGN.md).
+- **Design:** "The Exposure Record", light only. Your requirements are always in magenta and what the file contains stays neutral; hatching marks every place the data misses the target, so the verdict reads at a glance even without colour. Fonts (Barlow Condensed, Manrope, JetBrains Mono) are self-hosted, and motion stops under reduced motion. Motion is CSS, with three small scripts: the page's own scroll jumps (Back to top, the hero buttons, a new report or chart) glide over 600–1400ms by distance and are cancelled by any wheel, touch or key input; sections rise in once as they scroll into view; and the page's scrollbar is replaced by a slim bar that shows only while scrolling. Normal scrolling is never altered. The full system is in [DESIGN.md](DESIGN.md).

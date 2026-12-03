@@ -84,7 +84,7 @@ spacing:
   panel-padding-wide: "24px"
   page-gutter: "16px"
   page-gutter-wide: "24px"
-  section-gap: "clamp(6rem, 50svh, 36rem)"
+  section-gap: "clamp(4rem, 20svh, 10rem)"
   header-height: "4rem"
 components:
   button-primary:
@@ -155,7 +155,7 @@ This system replaced the "Field book" direction (yellow cover band, grid paper, 
 - Barlow Condensed caps for headings, the verdict and numbers; Manrope for reading; JetBrains Mono only for values from the file.
 - Status is never colour alone: always an icon and a word, and hatching where there is a mark.
 - Single-series charts are chart blue; more hues appear only to tell parts of a whole apart.
-- Motion is soft and settles: a breathing glow, panels rising in, steps revealed on scroll, meters filling, small hover lifts, eased page jumps; all still under reduced motion.
+- Motion is soft and settles: a breathing glow, panels rising in, sections revealed on scroll, meters filling, small hover lifts, eased page jumps; all still under reduced motion.
 
 ## Colors
 
@@ -222,12 +222,12 @@ A single centred column, at most 72rem wide (`max-w-6xl`), with 16px gutters on 
 - **Header:** the wordmark only.
 - **Hero:** fills the first screen below the header, content centred: the magenta rule, the headline, the lead, the two buttons, and the three privacy facts under them.
 - **How it works:** a vertical timeline, at most 42rem wide: numbered circles joined by a hairline, each step's card beside its number.
-- **Tool:** one column in task order, nothing sticky: the load panel; the Set requirements section (heading, a line on what it does, a notice that every field is optional, and the button that opens the popup); the fit report and export, which only appear after a fit check; the dataset summary; then Visualize.
+- **Tool:** one column in task order, nothing sticky: the load panel (the drop zone, then the samples folded behind one toggle, "No file handy? Try a sample", which reads "Try a sample instead" once a file is loaded; the hero's Try a sample opens it); the Set requirements section (heading, a line on what it does, a notice that every field is optional, and the button that opens the popup); the fit report and export, which only appear after a fit check; the dataset summary; then Visualize.
 - **Visualize:** chart cards in one column, two from 64rem; cards in a row share its height.
 - **Popup:** full screen on phones; from 40rem a centred panel up to 42rem wide with a scrolling body.
 - **FAQ:** a centred list at most 48rem wide.
 - **Tables** never make the page scroll sideways: wide tables (the column profile, chart tables) scroll inside their own labelled region, with a sticky header and first column.
-- **Rhythm:** page sections (hero, how it works, the tool, the FAQ) are about half a screen apart (`section-gap`, never under 6rem or over 36rem); inside the tool, panels sit 20px apart with 16–24px padding; chart cards 16px apart; fields and groups are spaced 4–28px.
+- **Rhythm:** page sections (hero, how it works, the tool, the FAQ) are about a fifth of a screen apart (`section-gap`, never under 4rem or over 10rem); inside the tool, panels sit 20px apart with 16–24px padding; chart cards 16px apart; fields and groups are spaced 4–28px.
 
 ## Elevation & Depth
 
@@ -243,7 +243,7 @@ Depth comes from tonal steps and a soft lift, not heavy shadows. The main action
 
 ## Shapes
 
-Gently rounded throughout, in three steps: 6px chips and badges, 10px controls (buttons, fields, the drop zone, tables, tooltips), 16px panels, the verdict tint and chart cards. Pills (full radius) only for skipped-requirement chips, meter tracks and the scrollbar thumb. Bars start square at their baseline and round only at the data end (4px). Borders are 1px hairlines; the drop zone is a 2px dashed outline that turns solid magenta while dragging.
+Gently rounded throughout, in three steps: 6px chips and badges, 10px controls (buttons, fields, the drop zone, tables, tooltips), 16px panels, the verdict tint and chart cards. Pills (full radius) only for skipped-requirement chips, meter tracks, the scroll indicator and table scrollbar thumbs. Bars start square at their baseline and round only at the data end (4px). Borders are 1px hairlines; the drop zone is a 2px dashed outline that turns solid magenta while dragging.
 
 ## Components
 
@@ -295,14 +295,14 @@ A slim header with only the wordmark in condensed caps with a magenta "ss". Unde
 ### Back to Top
 A 48px secondary-style button, fixed bottom right, with the panel shadow and an up arrow; its accessible name is "Back to top". It rises in once the visitor is past halfway down the page and is hidden (and out of the tab order) above that. It glides to the top, then moves focus to the headline. The footer leaves room under its links so the button never covers one.
 
-### Scrollbar
-A 12px scrollbar with no arrow buttons: a Contact Paper track and a rounded Edge Gray thumb inset 3px, darkening to Smoke Gray on hover; the same inside scrolling tables. Firefox gets `scrollbar-width: thin` in the same colours. Never set `scrollbar-color` where the webkit styles apply: Chromium then ignores them.
+### Scroll Indicator
+The page has no scrollbar of its own. While it scrolls, a 6px rounded Edge Gray thumb shows on the right edge, 3px in: its length is the visible share of the page and it follows the position; it fades out 1s after scrolling stops (200ms fade, none with reduced motion). It is decorative: no pointer events, hidden from assistive technology, not draggable. Scrolling tables keep a slim scrollbar (a 6px rounded Edge Gray thumb on a clear track, Smoke Gray on hover) so it stays visible that they scroll sideways; Firefox gets `scrollbar-width: thin` in the same colours. Never set `scrollbar-width` or `scrollbar-color` where the webkit styles should apply: Chromium then ignores them.
 
 ### FAQ
-A white list of native `<details>` rows separated by hairlines, each with a chevron that turns when open; questions are semibold and on hover turn magenta-ink on a light tint while the chevron nudges right, answers are Smoke Gray prose. Keyboard and screen readers get the browser's own disclosure behaviour.
+A white list of native `<details>` rows separated by hairlines, each with a chevron that turns when open (kept level with a wrapped question's first line); rows are at least 64px tall with 20px padding, questions are semibold at 1.125rem and on hover turn magenta-ink on a light tint while the chevron nudges right, answers are Smoke Gray prose with relaxed line height. Keyboard and screen readers get the browser's own disclosure behaviour.
 
 ### Motion
-One easing curve (`cubic-bezier(0.2, 0.8, 0.2, 1)`). Panels and the popup rise in (600ms, opacity and 12px); "How it works" steps rise as they scroll into view (CSS scroll-driven, where supported; elsewhere they are simply shown); meter parts fill from the left (900ms, 120ms apart); the hero glow breathes (8s); buttons, toggles and chart highlights ease over 150–200ms. Hover effects are decorative, never needed to use anything: chart and How it works cards lift 2px (the step number fills Print Black, not magenta), sample buttons slide in an arrow, table rows and FAQ rows tint, footer underlines grow, the privacy-fact icons lift. The page's own jumps (Back to top, the hero buttons, the jump to a new report, a new chart) glide with ease-in-out over 600–1400ms by distance; wheel, touch and keyboard scrolling are never altered, and any of them cancels a jump. Every animation ends on the resting look, and reduced motion removes durations, delays, the scroll reveal and every hover movement, and makes page jumps instant.
+One easing curve (`cubic-bezier(0.2, 0.8, 0.2, 1)`). Panels and the popup rise in (600ms, opacity and 12px); sections rise in once as they scroll into view (opacity and 24px over 600ms, each item 80ms after its neighbour: the How it works heading and steps, the load panel, the FAQ heading, card and rows, which start only 8px low, and the footer; whatever is on screen at load shows at once, and nothing is hidden without JavaScript); meter parts fill from the left (900ms, 120ms apart); the hero glow breathes (8s); buttons, toggles and chart highlights ease over 150–200ms. Hover effects are decorative, never needed to use anything: chart and How it works cards lift 2px (the step number fills Print Black, not magenta), sample buttons slide in an arrow, table rows and FAQ rows tint, footer underlines grow, the privacy-fact icons lift. The page's own jumps (Back to top, the hero buttons, the jump to a new report, a new chart) glide with ease-in-out over 600–1400ms by distance; wheel, touch and keyboard scrolling are never altered, and any of them cancels a jump. Every animation ends on the resting look, and reduced motion removes durations, delays, the scroll reveal and every hover movement, and makes page jumps instant.
 
 ## Do's and Don'ts
 

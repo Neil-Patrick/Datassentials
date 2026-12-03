@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-03T09:12:16.732Z",
+  "generatedAt": "2026-12-03T10:20:55.453Z",
   "title": "Design System: Datassentials",
   "extensions": {
     "colorMeta": {
@@ -424,8 +424,8 @@
       },
       {
         "name": "reveal",
-        "value": "rise on animation-timeline: view(), range entry 10% to cover 30%",
-        "purpose": "How it works steps rising as they scroll into view (where supported; otherwise shown static)."
+        "value": "opacity and 24px rise, 600ms ease-settle, 80ms stagger (IntersectionObserver, once)",
+        "purpose": "Sections rising in as they scroll into view: How it works, the load panel, the FAQ rows, the footer. Nothing hidden without JavaScript or with reduced motion."
       },
       {
         "name": "grow",
@@ -567,7 +567,7 @@
       "Barlow Condensed caps for headings, the verdict and numbers; Manrope for reading; JetBrains Mono only for values from the file.",
       "Status is never colour alone: always an icon and a word, and hatching where there is a mark.",
       "Single-series charts are chart blue; more hues appear only to tell parts of a whole apart.",
-      "Motion is soft and settles: a breathing glow, panels rising in, steps revealed on scroll, meters filling, small hover lifts, eased page jumps; all still under reduced motion."
+      "Motion is soft and settles: a breathing glow, panels rising in, sections revealed on scroll, meters filling, small hover lifts, eased page jumps; all still under reduced motion."
     ],
     "rules": [
       {
