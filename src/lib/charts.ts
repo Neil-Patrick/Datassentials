@@ -30,14 +30,20 @@ import type { Cell, DatasetProfile, Table } from "./types";
 export const HISTOGRAM_MAX_BINS = 30;
 /** Default number of categories shown before the rest become "Other". */
 export const CATEGORY_LIMIT = 12;
-/** Pie charts: at most this many slices, then "Other". */
-export const PIE_LIMIT = 6;
+/**
+ * Pie and part-to-whole bar: at most this many named parts, then "Other".
+ * Four, because the chart palette has four validated hues that stay clear
+ * of the brand magenta and the pass/warn/fail colours.
+ */
+export const PARTS_LIMIT = 4;
 /** Most groups in a grouped bar chart; the rest are left out and counted. */
 export const GROUP_LIMIT = 20;
 /** Most row and column categories in a pivot table. */
 export const CROSSTAB_LIMIT = 12;
 /** Above this many points, a scatter plot shows a deterministic random sample. */
 export const SCATTER_MAX_POINTS = 2000;
+/** An integer column this distinct (share of non-missing values) is treated as an ID: no suggested chart. */
+export const ID_DISTINCT_RATIO = 0.95;
 /** Most periods in a time series; a finer unit that exceeds it is coarsened. */
 export const TIME_SERIES_MAX_PERIODS = 400;
 
@@ -571,7 +577,7 @@ function mulberry32(seed: number): () => number {
 // Suggestions
 // ---------------------------------------------------------------------------
 
-export type ChartForm = "histogram" | "bar" | "pie" | "line" | "scatter" | "pivot";
+export type ChartForm = "histogram" | "bar" | "parts" | "pie" | "line" | "scatter" | "pivot";
 
 export interface ChartSuggestion {
   form: ChartForm;
@@ -580,9 +586,12 @@ export interface ChartSuggestion {
 
 /**
  * One default chart per column, from its inferred type, in column order:
- * - integer and float: histogram, except an integer column where every
- *   value is different (most likely an ID, whose histogram says nothing)
- * - boolean, or categorical with at most PIE_LIMIT values: pie
+ * - integer and float: histogram, except an integer column where at least
+ *   ID_DISTINCT_RATIO of the values are different (most likely an ID, whose
+ *   histogram says nothing; a few duplicate rows don't make it less so)
+ * - boolean, or categorical with at most PARTS_LIMIT values: a
+ *   part-to-whole bar (easier to compare than pie angles; the builder
+ *   still offers a pie)
  * - other categorical: bar
  * - date: line of rows per period
  * - text, mixed, empty, or a single distinct value: none
@@ -594,14 +603,14 @@ export function suggestCharts(profile: DatasetProfile): ChartSuggestion[] {
     switch (c.type) {
       case "integer":
       case "float":
-        if (c.type === "integer" && c.uniqueCount === c.nonMissingCount) break;
+        if (c.type === "integer" && c.uniqueCount >= c.nonMissingCount * ID_DISTINCT_RATIO) break;
         out.push({ form: "histogram", query: { kind: "histogram", column: c.name } });
         break;
       case "boolean":
       case "categorical":
         out.push(
-          c.type === "boolean" || c.uniqueCount <= PIE_LIMIT
-            ? { form: "pie", query: { kind: "categories", column: c.name, limit: PIE_LIMIT } }
+          c.type === "boolean" || c.uniqueCount <= PARTS_LIMIT
+            ? { form: "parts", query: { kind: "categories", column: c.name, limit: PARTS_LIMIT } }
             : { form: "bar", query: { kind: "categories", column: c.name } },
         );
         break;

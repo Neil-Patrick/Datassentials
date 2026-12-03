@@ -6,7 +6,7 @@ import {
   groups,
   histogram,
   niceStep,
-  PIE_LIMIT,
+  PARTS_LIMIT,
   runChartQuery,
   scatter,
   suggestCharts,
@@ -285,14 +285,20 @@ describe("suggestCharts", () => {
       ]),
     ).toEqual([
       ["histogram", "score"],
-      ["pie", "group"],
+      ["parts", "group"],
       ["line", "day"],
-      ["pie", "flag"],
+      ["parts", "flag"],
     ]);
   });
 
-  it("uses a bar chart for categories with more than the pie limit", () => {
-    const values = Array.from({ length: 60 }, (_, i) => `k${i % (PIE_LIMIT + 2)}`);
+  it("treats a nearly all-distinct integer column as an ID, even with a few duplicates", () => {
+    const ids = Array.from({ length: 40 }, (_, i) => String(1000 + i));
+    ids.push("1000"); // one duplicate row
+    expect(suggest(["id", ...ids].join("\n"))).toEqual([]);
+  });
+
+  it("uses a bar chart for categories with more than the parts limit", () => {
+    const values = Array.from({ length: 60 }, (_, i) => `k${i % (PARTS_LIMIT + 2)}`);
     expect(suggest(["k", ...values].join("\n"))).toEqual([{ form: "bar", query: { kind: "categories", column: "k" } }]);
   });
 

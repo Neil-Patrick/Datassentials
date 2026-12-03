@@ -272,4 +272,52 @@ export const copy = {
     failed: "The sample couldn't be loaded. Check your connection and try again.",
   },
   clear: "Clear",
+  /** Chart frames, notes and tooltips. Column names are inserted as data, never as markup. */
+  charts: {
+    showTable: "Show as table",
+    showChart: "Show as chart",
+    keyboardHint: "Use the arrow keys to read each value.",
+    tableLabel: (title: string) => `${title}, as a table`,
+    rows: (n: number) => `${formatCount(n)} ${n === 1 ? "row" : "rows"}`,
+    rowsWord: (n: number) => (n === 1 ? "row" : "rows"),
+    based: (n: number) => `Based on ${formatCount(n)} ${n === 1 ? "row" : "rows"}.`,
+    missing: (n: number) => `${formatCount(n)} with a missing value left out.`,
+    skipped: (n: number) => `${formatCount(n)} ${n === 1 ? "value" : "values"} of the wrong type left out.`,
+    sample: (shown: number, total: number) =>
+      `Showing a random sample of ${formatCount(shown)} of ${formatCount(total)} rows.`,
+    other: (categories: number, rows: number) =>
+      `Other combines ${formatCount(categories)} less common ${categories === 1 ? "value" : "values"} (${formatCount(rows)} ${rows === 1 ? "row" : "rows"}).`,
+    omittedGroups: (n: number) => `${formatCount(n)} smaller ${n === 1 ? "group" : "groups"} not shown.`,
+    omittedRows: (n: number) =>
+      `${formatCount(n)} ${n === 1 ? "row" : "rows"} in less common categories not shown.`,
+    empty: "There are no values to chart.",
+    noValue: "No values",
+    otherLabel: "Other",
+    titles: {
+      histogram: (column: string) => `Distribution of ${column}`,
+      bar: (column: string) => `Most common values of ${column}`,
+      parts: (column: string) => `Share of rows by ${column}`,
+      groups: (aggregate: "count" | "sum" | "mean", group: string, value: string | null) =>
+        aggregate === "count"
+          ? `Rows by ${group}`
+          : `${aggregate === "sum" ? "Total" : "Average"} ${value} by ${group}`,
+      timeSeries: (aggregate: "count" | "sum" | "mean", date: string, unit: string, value: string | null) =>
+        aggregate === "count"
+          ? `Rows per ${unit} of ${date}`
+          : `${aggregate === "sum" ? "Total" : "Average"} ${value} per ${unit} of ${date}`,
+      crosstab: (rows: string, columns: string) => `Rows by ${rows} and ${columns}`,
+      scatter: (x: string, y: string) => `${y} against ${x}`,
+    },
+    aggregates: { count: "Rows", sum: "Total", mean: "Average" },
+    units: { day: "day", month: "month", year: "year" },
+    head: {
+      value: "Value",
+      rows: "Rows",
+      share: "Share",
+      from: "From",
+      to: "To (excl.)",
+      included: "incl.",
+      period: "Period",
+    },
+  },
 };
