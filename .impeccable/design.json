@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-03T10:20:55.453Z",
+  "generatedAt": "2026-12-03T12:10:04.496Z",
   "title": "Design System: Datassentials",
   "extensions": {
     "colorMeta": {
@@ -567,7 +567,7 @@
       "Barlow Condensed caps for headings, the verdict and numbers; Manrope for reading; JetBrains Mono only for values from the file.",
       "Status is never colour alone: always an icon and a word, and hatching where there is a mark.",
       "Single-series charts are chart blue; more hues appear only to tell parts of a whole apart.",
-      "Motion is soft and settles: a breathing glow, panels rising in, sections revealed on scroll, meters filling, small hover lifts, eased page jumps; all still under reduced motion."
+      "Motion is soft and settles: a short loading screen that draws the logo, a breathing glow, panels rising in, sections revealed on scroll, meters filling, small hover lifts, eased page jumps; all still under reduced motion."
     ],
     "rules": [
       {

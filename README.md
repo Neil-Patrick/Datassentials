@@ -124,6 +124,7 @@ The app is a static page with no server code or environment variables, so it dep
 src/
   app/          page, layout, design tokens (globals.css)
   components/   UI: drop zone, requirements popup, fit report, profile, export, Visualize, FAQ
+    intro/      the loading screen
     charts/     the chart components (SVG and HTML), their frame and scales
   content/      all UI text (copy.ts) and sample metadata
   hooks/        useAnalysisWorker: one worker per file, which also answers chart queries
@@ -132,6 +133,7 @@ src/
   workers/      the Web Worker and its message types
 e2e/            Playwright tests and fixtures
 public/samples/ generated sample datasets
+public/illustrations/ How it works illustrations (drawn in Figma)
 scripts/        sample generator
 ```
 
@@ -154,4 +156,4 @@ scripts/        sample generator
   - 44px targets and WCAG AA contrast
   - every chart has a table view, keyboard reading of each value, and a text summary of what it leaves out
   - reduced motion respected
-- **Design:** "The Exposure Record", light only. Your requirements are always in magenta and what the file contains stays neutral; hatching marks every place the data misses the target, so the verdict reads at a glance even without colour. Fonts (Barlow Condensed, Manrope, JetBrains Mono) are self-hosted, and motion stops under reduced motion. Motion is CSS, with three small scripts: the page's own scroll jumps (Back to top, the hero buttons, a new report or chart) glide over 600–1400ms by distance and are cancelled by any wheel, touch or key input; sections rise in once as they scroll into view; and the page's scrollbar is replaced by a slim bar that shows only while scrolling. Normal scrolling is never altered. The full system is in [DESIGN.md](DESIGN.md).
+- **Design:** "The Exposure Record", light only. Your requirements are always in magenta and what the file contains stays neutral; hatching marks every place the data misses the target, so the verdict reads at a glance even without colour. Fonts (Barlow Condensed, Manrope, JetBrains Mono) are self-hosted, and motion stops under reduced motion. Each full load opens with a short loading screen (about 1.85s) that draws the checked-sheet logo; a click or key skips it, and it never plays with reduced motion. Motion is CSS, with three small scripts: the page's own scroll jumps (Back to top, the hero buttons, a new report or chart) glide over 600–1400ms by distance and are cancelled by any wheel, touch or key input; sections rise in once as they scroll into view; and the page's scrollbar is replaced by a slim bar that shows only while scrolling. Normal scrolling is never altered. The full system is in [DESIGN.md](DESIGN.md).
