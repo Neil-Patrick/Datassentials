@@ -4,7 +4,7 @@ import { classifyValue } from "./infer";
 import { isMissing } from "./missing";
 import { truncateForDisplay } from "./profile";
 import { rankValueCounts } from "./stats";
-import type { Cell, DatasetProfile, Table } from "./types";
+import type { Cell, ColumnType, DatasetProfile, Table } from "./types";
 
 /**
  * Chart data: small aggregates computed from the parsed table, inside the
@@ -585,6 +585,14 @@ export interface ChartSuggestion {
 }
 
 /**
+ * An integer column where at least ID_DISTINCT_RATIO of the values differ:
+ * most likely an ID, whose histogram or average says nothing.
+ */
+export function looksLikeId(c: { type: ColumnType; uniqueCount: number; nonMissingCount: number }): boolean {
+  return c.type === "integer" && c.uniqueCount >= c.nonMissingCount * ID_DISTINCT_RATIO;
+}
+
+/**
  * One default chart per column, from its inferred type, in column order:
  * - integer and float: histogram, except an integer column where at least
  *   ID_DISTINCT_RATIO of the values are different (most likely an ID, whose
@@ -603,7 +611,7 @@ export function suggestCharts(profile: DatasetProfile): ChartSuggestion[] {
     switch (c.type) {
       case "integer":
       case "float":
-        if (c.type === "integer" && c.uniqueCount >= c.nonMissingCount * ID_DISTINCT_RATIO) break;
+        if (looksLikeId(c)) break;
         out.push({ form: "histogram", query: { kind: "histogram", column: c.name } });
         break;
       case "boolean":

@@ -21,6 +21,8 @@ interface ChartFrameProps {
   children: (width: number) => ReactNode;
   /** Charts that already are a table (the pivot) have no table toggle. */
   noToggle?: boolean;
+  /** Extra buttons beside the toggle (Remove, for charts the user made). */
+  actions?: ReactNode;
 }
 
 /**
@@ -29,19 +31,24 @@ interface ChartFrameProps {
  * on what was left out. The chart gets the frame's measured width, so it
  * draws crisp at any size without scaling its text.
  */
-export function ChartFrame({ title, notes, table, children, noToggle }: ChartFrameProps) {
+export function ChartFrame({ title, notes, table, children, noToggle, actions }: ChartFrameProps) {
   const [asTable, setAsTable] = useState(false);
   const [ref, width] = useWidth<HTMLDivElement>();
   const showTable = !noToggle && asTable;
 
   return (
-    <figure className="flex min-w-0 flex-col gap-3 rounded-card border border-line bg-surface p-4 sm:p-5">
+    <figure className="flex h-full min-w-0 flex-col gap-3 rounded-card border border-line bg-surface p-4 sm:p-5">
       <div className="flex flex-wrap items-start justify-between gap-x-4 gap-y-2">
         <figcaption className="min-w-0 pt-2 font-semibold break-words">{title}</figcaption>
-        {!noToggle && (
-          <button type="button" onClick={() => setAsTable((v) => !v)} className={`${buttonSecondary} text-sm`}>
-            {asTable ? t.showChart : t.showTable}
-          </button>
+        {(!noToggle || actions) && (
+          <div className="flex flex-wrap gap-2">
+            {!noToggle && (
+              <button type="button" onClick={() => setAsTable((v) => !v)} className={`${buttonSecondary} text-sm`}>
+                {asTable ? t.showChart : t.showTable}
+              </button>
+            )}
+            {actions}
+          </div>
         )}
       </div>
       <div ref={ref} className="relative min-w-0">

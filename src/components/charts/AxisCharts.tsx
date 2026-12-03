@@ -2,7 +2,7 @@
 
 import type { PointerEvent } from "react";
 import { Tooltip, useMarkCursor } from "./ChartFrame";
-import { columnPath, formatTick, linear, nearestIndex, niceTicks } from "./scale";
+import { columnPath, estimateTextWidth, formatTick, linear, nearestIndex, niceTicks } from "./scale";
 
 /*
  * Charts on x/y axes, drawn in SVG at the frame's measured width:
@@ -165,7 +165,12 @@ export function LineChart({ width, points, formatValue, noValue, label, wash: wa
     cursor.setActive(nearestIndex(xs, event.clientX - box.left));
   }
 
-  const labelIndexes = points.length <= 2 ? points.map((_, i) => i) : [0, Math.floor((points.length - 1) / 2), points.length - 1];
+  // First, middle and last period. The middle one is dropped when it would
+  // touch an edge label (narrow charts, long period labels like dates).
+  const mid = Math.floor((points.length - 1) / 2);
+  const labelW = Math.max(0, ...points.map((p) => estimateTextWidth(p.label, 12)));
+  const midFits = points.length > 2 && xs[mid] - xs[0] >= labelW * 1.5 + 12;
+  const labelIndexes = points.length <= 2 ? points.map((_, i) => i) : midFits ? [0, mid, points.length - 1] : [0, points.length - 1];
 
   return (
     <div className="relative">

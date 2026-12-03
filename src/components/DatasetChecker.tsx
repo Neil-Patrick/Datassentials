@@ -23,6 +23,7 @@ import { SamplePicker } from "./SamplePicker";
 import { StatusRegion } from "./StatusRegion";
 import { scrollBehavior, ToolActionsContext, type ToolActions } from "./ToolActions";
 import { buttonPrimary, buttonSecondary, sheet } from "./ui";
+import { Visualize } from "./Visualize";
 
 /**
  * The tool: file input, analysis status, requirements, results, and Clear.
@@ -30,7 +31,7 @@ import { buttonPrimary, buttonSecondary, sheet } from "./ui";
  * sample list through ToolActions.
  */
 export function DatasetChecker({ intro }: { intro?: ReactNode }) {
-  const { state, analyze, clear } = useAnalysisWorker();
+  const { state, analyze, query, clear } = useAnalysisWorker();
   const [note, setNote] = useState<string | null>(null);
   const [draft, setDraft] = useState<RequirementsDraft>(EMPTY_DRAFT);
   const [errors, setErrors] = useState<Partial<Record<FieldKey, FieldError>>>({});
@@ -162,7 +163,7 @@ export function DatasetChecker({ intro }: { intro?: ReactNode }) {
 
   // One column, in task order: load, the button that opens the requirements
   // popup, the fit report (or its placeholder once a file is in) with export,
-  // then the dataset summary.
+  // then the dataset summary and the charts.
   return (
     <ToolActionsContext value={actions}>
       {intro}
@@ -220,6 +221,9 @@ export function DatasetChecker({ intro }: { intro?: ReactNode }) {
             <ExportButtons profile={state.profile} report={report} />
             <div className={`${sheet} min-w-0 animate-rise`}>
               <ProfileView profile={state.profile} />
+            </div>
+            <div className={`${sheet} min-w-0 animate-rise`}>
+              <Visualize profile={state.profile} query={query} />
             </div>
           </>
         )}

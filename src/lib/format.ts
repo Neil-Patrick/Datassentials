@@ -4,6 +4,7 @@
  */
 
 const grouped = new Intl.NumberFormat("en", { maximumFractionDigits: 4 });
+const short = new Intl.NumberFormat("en", { maximumFractionDigits: 2 });
 const integerFormat = new Intl.NumberFormat("en", { maximumFractionDigits: 0 });
 
 /** Whole numbers with grouping, e.g. 1,234,567. */
@@ -20,6 +21,18 @@ export function formatNumber(x: number): string {
   const abs = Math.abs(x);
   if (abs !== 0 && (abs < 1e-4 || abs >= 1e15)) return x.toExponential(3);
   return grouped.format(x === 0 ? 0 : x); // normalizes -0
+}
+
+/**
+ * Up to 2 decimals with grouping, for chart labels and tooltips (the chart's
+ * table keeps formatNumber's 4). Values that would round to 0 use
+ * scientific notation instead, so a small average never reads as 0.
+ */
+export function formatShort(x: number): string {
+  if (!Number.isFinite(x)) return String(x);
+  const abs = Math.abs(x);
+  if (abs !== 0 && (abs < 0.005 || abs >= 1e15)) return x.toExponential(2);
+  return short.format(x === 0 ? 0 : x);
 }
 
 /**

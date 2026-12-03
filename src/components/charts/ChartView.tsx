@@ -1,8 +1,9 @@
 "use client";
 
+import type { ReactNode } from "react";
 import { copy } from "@/content/copy";
 import type { ChartForm, ChartResult, Coverage } from "@/lib/charts";
-import { formatCount, formatNumber } from "@/lib/format";
+import { formatCount, formatNumber, formatShort } from "@/lib/format";
 import { Histogram, LineChart, ScatterPlot } from "./AxisCharts";
 import { ChartFrame, DataTable, type ChartTable } from "./ChartFrame";
 import { BarChart, PartsBar, PieChart, type Part } from "./PartCharts";
@@ -15,15 +16,20 @@ const t = copy.charts;
  * the title, the notes on what was left out, and the table twin; the
  * chart components only draw.
  */
-export function ChartView({ form, result }: { form: ChartForm; result: ChartResult }) {
+export function ChartView({ form, result, actions }: { form: ChartForm; result: ChartResult; actions?: ReactNode }) {
   const { title, notes, table } = describe(form, result);
   const empty = result.coverage.used === 0;
 
   return (
-    <ChartFrame title={title} notes={notes} table={table} noToggle={result.kind === "crosstab"}>
+    <ChartFrame title={title} notes={notes} table={table} noToggle={result.kind === "crosstab"} actions={actions}>
       {(width) => (empty ? <p className="text-muted">{t.empty}</p> : <Chart form={form} result={result} width={width} title={title} />)}
     </ChartFrame>
   );
+}
+
+/** The title ChartView gives this result, e.g. for a Remove button's name. */
+export function chartTitle(form: ChartForm, result: ChartResult): string {
+  return describe(form, result).title;
 }
 
 function Chart({ form, result, width, title }: { form: ChartForm; result: ChartResult; width: number; title: string }) {
@@ -34,7 +40,7 @@ function Chart({ form, result, width, title }: { form: ChartForm; result: ChartR
           width={width}
           bins={result.bins}
           formatCount={t.rows}
-          formatRange={(a, b) => (a === b ? formatNumber(a) : `${formatNumber(a)} to ${formatNumber(b)}`)}
+          formatRange={(a, b) => (a === b ? formatShort(a) : `${formatShort(a)} to ${formatShort(b)}`)}
           label={title}
         />
       );
@@ -55,7 +61,7 @@ function Chart({ form, result, width, title }: { form: ChartForm; result: ChartR
       return (
         <BarChart
           items={result.items.map((i) => ({ label: i.label, value: i.value }))}
-          formatValue={result.aggregate === "count" ? formatCount : formatNumber}
+          formatValue={result.aggregate === "count" ? formatCount : formatShort}
           noValue={t.noValue}
           label={title}
         />
@@ -66,13 +72,13 @@ function Chart({ form, result, width, title }: { form: ChartForm; result: ChartR
           width={width}
           points={result.points.map((p) => ({ label: p.period, value: p.value }))}
           wash={result.aggregate !== "mean"}
-          formatValue={result.aggregate === "count" ? formatCount : formatNumber}
+          formatValue={result.aggregate === "count" ? formatCount : formatShort}
           noValue={t.noValue}
           label={title}
         />
       );
     case "scatter":
-      return <ScatterPlot width={width} points={result.points} xName={result.x} yName={result.y} formatValue={formatNumber} label={title} />;
+      return <ScatterPlot width={width} points={result.points} xName={result.x} yName={result.y} formatValue={formatShort} label={title} />;
     case "crosstab":
       return <PivotTable result={result} title={title} />;
   }

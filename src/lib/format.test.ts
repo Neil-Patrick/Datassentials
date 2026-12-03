@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { formatBytes, formatCount, formatNumber, formatPercent } from "@/lib/format";
+import { formatBytes, formatCount, formatNumber, formatPercent, formatShort } from "@/lib/format";
 
 describe("formatCount", () => {
   it.each([
@@ -57,5 +57,21 @@ describe("formatBytes", () => {
     [47_185_969, "45.0 MB"],
   ])("formats %d as %s", (bytes, expected) => {
     expect(formatBytes(bytes)).toBe(expected);
+  });
+});
+
+describe("formatShort", () => {
+  it.each([
+    [66.7792, "66.78"],
+    [1234.5, "1,234.5"],
+    [0, "0"],
+    [-0, "0"],
+    [0.005, "0.01"],
+    [0.004, "4.00e-3"],
+    [-2.345678, "-2.35"],
+    [1e15, "1.00e+15"],
+    [Infinity, "Infinity"],
+  ])("formats %d as %s", (x, expected) => {
+    expect(formatShort(x)).toBe(expected);
   });
 });
