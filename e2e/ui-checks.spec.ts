@@ -174,15 +174,12 @@ test("reduced motion: no element animates or transitions", async ({ page }) => {
   expect(moving).toEqual([]);
 });
 
-test("screenshots at every width, light and dark", async ({ page }) => {
+test("screenshots at every width", async ({ page }) => {
   await showEverything(page);
-  for (const scheme of ["light", "dark"] as const) {
-    await page.emulateMedia({ colorScheme: scheme });
-    for (const width of WIDTHS) {
-      await page.setViewportSize({ width, height: 900 });
-      await page.evaluate(() => window.scrollTo(0, 0));
-      await page.screenshot({ path: path.join("test-results", "screenshots", `tool-${scheme}-${width}.png`), fullPage: true });
-    }
+  for (const width of WIDTHS) {
+    await page.setViewportSize({ width, height: 900 });
+    await page.evaluate(() => window.scrollTo(0, 0));
+    await page.screenshot({ path: path.join("test-results", "screenshots", `tool-${width}.png`), fullPage: true });
   }
 });
 

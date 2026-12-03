@@ -16,15 +16,23 @@ test("the hero states the promise, with one page heading", async ({ page }) => {
   }
 });
 
-test("the example verdict states its counts in text and says it is an example", async ({ page }) => {
-  const example = page.locator("figure");
-  await expect(example).toContainText("Does not fit");
-  await expect(example).toContainText("3 passed");
-  await expect(example).toContainText("1 warning");
-  await expect(example).toContainText("2 failed");
-  await expect(example.locator("figcaption")).toHaveText(
-    "Example: the customer churn sample checked against six requirements",
-  );
+test("the header holds only the wordmark; the privacy badge sits under the hero buttons", async ({ page }) => {
+  await expect(page.locator("header")).toHaveText("Datassentials");
+  const badge = page.getByText("Runs in your browser · nothing uploaded");
+  await expect(badge).toBeVisible();
+  const [badgeTop, buttonBottom] = await Promise.all([
+    badge.evaluate((el) => el.getBoundingClientRect().top),
+    page.getByRole("button", { name: "Load a dataset" }).evaluate((el) => el.getBoundingClientRect().bottom),
+  ]);
+  expect(badgeTop).toBeGreaterThan(buttonBottom);
+  // The example card is gone: the hero is text and buttons only.
+  await expect(page.locator("figure")).toHaveCount(0);
+});
+
+test("the page is light only, even when the system prefers dark", async ({ page }) => {
+  await page.emulateMedia({ colorScheme: "dark" });
+  const bg = await page.evaluate(() => getComputedStyle(document.body).backgroundColor);
+  expect(bg).toBe("rgb(250, 250, 250)");
 });
 
 test("Load a dataset opens the tool's file picker and analyzes the file", async ({ page }) => {

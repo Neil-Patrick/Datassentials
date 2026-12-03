@@ -20,18 +20,6 @@ export const copy = {
     lead: `Load a CSV, TSV or JSON file, say what you need, and get a clear verdict with a reason for every check. Your file never leaves this device.`,
     load: "Load a dataset",
     sample: "Try a sample",
-    /**
-     * The example card. Numbers come from running the engine on the
-     * customer churn sample with six requirements (2026-12-02): minimum 1,000
-     * rows; columns churned and Tenure_Months (case mismatch, so a warning);
-     * at most 2% missing per column; churned balance ratio at most 3; no
-     * duplicate rows. Result: 3 passed, 1 warning, 2 failed.
-     */
-    example: {
-      caption: "Example: the customer churn sample checked against six requirements",
-      verdict: "does_not_fit" as Verdict,
-      counts: { pass: 3, warn: 1, fail: 2 } satisfies Record<CheckStatus, number>,
-    },
     stepsHeading: "How it works",
     steps: [
       { title: "Load a file", body: `Drop it in or try a sample. CSV, TSV or JSON up to ${maxMb} MB.` },

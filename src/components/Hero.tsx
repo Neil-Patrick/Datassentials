@@ -1,79 +1,38 @@
 "use client";
 
 import { copy } from "@/content/copy";
-import type { CheckStatus } from "@/lib/types";
-import { STATUS_INK, StatusIcon } from "./FitReportView";
 import { useToolActions } from "./ToolActions";
-import { VerdictMeter } from "./VerdictMeter";
 import { buttonPrimary, buttonSecondary } from "./ui";
 
 const t = copy.hero;
 
-const ORDER: CheckStatus[] = ["pass", "warn", "fail"];
-
-/** The page's opening: promise, the two ways in, and an example verdict. */
+/** The page's opening: the promise, the two ways in, and the privacy badge. */
 export function Hero() {
   const { chooseFile, showSamples } = useToolActions();
 
   return (
-    <div className="grid items-center gap-10 pt-10 pb-10 sm:pt-16 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,0.85fr)] lg:pt-20">
-      <div className="min-w-0">
-        <div aria-hidden="true" className="mb-5 h-0.75 w-12 bg-accent" />
-        <h1 className="font-display text-hero font-bold tracking-display uppercase text-balance">
-          {t.headline.before}
-          <em className="text-spec not-italic">{t.headline.mark}</em>
-          {t.headline.after}
-        </h1>
-        <p className="mt-5 max-w-xl text-lg text-muted sm:text-xl">{t.lead}</p>
-        <div className="mt-8 flex flex-wrap gap-3">
-          <button type="button" onClick={chooseFile} className={`${buttonPrimary} px-5`}>
-            <UploadIcon />
-            {t.load}
-          </button>
-          <button type="button" onClick={showSamples} className={`${buttonSecondary} px-5`}>
-            {t.sample}
-          </button>
-        </div>
+    <div className="mx-auto flex max-w-4xl flex-col items-center pt-10 pb-12 text-center sm:pt-16 lg:pt-20">
+      <div aria-hidden="true" className="mb-5 h-0.75 w-12 bg-accent" />
+      <h1 className="font-display text-hero font-bold tracking-display uppercase text-balance">
+        {t.headline.before}
+        <em className="text-spec not-italic">{t.headline.mark}</em>
+        {t.headline.after}
+      </h1>
+      <p className="mt-5 max-w-2xl text-lg text-pretty text-muted sm:text-xl">{t.lead}</p>
+      <div className="mt-8 flex flex-wrap justify-center gap-3">
+        <button type="button" onClick={chooseFile} className={`${buttonPrimary} px-5`}>
+          <UploadIcon />
+          {t.load}
+        </button>
+        <button type="button" onClick={showSamples} className={`${buttonSecondary} px-5`}>
+          {t.sample}
+        </button>
       </div>
-      <ExampleVerdict />
+      <p className="mt-6 inline-flex items-center gap-2 rounded-full border border-line-strong bg-surface px-3 py-1 text-sm text-muted">
+        <span aria-hidden="true" className="size-2 rounded-full bg-pass shadow-live" />
+        {copy.page.badge}
+      </p>
     </div>
-  );
-}
-
-/** A real result from the churn sample (see copy.hero.example), shown as proof. */
-function ExampleVerdict() {
-  const { verdict, counts, caption } = t.example;
-  const status: CheckStatus = "fail";
-
-  return (
-    <figure className="min-w-0 animate-rise">
-      <div className="grid gap-4 rounded-card border border-line-strong bg-surface p-5 shadow-panel sm:p-6">
-        <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
-          <StatusIcon status={status} className={`size-9 shrink-0 ${STATUS_INK[status]}`} />
-          <p className="font-display text-display font-bold tracking-display uppercase">
-            {copy.report.verdicts[verdict]}
-          </p>
-          <span
-            aria-hidden="true"
-            className={`ml-auto rounded-chip border-2 border-current px-2 py-1 text-xs font-extrabold tracking-rule uppercase ${STATUS_INK[status]}`}
-          >
-            {copy.report.stamps[verdict]}
-          </span>
-        </div>
-        {/* Decorative: the legend below states the same counts in text. */}
-        <VerdictMeter counts={counts} className="h-2.5" />
-        <p className="flex flex-wrap gap-x-5 gap-y-1 text-sm">
-          {ORDER.map((s) => (
-            <span key={s} className={`inline-flex items-center gap-1.5 font-semibold ${STATUS_INK[s]}`}>
-              <StatusIcon status={s} className="size-4 shrink-0" />
-              {copy.report.count(s, counts[s])}
-            </span>
-          ))}
-        </p>
-        <p className="text-muted">{copy.report.nextStep(verdict, counts)}</p>
-      </div>
-      <figcaption className="mt-3 text-sm text-muted">{caption}</figcaption>
-    </figure>
   );
 }
 

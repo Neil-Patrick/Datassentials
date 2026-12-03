@@ -2,41 +2,40 @@
 
 /*
  * Design tokens: "D · Mix" direction (see .impeccable/surfaces/src-app-page-tsx.md).
- * Dark-first: a near-black canvas with inner-lit rounded panels. Magenta is
+ * Light only: a near-white canvas with white rounded panels. Magenta is
  * reserved for the user's own spec and the one main action; everything the
- * file contains stays neutral. Light follows prefers-color-scheme: light.
+ * file contains stays neutral.
  * All colors, type, radii and shadows come from here; components use the
  * generated utilities (bg-surface, text-spec, border-line, rounded-card, ...).
- * Every text/background pair below meets WCAG AA (4.5:1) in dark and light.
- * "static" emits every token even before a utility uses it, so the dark
- * values always exist alongside the light overrides below.
+ * Every text/background pair below meets WCAG AA (4.5:1).
+ * "static" emits every token even before a utility uses it.
  */
 @theme static {
-  /* Canvas and panels (dark, the default) */
-  --color-bg: #0b0b0d; /* page canvas */
-  --color-surface: #131316; /* cards */
-  --color-surface-a: #111114; /* inset areas inside a card */
-  --color-surface-b: #19191d; /* raised: fields, chips, secondary buttons */
+  /* Canvas and panels */
+  --color-bg: #fafafa; /* page canvas */
+  --color-surface: #ffffff; /* cards */
+  --color-surface-a: #fafafa; /* inset areas inside a card */
+  --color-surface-b: #f4f4f5; /* raised: fields, chips, secondary buttons */
 
   /* Ink */
-  --color-ink: #f3f2f4; /* everything the file contains */
-  --color-muted: #a6a3ab; /* secondary text */
-  --color-line: #24232a; /* hairlines, card borders */
-  --color-line-strong: #67666e; /* input borders, dashed drop zone: 3:1 on every surface */
+  --color-ink: #0b0b0d; /* everything the file contains */
+  --color-muted: #55525a; /* secondary text */
+  --color-line: #e5e4e8; /* hairlines, card borders */
+  --color-line-strong: #8c8a90; /* input borders, dashed drop zone: 3:1 on every surface */
 
   /* The user's spec and the main action */
-  --color-spec: #ff7ad6; /* everything the user asked for */
-  --color-accent: #ff4fc8; /* primary button fill */
-  --color-on-accent: #1a0313; /* primary button text */
-  --color-focus: #ff7ad6;
+  --color-spec: #a3106f; /* everything the user asked for */
+  --color-accent: #b0127f; /* primary button fill */
+  --color-on-accent: #ffffff; /* primary button text */
+  --color-focus: #a3106f;
 
   /* Status inks (always paired with an icon and a word; hatched where they mark a bar) */
-  --color-pass: #6ee7a0;
-  --color-warn: #fbbf6a;
-  --color-fail: #ff6f7d;
+  --color-pass: #15803d;
+  --color-warn: #8a5300;
+  --color-fail: #be123c;
 
   /* The radial magenta glow behind the header and hero (decorative) */
-  --color-glow: rgb(255 79 200 / 0.18);
+  --color-glow: rgb(176 18 127 / 0.09);
 
   /*
    * Type: self-hosted through next/font in layout.tsx (no third-party
@@ -60,9 +59,9 @@
   --radius-control: 0.625rem; /* 10px: buttons, fields */
   --radius-card: 1rem; /* 16px: panels */
 
-  /* Depth: inner-lit panels, and one glow for the main action */
-  --shadow-panel: inset 0 1px 0 rgb(255 255 255 / 0.04), 0 20px 50px -20px rgb(0 0 0 / 0.6);
-  --shadow-glow: 0 8px 30px rgb(255 79 200 / 0.35);
+  /* Depth: soft lifted panels, and one glow for the main action */
+  --shadow-panel: 0 1px 2px rgb(11 11 13 / 0.05), 0 12px 30px -16px rgb(11 11 13 / 0.15);
+  --shadow-glow: 0 8px 24px rgb(176 18 127 / 0.22);
   --shadow-live: 0 0 10px var(--color-pass); /* the "runs in your browser" dot */
 
   /*
@@ -93,37 +92,9 @@
   }
 }
 
-/* Light: near-white canvas, white panels, deeper magenta. */
-@media (prefers-color-scheme: light) {
-  :root {
-    --color-bg: #fafafa;
-    --color-surface: #ffffff;
-    --color-surface-a: #fafafa;
-    --color-surface-b: #f4f4f5;
-
-    --color-ink: #0b0b0d;
-    --color-muted: #55525a;
-    --color-line: #e5e4e8;
-    --color-line-strong: #8c8a90;
-
-    --color-spec: #a3106f;
-    --color-accent: #b0127f;
-    --color-on-accent: #ffffff;
-    --color-focus: #a3106f;
-
-    --color-pass: #15803d;
-    --color-warn: #8a5300;
-    --color-fail: #be123c;
-
-    --color-glow: rgb(176 18 127 / 0.09);
-
-    --shadow-panel: 0 1px 2px rgb(11 11 13 / 0.05), 0 12px 30px -16px rgb(11 11 13 / 0.15);
-    --shadow-glow: 0 8px 24px rgb(176 18 127 / 0.22);
-  }
-}
 
 :root {
-  color-scheme: dark light; /* native controls and scrollbars follow the theme */
+  color-scheme: light; /* native controls and scrollbars */
 }
 
 @layer base {
@@ -180,7 +151,7 @@
  * layer, so only opacity animates; browsers pause it in background tabs.
  */
 @utility hero-glow {
-  background-image: radial-gradient(50rem 28rem at 80% -4rem, var(--color-glow), transparent 60%);
+  background-image: radial-gradient(50rem 28rem at 50% -4rem, var(--color-glow), transparent 60%);
 }
 
 @media (prefers-reduced-motion: reduce) {
