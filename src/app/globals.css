@@ -78,6 +78,14 @@
   --text-display: clamp(1.75rem, 1.3rem + 1.6vw, 2.5rem);
   --text-display--line-height: 1;
 
+  /*
+   * Page rhythm: about half a screen between page sections (hero, how it
+   * works, the tool, the FAQ), never cramped on phones or huge on tall
+   * monitors. The header's height lets the hero fill the first screen.
+   */
+  --spacing-section: clamp(6rem, 50svh, 36rem);
+  --spacing-header: 4rem;
+
   /* Shape */
   --radius-chip: 0.375rem; /* 6px: badges, value chips */
   --radius-control: 0.625rem; /* 10px: buttons, fields */

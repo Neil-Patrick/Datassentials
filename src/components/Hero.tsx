@@ -11,7 +11,7 @@ export function Hero() {
   const { chooseFile, showSamples } = useToolActions();
 
   return (
-    <div className="mx-auto flex max-w-4xl flex-col items-center pt-10 pb-12 text-center sm:pt-16 lg:pt-20">
+    <div className="mx-auto flex min-h-[calc(100svh-var(--spacing-header))] max-w-4xl flex-col items-center justify-center py-10 text-center">
       <div aria-hidden="true" className="mb-5 h-0.75 w-12 bg-accent" />
       <h1 className="font-display text-hero font-bold tracking-display uppercase text-balance">
         {t.headline.before}
@@ -93,7 +93,7 @@ function UploadIcon() {
  */
 export function HowItWorks() {
   return (
-    <section aria-labelledby="how-it-works" className="mx-auto w-full max-w-2xl pb-14">
+    <section aria-labelledby="how-it-works" className="mx-auto mt-section w-full max-w-2xl">
       <h2
         id="how-it-works"
         className="mb-8 text-center font-display text-display font-bold tracking-display uppercase"

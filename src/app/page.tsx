@@ -64,7 +64,7 @@ export default function Home() {
       {/* Decorative glow behind the top of the page; breathes slowly. */}
       <div aria-hidden="true" className="hero-glow pointer-events-none absolute inset-x-0 top-0 -z-10 h-160 animate-breathe" />
       {/* Slim header: the wordmark only. */}
-      <header className={`${shell} py-4`}>
+      <header className={`${shell} flex h-header items-center`}>
         <Wordmark />
       </header>
       <main className={`${shell} pb-16`}>

@@ -167,7 +167,7 @@ export function DatasetChecker({ intro }: { intro?: ReactNode }) {
   return (
     <ToolActionsContext value={actions}>
       {intro}
-      <div className="flex min-w-0 flex-col gap-5">
+      <div className="mt-section flex min-w-0 flex-col gap-5">
         <FileDropZone
           buttonRef={chooseRef}
           onFile={(file, extraFilesIgnored) => {

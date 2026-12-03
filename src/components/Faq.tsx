@@ -6,7 +6,7 @@ const t = copy.faq;
 /** Questions and answers under the tool. Native <details>: keyboard-ready, no script. */
 export function Faq() {
   return (
-    <section aria-labelledby="faq" className="mx-auto w-full max-w-3xl pt-16">
+    <section aria-labelledby="faq" className="mx-auto mt-section w-full max-w-3xl">
       <h2 id="faq" className="mb-6 text-center font-display text-display font-bold tracking-display uppercase">
         {t.heading}
       </h2>
