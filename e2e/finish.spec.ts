@@ -1,6 +1,6 @@
 import path from "node:path";
 import { expect, test, type Page } from "@playwright/test";
-import { expectLoaded, openRequirements } from "./helpers";
+import { expectLoaded, openRequirements, openSamples } from "./helpers";
 
 /** Fixes from the impeccable finish review, kept from regressing. */
 
@@ -12,8 +12,10 @@ async function load(page: Page) {
   await expectLoaded(page);
 }
 
-test("samples fold away after a load, and still work from the toggle", async ({ page }) => {
+test("samples start folded, then fold away again after a load", async ({ page }) => {
   await page.goto("/");
+  await expect(page.getByRole("button", { name: "Customer churn (CSV)" })).toBeHidden();
+  await openSamples(page);
   await expect(page.getByRole("button", { name: "Customer churn (CSV)" })).toBeVisible();
 
   await page.locator('input[type="file"]').setInputFiles(SMALL_CSV);
@@ -23,6 +25,20 @@ test("samples fold away after a load, and still work from the toggle", async ({ 
   await page.getByText("Try a sample instead").click();
   await page.getByRole("button", { name: "Customer churn (CSV)" }).click();
   await expect(page.getByRole("status").first()).toContainText("Analyzed customer_churn.csv");
+});
+
+test("the samples toggle works from the keyboard", async ({ page, isMobile }) => {
+  test.skip(isMobile, "keyboard test");
+  await page.goto("/");
+  const summary = page.locator("summary", { hasText: "No file handy? Try a sample" });
+  await summary.focus();
+  await page.keyboard.press("Enter");
+  await expect(page.getByRole("button", { name: "Customer churn (CSV)" })).toBeVisible();
+  await page.keyboard.press("Tab");
+  await expect(page.getByRole("button", { name: "Customer churn (CSV)" })).toBeFocused();
+  await summary.focus();
+  await page.keyboard.press("Space");
+  await expect(page.getByRole("button", { name: "Customer churn (CSV)" })).toBeHidden();
 });
 
 test("on desktop Set requirements is in the first viewport after a load", async ({ page, isMobile }) => {

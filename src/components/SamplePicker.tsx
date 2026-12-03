@@ -8,21 +8,30 @@ interface SamplePickerProps {
   onPick: (sample: Sample) => void;
   disabled: boolean;
   /**
-   * Once a dataset is loading or loaded, the samples fold away behind one
-   * toggle so the requirements form starts near the top of the page.
+   * Whether a dataset is loading or loaded. The toggle's wording changes,
+   * and the list folds shut again so the requirements start near the top.
    */
-  collapsed: boolean;
-  /** The picker's root (a <details> when collapsed), for the hero's "Try a sample". */
-  ref?: Ref<HTMLElement>;
+  loaded: boolean;
+  /** The picker's <details>, for the hero's "Try a sample" (which opens it). */
+  ref?: Ref<HTMLDetailsElement>;
 }
 
-/** "Try a sample" buttons: generated example files served from this site. */
-export function SamplePicker({ onPick, disabled, collapsed, ref }: SamplePickerProps) {
+/**
+ * "Try a sample" buttons: generated example files served from this site.
+ * They stay folded behind one toggle until the visitor asks for them.
+ */
+export function SamplePicker({ onPick, disabled, loaded, ref }: SamplePickerProps) {
   const id = useId();
 
-  const list = (
-    <>
-      <ul aria-labelledby={collapsed ? undefined : `${id}-heading`} className="mt-2 flex flex-col gap-3">
+  return (
+    // A new key when loading starts, so the list is shut again afterwards.
+    <details key={loaded ? "loaded" : "empty"} ref={ref} className="group">
+      {/* Our own chevron replaces the browser marker: points right when closed, down when open. */}
+      <summary className="inline-flex min-h-11 cursor-pointer list-none items-center gap-2 font-semibold transition-colors duration-200 hover:text-spec [&::-webkit-details-marker]:hidden">
+        <Chevron />
+        {loaded ? copy.samples.collapsed : copy.samples.heading}
+      </summary>
+      <ul className="mt-2 flex flex-col gap-3">
         {SAMPLES.map((sample) => (
           <li key={sample.id} className="flex flex-col gap-1">
             <button
@@ -42,29 +51,7 @@ export function SamplePicker({ onPick, disabled, collapsed, ref }: SamplePickerP
         ))}
       </ul>
       <p className={`mt-3 ${hint}`}>{copy.samples.source}</p>
-    </>
-  );
-
-  if (collapsed) {
-    return (
-      <details ref={ref as Ref<HTMLDetailsElement>} className="group">
-        {/* Our own chevron replaces the browser marker: points right when closed, down when open. */}
-        <summary className="inline-flex min-h-11 cursor-pointer list-none items-center gap-2 font-semibold transition-colors duration-200 hover:text-spec [&::-webkit-details-marker]:hidden">
-          <Chevron />
-          {copy.samples.collapsed}
-        </summary>
-        {list}
-      </details>
-    );
-  }
-
-  return (
-    <div ref={ref as Ref<HTMLDivElement>}>
-      <h3 id={`${id}-heading`} className="font-semibold">
-        {copy.samples.heading}
-      </h3>
-      {list}
-    </div>
+    </details>
   );
 }
 

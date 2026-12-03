@@ -1,5 +1,5 @@
 import { expect, test } from "@playwright/test";
-import { openRequirements } from "./helpers";
+import { openRequirements, openSamples } from "./helpers";
 import { SAMPLES } from "../src/content/samples";
 
 const status = (page: import("@playwright/test").Page) => page.getByRole("status").first();
@@ -9,6 +9,7 @@ for (const sample of SAMPLES) {
     const requests: string[] = [];
     page.on("request", (r) => requests.push(r.url()));
     await page.goto("/");
+    await openSamples(page);
     await page.getByRole("button", { name: sample.title }).click();
     await expect(status(page)).toHaveText(
       `Analyzed ${sample.file}: ${sample.rows.toLocaleString("en-US")} rows, ${sample.columns} columns.`,
@@ -21,6 +22,7 @@ for (const sample of SAMPLES) {
 test("explains when a sample can't be downloaded", async ({ page }) => {
   await page.route("**/samples/**", (route) => route.abort());
   await page.goto("/");
+  await openSamples(page);
   await page.getByRole("button", { name: SAMPLES[0].title }).click();
   await expect(status(page)).toContainText("The sample couldn't be loaded.");
   // The buttons work again for a retry.
@@ -29,6 +31,7 @@ test("explains when a sample can't be downloaded", async ({ page }) => {
 
 test("a sample can be checked like any file", async ({ page }) => {
   await page.goto("/");
+  await openSamples(page);
   await page.getByRole("button", { name: "Customer churn (CSV)" }).click();
   await openRequirements(page);
   await page.getByLabel("Target column").fill("churned");

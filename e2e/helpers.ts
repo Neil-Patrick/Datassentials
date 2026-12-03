@@ -15,3 +15,8 @@ export async function openRequirements(page: Page) {
 export async function expectLoaded(page: Page) {
   await expect(page.getByRole("button", { name: /^(Set|Edit) requirements$/ })).toBeVisible();
 }
+
+/** The samples start folded; open them with the toggle under the drop zone. */
+export async function openSamples(page: Page) {
+  await page.locator("summary", { hasText: "No file handy? Try a sample" }).click();
+}

@@ -47,7 +47,7 @@ export function DatasetChecker({ intro }: { intro?: ReactNode }) {
   const reportRef = useRef<HTMLDivElement>(null);
   const focusReport = useRef(false);
   const chooseRef = useRef<HTMLButtonElement>(null);
-  const samplesRef = useRef<HTMLElement>(null);
+  const samplesRef = useRef<HTMLDetailsElement>(null);
   // Bumped on every new file, sample or Clear, so a slow sample download
   // never replaces something the user chose after it.
   const loadId = useRef(0);
@@ -156,7 +156,7 @@ export function DatasetChecker({ intro }: { intro?: ReactNode }) {
     showSamples() {
       const root = samplesRef.current;
       if (!root) return;
-      if (root instanceof HTMLDetailsElement) root.open = true;
+      root.open = true;
       scrollToElement(root, "center");
       root.querySelector<HTMLButtonElement>("ul button:not(:disabled)")?.focus({ preventScroll: true });
     },
@@ -181,7 +181,7 @@ export function DatasetChecker({ intro }: { intro?: ReactNode }) {
             ref={samplesRef}
             onPick={loadSample}
             disabled={fetchingSample || state.status === "processing"}
-            collapsed={state.status === "processing" || done}
+            loaded={state.status === "processing" || done}
           />
           <StatusRegion state={state} note={note} />
           {state.status !== "idle" && (
