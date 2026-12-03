@@ -1,4 +1,4 @@
-import { expect, test } from "@playwright/test";
+import { expect, test } from "./test";
 import { openRequirements, openSamples } from "./helpers";
 import { SAMPLES } from "../src/content/samples";
 

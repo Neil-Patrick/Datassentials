@@ -1,3 +1,5 @@
+import type { CSSProperties } from "react";
+
 /** One cell of the 3×3 sheet, in the 64-unit viewBox. */
 const CELL = 15;
 const AT = [5, 24.5, 44];
@@ -5,21 +7,22 @@ const AT = [5, 24.5, 44];
 type Line = [x1: number, y1: number, x2: number, y2: number];
 
 /**
- * 45° hatch lines across one cell, clipped to its square. `dir` 1 runs
- * bottom-left to top-right, -1 the other way; both together cross-hatch.
- * Slivers in the corners are dropped (the cell's rounded outline covers them).
+ * 45° hatch lines across one cell, clipped to the square inside its outline
+ * (inset 1, the outline's centre line, so the 2-unit stroke covers the ends).
+ * `dir` 1 runs bottom-left to top-right, -1 the other way; both together
+ * cross-hatch. Slivers in the rounded corners are dropped.
  */
 function hatch(x: number, y: number, dir: 1 | -1, step = 4.5): Line[] {
-  const s = CELL;
+  const s = CELL - 2;
   const lines: Line[] = [];
   for (let c = step / 2; c < 2 * s; c += step) {
     const u1 = Math.max(0, c - s);
     const u2 = Math.min(s, c);
-    if (u2 - u1 < 2.5) continue;
+    if (u2 - u1 < 3.5) continue;
     lines.push(
       dir === 1
-        ? [x + u1, y + c - u1, x + u2, y + c - u2]
-        : [x + s - u1, y + c - u1, x + s - u2, y + c - u2],
+        ? [x + 1 + u1, y + 1 + c - u1, x + 1 + u2, y + 1 + c - u2]
+        : [x + 1 + s - u1, y + 1 + c - u1, x + 1 + s - u2, y + 1 + c - u2],
     );
   }
   return lines;
@@ -37,7 +40,8 @@ function Lines({ lines, width }: { lines: Line[]; width: number }) {
 
 /** A cell's outline, inset by half the stroke so it sits inside the square. */
 function Outline({ x, y }: { x: number; y: number }) {
-  return <rect x={x + 1} y={y + 1} width={CELL - 2} height={CELL - 2} rx={2.5} strokeWidth={2} />;
+  // pathLength 1 lets the loading screen trace it with a dash of length 1.
+  return <rect x={x + 1} y={y + 1} width={CELL - 2} height={CELL - 2} rx={2.5} strokeWidth={2} pathLength={1} />;
 }
 
 /**
@@ -45,7 +49,7 @@ function Outline({ x, y }: { x: number; y: number }) {
  * is the verdict, in the fit report's own language: solid magenta for fit,
  * hatched for warning, cross-hatched for not fit. The grid is the current
  * text colour (ink), the verdicts the accent. Decorative: the wordmark beside
- * it carries the name. Parts are marked (data-logo-cell, data-logo-verdict)
+ * it carries the name. Parts are marked (data-logo-cell with its order in --logo-i, data-logo-verdict)
  * so the loading screen can draw them in turn. Drawn in Figma (page "Logo").
  */
 export function Logo({ className = "size-8" }: { className?: string }) {
@@ -54,7 +58,7 @@ export function Logo({ className = "size-8" }: { className?: string }) {
       <g stroke="currentColor">
         {AT.flatMap((y, row) =>
           AT.slice(0, 2).map((x, col) => (
-            <g key={`${row}-${col}`} data-logo-cell={row * 2 + col}>
+            <g key={`${row}-${col}`} data-logo-cell style={{ "--logo-i": row * 2 + col } as CSSProperties}>
               <Outline x={x} y={y} />
             </g>
           )),

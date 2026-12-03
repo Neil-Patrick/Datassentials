@@ -1,4 +1,5 @@
-import { expect, test, type Page } from "@playwright/test";
+import type { Page } from "@playwright/test";
+import { expect, test } from "./test";
 
 const upButton = (page: Page) => page.getByRole("button", { name: "Back to top" });
 const scrollY = (page: Page) => page.evaluate(() => window.scrollY);

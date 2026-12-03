@@ -267,6 +267,72 @@
   }
 }
 
+/*
+ * Loading screen (src/components/intro/, src/lib/intro.ts). Hidden unless
+ * the <head> script set data-intro, which it never does with reduced motion.
+ * About 1.85s: the sheet's six grid cells trace in one after another, the
+ * verdict column fills (fit, warning, not fit), the wordmark rises under it,
+ * then the screen fades to the page. "skip" (a click or key) fades at once.
+ */
+.intro {
+  display: none;
+}
+:root:is([data-intro="play"], [data-intro="skip"]) .intro {
+  display: grid;
+}
+:root[data-intro="play"] .intro {
+  animation: intro-out 350ms var(--ease-settle) 1500ms forwards;
+}
+:root[data-intro="skip"] .intro {
+  animation: intro-skip 200ms ease-out forwards;
+}
+:root[data-intro="play"] .intro-logo [data-logo-cell] rect {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: intro-trace 420ms var(--ease-settle) forwards;
+  animation-delay: calc(100ms + var(--logo-i) * 70ms);
+}
+:root[data-intro="play"] .intro-logo [data-logo-verdict] {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: intro-pop 320ms var(--ease-settle) both;
+}
+:root[data-intro="play"] .intro-logo [data-logo-verdict="pass"] {
+  animation-delay: 650ms;
+}
+:root[data-intro="play"] .intro-logo [data-logo-verdict="warn"] {
+  animation-delay: 800ms;
+}
+:root[data-intro="play"] .intro-logo [data-logo-verdict="fail"] {
+  animation-delay: 950ms;
+}
+:root[data-intro="play"] .intro-wordmark {
+  animation: rise 450ms var(--ease-settle) 950ms both;
+}
+@keyframes intro-trace {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+@keyframes intro-pop {
+  from {
+    opacity: 0;
+    scale: 0.5;
+  }
+}
+@keyframes intro-out {
+  to {
+    opacity: 0;
+    visibility: hidden;
+  }
+}
+@keyframes intro-skip {
+  to {
+    opacity: 0;
+    visibility: hidden;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,

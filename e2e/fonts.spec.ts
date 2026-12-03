@@ -1,4 +1,4 @@
-import { expect, test } from "@playwright/test";
+import { expect, test } from "./test";
 
 // Fonts are self-hosted through next/font: loading the page must not contact
 // any other origin (no Google Fonts, no CDN), and the three faces must load.

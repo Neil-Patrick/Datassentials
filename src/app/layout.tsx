@@ -1,5 +1,8 @@
 import type { Metadata, Viewport } from "next";
 import { Barlow_Condensed, JetBrains_Mono, Manrope } from "next/font/google";
+import { InlineScript } from "@/components/InlineScript";
+import { IntroLoader } from "@/components/intro/IntroLoader";
+import { introInitScript } from "@/lib/intro";
 import "./globals.css";
 
 /*
@@ -36,8 +39,15 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" className={`${display.variable} ${sans.variable} ${mono.variable}`}>
+    // The loading screen's script may set data-intro before React hydrates.
+    <html lang="en" className={`${display.variable} ${sans.variable} ${mono.variable}`} suppressHydrationWarning>
+      <head>
+        {/* Decides whether the loading screen plays, before first paint (src/lib/intro.ts). */}
+        <InlineScript html={introInitScript} />
+      </head>
       <body className="relative isolate min-h-dvh font-sans antialiased">
+        {/* Hidden unless the <head> script turned it on. */}
+        <IntroLoader />
         {children}
       </body>
     </html>

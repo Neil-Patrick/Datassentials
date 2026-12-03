@@ -1,5 +1,6 @@
 import path from "node:path";
-import { expect, test, type Locator, type Page } from "@playwright/test";
+import type { Locator, Page } from "@playwright/test";
+import { expect, test } from "./test";
 import { expectLoaded, pick } from "./helpers";
 
 const CHURN = path.join(__dirname, "..", "public", "samples", "customer_churn.csv");
@@ -193,7 +194,12 @@ test("charts stay on the device, and Clear removes them", async ({ page, baseURL
   await expect(yours(page).getByRole("figure")).toHaveCount(1);
 
   expect(foreign).toEqual([]);
-  const stored = await page.evaluate(() => ({ local: localStorage.length, session: sessionStorage.length, cookie: document.cookie }));
+  // The only allowed key is the tests' own loading-screen skip mark (e2e/test.ts); the site writes nothing.
+  const stored = await page.evaluate(() => ({
+    local: localStorage.length,
+    session: Object.keys(sessionStorage).filter((key) => key !== "intro-seen").length,
+    cookie: document.cookie,
+  }));
   expect(stored).toEqual({ local: 0, session: 0, cookie: "" });
 
   await page.getByRole("button", { name: "Clear" }).click();

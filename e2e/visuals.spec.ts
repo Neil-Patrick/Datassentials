@@ -1,5 +1,5 @@
 import path from "node:path";
-import { expect, test } from "@playwright/test";
+import { expect, test } from "./test";
 import { expectLoaded, openRequirements } from "./helpers";
 
 // The data visuals are decorative twins of numbers printed beside them:

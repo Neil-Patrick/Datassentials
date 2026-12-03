@@ -1,5 +1,6 @@
 import path from "node:path";
-import { expect, test, type Page } from "@playwright/test";
+import type { Page } from "@playwright/test";
+import { expect, test } from "./test";
 import { expectLoaded, openRequirements, pick } from "./helpers";
 
 const SMALL_CSV = path.join(__dirname, "fixtures", "small.csv");

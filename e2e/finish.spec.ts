@@ -1,5 +1,6 @@
 import path from "node:path";
-import { expect, test, type Page } from "@playwright/test";
+import type { Page } from "@playwright/test";
+import { expect, test } from "./test";
 import { expectLoaded, openRequirements, openSamples } from "./helpers";
 
 /** Fixes from the impeccable finish review, kept from regressing. */

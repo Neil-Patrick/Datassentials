@@ -1,4 +1,5 @@
-import { expect, test, type Page } from "@playwright/test";
+import type { Page } from "@playwright/test";
+import { expect, test } from "./test";
 
 const opacity = (page: Page, selector: string) =>
   page.locator(selector).first().evaluate((el) => getComputedStyle(el).opacity);
