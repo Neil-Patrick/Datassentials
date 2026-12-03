@@ -78,11 +78,11 @@
   --text-display--line-height: 1;
 
   /*
-   * Page rhythm: about half a screen between page sections (hero, how it
+   * Page rhythm: about a fifth of a screen between page sections (hero, how it
    * works, the tool, the FAQ), never cramped on phones or huge on tall
    * monitors. The header's height lets the hero fill the first screen.
    */
-  --spacing-section: clamp(6rem, 50svh, 36rem);
+  --spacing-section: clamp(4rem, 20svh, 10rem);
   --spacing-header: 4rem;
 
   /* Shape */
