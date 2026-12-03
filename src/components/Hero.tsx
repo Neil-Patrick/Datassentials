@@ -6,7 +6,7 @@ import { buttonPrimary, buttonSecondary } from "./ui";
 
 const t = copy.hero;
 
-/** The page's opening: the promise, the two ways in, and the privacy badge. */
+/** The page's opening: the promise, the two ways in, and the privacy facts. */
 export function Hero() {
   const { chooseFile, showSamples } = useToolActions();
 
@@ -28,11 +28,43 @@ export function Hero() {
           {t.sample}
         </button>
       </div>
-      <p className="mt-6 inline-flex items-center gap-2 rounded-full border border-line-strong bg-surface px-3 py-1 text-sm text-muted">
-        <span aria-hidden="true" className="size-2 rounded-full bg-pass shadow-live" />
-        {copy.page.badge}
-      </p>
+      <PrivacyFacts />
     </div>
+  );
+}
+
+/**
+ * Three plain facts in a row, each with a line icon; hairline dividers from
+ * 40rem, and a centred wrap on phones.
+ */
+function PrivacyFacts() {
+  const f = copy.page.facts;
+  const facts = [
+    { text: f.browser, icon: <path d="M3 5h18v14H3zM3 9h18M6 7h.01M8.5 7h.01" /> },
+    { text: f.uploads, icon: <path d="M12 15V5m0 0L8 9m4-4 4 4M5 19h14M4 4l16 16" /> },
+    { text: f.saved, icon: <path d="M12 3c4.4 0 8 1.3 8 3s-3.6 3-8 3-8-1.3-8-3 3.6-3 8-3ZM4 6v12c0 1.7 3.6 3 8 3s8-1.3 8-3V6M4 4l16 16" /> },
+  ];
+  return (
+    <ul className="mt-6 flex flex-wrap justify-center gap-x-5 gap-y-2 text-sm text-muted sm:gap-x-0">
+      {facts.map(({ text, icon }) => (
+        <li key={text} className="inline-flex items-center gap-2 sm:border-l sm:border-line sm:px-4 sm:first:border-l-0">
+          <svg
+            viewBox="0 0 24 24"
+            className="size-4 shrink-0 text-ink"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth={1.75}
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            aria-hidden="true"
+            focusable="false"
+          >
+            {icon}
+          </svg>
+          {text}
+        </li>
+      ))}
+    </ul>
   );
 }
 

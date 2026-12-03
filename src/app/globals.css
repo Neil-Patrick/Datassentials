@@ -86,7 +86,6 @@
   /* Depth: soft lifted panels, and one glow for the main action */
   --shadow-panel: 0 1px 2px rgb(11 11 13 / 0.05), 0 12px 30px -16px rgb(11 11 13 / 0.15);
   --shadow-glow: 0 8px 24px rgb(176 18 127 / 0.22);
-  --shadow-live: 0 0 10px var(--color-pass); /* the "runs in your browser" dot */
 
   /*
    * Motion: one easing curve, three animations. Each ends on the resting

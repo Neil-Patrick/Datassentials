@@ -16,10 +16,10 @@ test("the hero states the promise, with one page heading", async ({ page }) => {
   }
 });
 
-test("the header holds only the wordmark; the privacy badge sits under the hero buttons", async ({ page }) => {
+test("the header holds only the wordmark; the privacy facts sit under the hero buttons", async ({ page }) => {
   await expect(page.locator("header")).toHaveText("Datassentials");
-  const badge = page.getByText("Runs in your browser · nothing uploaded");
-  await expect(badge).toBeVisible();
+  const badge = page.getByRole("list").filter({ hasText: "In your browser" });
+  await expect(badge.getByRole("listitem")).toHaveText(["In your browser", "No uploads", "Nothing saved"]);
   const [badgeTop, buttonBottom] = await Promise.all([
     badge.evaluate((el) => el.getBoundingClientRect().top),
     page.getByRole("button", { name: "Load a dataset" }).evaluate((el) => el.getBoundingClientRect().bottom),

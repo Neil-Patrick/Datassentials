@@ -12,9 +12,19 @@ export const copy = {
   page: {
     /** The wordmark splits around the magenta "ss". */
     wordmark: { before: "Data", mark: "ss", after: "entials" },
-    badge: "Runs in your browser · nothing uploaded",
+    /** The privacy facts under the hero buttons. */
+    facts: { browser: "In your browser", uploads: "No uploads", saved: "Nothing saved" },
     privacy: "Your file stays on this device. Nothing is uploaded or saved.",
-    source: { label: "Source on GitHub", href: "https://github.com/Neil-Patrick/Datassentials" },
+    copyright: "© 2026 Neil Patrick Pajadan",
+    contact: {
+      heading: "Contact",
+      links: [
+        { kind: "email", label: "neilpatrick.dev@gmail.com", href: "mailto:neilpatrick.dev@gmail.com" },
+        { kind: "linkedin", label: "LinkedIn", href: "https://www.linkedin.com/in/neil-patrick-pajadan/" },
+        { kind: "github", label: "GitHub", href: "https://github.com/Neil-Patrick" },
+        { kind: "portfolio", label: "Portfolio", href: "https://pajadan-portfolio.vercel.app/" },
+      ],
+    },
   },
   /**
    * FAQ. Every answer describes current behaviour; the numbers and the

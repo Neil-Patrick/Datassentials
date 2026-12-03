@@ -27,7 +27,7 @@ test("FAQ answers quote the engine's real limits", async ({ page }) => {
   await expect(faq).toContainText("at most 50 distinct values");
 });
 
-test("the FAQ sits under the tool, and the footer closes the page", async ({ page }) => {
+test("the FAQ sits under the tool, and the footer closes the page with contact links", async ({ page }) => {
   const faq = await page.getByRole("region", { name: "Frequently asked questions" }).boundingBox();
   const load = await page.locator("#load").boundingBox();
   expect(faq!.y).toBeGreaterThanOrEqual(load!.y + load!.height);
@@ -35,8 +35,15 @@ test("the FAQ sits under the tool, and the footer closes the page", async ({ pag
   const footer = page.getByRole("contentinfo");
   await expect(footer).toContainText("Datassentials");
   await expect(footer).toContainText("Your file stays on this device. Nothing is uploaded or saved.");
-  await expect(footer.getByRole("link", { name: "Source on GitHub" })).toHaveAttribute(
+  await expect(footer).toContainText("© 2026 Neil Patrick Pajadan");
+  const contact = footer.getByRole("navigation", { name: "Contact" });
+  const links = contact.getByRole("link");
+  await expect(links).toHaveText(["neilpatrick.dev@gmail.com", "LinkedIn", "GitHub", "Portfolio"]);
+  await expect(links.first()).toHaveAttribute("href", "mailto:neilpatrick.dev@gmail.com");
+  await expect(contact.getByRole("link", { name: "LinkedIn" })).toHaveAttribute(
     "href",
-    "https://github.com/Neil-Patrick/Datassentials",
+    "https://www.linkedin.com/in/neil-patrick-pajadan/",
   );
+  await expect(contact.getByRole("link", { name: "GitHub" })).toHaveAttribute("href", "https://github.com/Neil-Patrick");
+  await expect(contact.getByRole("link", { name: "Portfolio" })).toHaveAttribute("href", "https://pajadan-portfolio.vercel.app/");
 });
