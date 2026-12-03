@@ -227,7 +227,8 @@ test("reduced motion: no element animates or transitions", async ({ page }) => {
 test("hover effects: decorative lift with motion, none with reduced motion", async ({ page, isMobile }) => {
   test.skip(isMobile, "hover needs a mouse");
   const lifted = async () => {
-    const step = page.getByRole("heading", { level: 3 }).first().locator("..");
+    // The step card: the heading sits in a text column beside the illustration.
+    const step = page.getByRole("heading", { level: 3 }).first().locator("../..");
     await step.hover();
     const card = await step.evaluate((el) => getComputedStyle(el).translate);
     const chart = page.locator("figure").first();

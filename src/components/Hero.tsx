@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import { copy } from "@/content/copy";
 import { useToolActions } from "./ToolActions";
 import { buttonPrimary, buttonSecondary } from "./ui";
@@ -87,6 +88,13 @@ function UploadIcon() {
   );
 }
 
+/** One illustration per step, drawn in Figma ("Datassentials – How it works illustrations"). */
+const STEP_ILLUSTRATIONS = [
+  "/illustrations/step-1-load.svg",
+  "/illustrations/step-2-need.svg",
+  "/illustrations/step-3-verdict.svg",
+] as const;
+
 /**
  * "How it works": three numbered steps down a vertical line. The heading and
  * then each step rise in as they scroll into view (RevealOnScroll).
@@ -114,11 +122,22 @@ export function HowItWorks() {
             >
               {String(i + 1).padStart(2, "0")}
             </span>
-            <div className="min-w-0 rounded-card border border-line bg-surface p-5 shadow-panel transition-[translate,border-color] duration-200 ease-settle group-hover/step:border-line-strong motion-safe:group-hover/step:-translate-y-0.5">
-              <h3 className="font-display text-2xl leading-tight font-bold tracking-display uppercase">
-                {step.title}
-              </h3>
-              <p className="mt-1 text-muted">{step.body}</p>
+            <div className="flex min-w-0 flex-col gap-4 rounded-card border border-line bg-surface p-5 shadow-panel transition-[translate,border-color] duration-200 ease-settle group-hover/step:border-line-strong motion-safe:group-hover/step:-translate-y-0.5 sm:flex-row sm:items-center">
+              {/* Decorative: the title and text say the same thing. Above the text on phones, beside it from 40rem. */}
+              <Image
+                src={STEP_ILLUSTRATIONS[i]}
+                alt=""
+                width={360}
+                height={240}
+                unoptimized
+                className="h-auto w-full max-w-72 self-center sm:order-last sm:w-44 sm:shrink-0"
+              />
+              <div className="min-w-0 flex-1">
+                <h3 className="font-display text-2xl leading-tight font-bold tracking-display uppercase">
+                  {step.title}
+                </h3>
+                <p className="mt-1 text-muted">{step.body}</p>
+              </div>
             </div>
           </li>
         ))}

@@ -221,7 +221,7 @@ A single centred column, at most 72rem wide (`max-w-6xl`), with 16px gutters on 
 
 - **Header:** the wordmark only.
 - **Hero:** fills the first screen below the header, content centred: the magenta rule, the headline, the lead, the two buttons, and the three privacy facts under them.
-- **How it works:** a vertical timeline, at most 42rem wide: numbered circles joined by a hairline, each step's card beside its number.
+- **How it works:** a vertical timeline, at most 42rem wide: numbered circles joined by a hairline, each step's card beside its number. Each card has a wordless line illustration (drawn in Figma, `public/illustrations/`, decorative with empty alt) above the text on phones and on the right, 11rem wide, from 40rem. Illustrations use only the system's colours: ink lines, Edge Gray and Hairline, magenta only for what the user asks for, and the status inks with their hatching for the verdicts.
 - **Tool:** one column in task order, nothing sticky: the load panel (the drop zone, then the samples folded behind one toggle, "No file handy? Try a sample", which reads "Try a sample instead" once a file is loaded; the hero's Try a sample opens it); the Set requirements section (heading, a line on what it does, a notice that every field is optional, and the button that opens the popup); the fit report and export, which only appear after a fit check; the dataset summary; then Visualize.
 - **Visualize:** chart cards in one column, two from 64rem; cards in a row share its height.
 - **Popup:** full screen on phones; from 40rem a centred panel up to 42rem wide with a scrolling body.

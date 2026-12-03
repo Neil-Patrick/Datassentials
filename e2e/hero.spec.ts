@@ -81,3 +81,25 @@ test("Try a sample moves focus to the first sample, even after the samples fold 
   await expect(first).toBeFocused();
   await expect(first).toBeInViewport();
 });
+
+test("each How it works step has a decorative illustration, beside the text from 40rem", async ({ page, isMobile }) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  const section = page.getByRole("region", { name: "How it works" });
+  const images = section.locator("img");
+  await expect(images).toHaveCount(3);
+  for (const img of await images.all()) {
+    await expect(img).toHaveAttribute("alt", "");
+    await img.scrollIntoViewIfNeeded();
+    await expect.poll(() => img.evaluate((el) => (el as HTMLImageElement).naturalWidth)).toBeGreaterThan(0);
+  }
+  // Decorative images stay out of the accessibility tree.
+  await expect(section.getByRole("img")).toHaveCount(0);
+
+  const heading = (await section.getByRole("heading", { level: 3 }).first().boundingBox())!;
+  const art = (await images.first().boundingBox())!;
+  if (isMobile) {
+    expect(art.y + art.height).toBeLessThanOrEqual(heading.y + 1);
+  } else {
+    expect(art.x).toBeGreaterThanOrEqual(heading.x + heading.width - 1);
+  }
+});
