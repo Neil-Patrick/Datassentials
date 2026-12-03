@@ -4,6 +4,7 @@ import { useEffect, useRef, useState, type ReactNode } from "react";
 import { copy } from "@/content/copy";
 import type { Sample } from "@/content/samples";
 import { useAnalysisWorker } from "@/hooks/useAnalysisWorker";
+import { useLoadingBar } from "@/hooks/useLoadingBar";
 import { countByStatus, evaluate, hasRequirements } from "@/lib/evaluate";
 import {
   EMPTY_DRAFT,
@@ -31,7 +32,10 @@ import { Visualize } from "./Visualize";
  * sample list through ToolActions.
  */
 export function DatasetChecker({ intro }: { intro?: ReactNode }) {
-  const { state, analyze, query, clear } = useAnalysisWorker();
+  const worker = useAnalysisWorker();
+  const { analyze, query, clear } = worker;
+  // Every load shows the loading bar filling to 100% before the results (src/lib/loadingBar.ts).
+  const state = useLoadingBar(worker.state);
   const [note, setNote] = useState<string | null>(null);
   const [draft, setDraft] = useState<RequirementsDraft>(EMPTY_DRAFT);
   const [errors, setErrors] = useState<Partial<Record<FieldKey, FieldError>>>({});

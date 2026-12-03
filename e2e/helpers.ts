@@ -13,7 +13,8 @@ export async function openRequirements(page: Page) {
 
 /** Waits until a loaded file has been analyzed and the popup can be opened. */
 export async function expectLoaded(page: Page) {
-  await expect(page.getByRole("button", { name: /^(Set|Edit) requirements$/ })).toBeVisible();
+  // Generous: the loading bar adds up to about a second, and parallel runs slow analysis down.
+  await expect(page.getByRole("button", { name: /^(Set|Edit) requirements$/ })).toBeVisible({ timeout: 10_000 });
 }
 
 /** The samples start folded; open them with the toggle under the drop zone. */
