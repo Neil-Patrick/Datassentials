@@ -186,7 +186,7 @@ function QueriedChart({ form, chartQuery, query }: { form: ChartForm; chartQuery
   return (
     <div
       aria-busy={state.status === "loading"}
-      className="flex h-full min-h-48 items-center justify-center rounded-card border border-line bg-surface p-4 text-center text-muted"
+      className="flex h-full min-h-48 items-center justify-center rounded-card bg-surface-a p-4 text-center text-muted"
     >
       {state.status === "loading" ? v.loading : state.message}
     </div>

@@ -7,7 +7,7 @@ Check a dataset in your browser. Datassentials profiles a file and tells you whe
 ## What it does
 
 1. **Load a file**: drop it, choose it, or try one of three sample datasets.
-2. **Say what you need** (every field is optional):
+2. **Say what you need** in the requirements popup (every field is optional):
    - a minimum number of rows
    - required columns
    - expected column types
@@ -23,14 +23,21 @@ Check a dataset in your browser. Datassentials profiles a file and tells you whe
    - its most common values
    - example values, plus examples of values that don't match the type
 5. **Download the report** as Markdown or JSON.
+6. **Visualize the data**:
+   - suggested charts, one per suitable column: a histogram for numbers, a part-to-whole bar or a bar chart for categories, a line over time for dates
+   - a builder for more: bar, part-to-whole bar, pie, histogram, line over time (count, total or average), scatter, and pivot table
+   - every chart has a table view and notes on the rows it leaves out
+
+A short FAQ at the bottom of the page answers common questions with the app's real limits.
 
 ## Privacy model
 
 Your data never leaves your device. This is guaranteed by how the app is built, not just promised:
 
 - **No server processing.** Files are read and analyzed entirely in the browser, in a Web Worker. The app has no API routes, no database, and no accounts.
-- **No uploads.** No request carries file contents. The UI tests check that analyzing and exporting make no requests outside the site. Loading a sample fetches a static file from the site itself.
-- **Nothing persisted.** There's no localStorage, IndexedDB, cookies, or URL parameters for data. **Clear** stops the worker and releases the dataset, the report, and the form.
+- **Charts are computed in the same worker.** After analysis the worker keeps the parsed table in its own memory so it can answer chart queries; only small aggregated results (counts, bins, averages, at most 2,000 scatter points) come back to the page.
+- **No uploads.** No request carries file contents. The UI tests check that analyzing, charting and exporting make no requests outside the site. Loading a sample fetches a static file from the site itself.
+- **Nothing persisted.** There's no localStorage, IndexedDB, cookies, or URL parameters for data. **Clear**, or loading another file, stops the worker and releases the dataset, the report, the form, and every chart.
 - **No third-party scripts**, analytics, or error reporting.
 - **Values are shown as text only**, never as HTML.
 - **Exports are safe to open in spreadsheets.** In the Markdown export, values starting with `=`, `+`, `-`, `@`, a tab, or a carriage return get a leading `'`. The JSON export keeps values exact.
@@ -60,7 +67,13 @@ The rules are documented in the code, and every rule has unit tests.
   - The standard deviation is the sample standard deviation (n−1), which matches pandas.
   - The median is exact.
   - Duplicate rows follow pandas `duplicated().sum()` rules: missing values count as equal.
-- **Exactness:** nothing is sampled or estimated. Every count covers the whole file.
+- **Exactness:** the profile and the fit report are never sampled or estimated; every count covers the whole file.
+- **Charts** ([src/lib/charts.ts](src/lib/charts.ts)):
+  - Every chart says how many rows it is based on, and how many it left out as missing or of the wrong type.
+  - Bar charts show the 12 most common values, and part-to-whole charts the 4 most common, with the rest combined as "Other".
+  - A scatter plot with more than 2,000 points draws a random sample (fixed seed, so it is repeatable), and says so on the chart.
+  - Chart labels round to 2 decimals; each chart's table view keeps 4.
+  - Integer columns where almost every value is different (at least 95%) look like IDs, so they get no suggested chart.
 
 ## Sample data
 
@@ -96,7 +109,7 @@ npm run dev        # http://localhost:3000
 | `npm run test` | Unit tests (Vitest) for the analysis engine, parsing, requirements, export, and samples |
 | `npm run test:ui` | End-to-end tests (Playwright, Chromium, desktop and Pixel 7) against a production build on port 3100 |
 
-The first time you run the UI tests, install the browser with `npx playwright install chromium`. The UI tests include layout checks at 320–1440px (no sideways scroll, 44px touch targets), keyboard order and focus rings, reduced motion, and light and dark screenshots saved to `test-results/screenshots/`.
+The first time you run the UI tests, install the browser with `npx playwright install chromium`. The UI tests include layout checks at 320–1440px (no sideways scroll, 44px touch targets), keyboard order and focus rings, reduced motion, and screenshots saved to `test-results/screenshots/`.
 
 ## Deploying
 
@@ -110,9 +123,10 @@ The app is a static page with no server code or environment variables, so it dep
 ```
 src/
   app/          page, layout, design tokens (globals.css)
-  components/   UI: drop zone, requirements form, fit report, profile, export
+  components/   UI: drop zone, requirements popup, fit report, profile, export, Visualize, FAQ
+    charts/     the chart components (SVG and HTML), their frame and scales
   content/      all UI text (copy.ts) and sample metadata
-  hooks/        useAnalysisWorker: one worker per analysis
+  hooks/        useAnalysisWorker: one worker per file, which also answers chart queries
   lib/          analysis engine: pure TypeScript, no React
     parse/      CSV/TSV/JSON parsing and header and row normalization
   workers/      the Web Worker and its message types
@@ -124,9 +138,10 @@ scripts/        sample generator
 ## Key decisions
 
 - **Everything runs in the browser.** It's the simplest way to make the privacy promise true by construction: there's no server that could ever receive data.
-- **Parsing runs in a Web Worker.** It keeps the page responsive on large files and shows progress. Each analysis gets a fresh worker, which is terminated on completion, on Clear, or when a new file is loaded. That's how cancelling and freeing memory work.
+- **Parsing runs in a Web Worker.** It keeps the page responsive on large files and shows progress. Each file gets a fresh worker. After the profile is shown the worker stays alive, holding the parsed table for charts; it is terminated on Clear or when a new file is loaded. That's how cancelling and freeing memory work. If the worker runs out of memory after the profile is shown, the profile stays and only the charts stop, with a message.
 - **The engine is pure functions.** Rows go in and a profile and report come out, deterministic and independent of the UI. That makes every metric unit-testable in Node.
-- **The fit check runs on the profile, not on the raw rows.** Once profiling is done, the dataset itself isn't kept around to evaluate requirements.
+- **The fit check runs on the profile, not on the raw rows.** Requirements are evaluated on the page from the profile alone; only the worker holds rows, for charts.
+- **Charts are custom SVG and HTML in TypeScript, with no chart library.** The charts only need counts, bins and averages, which the existing engine computes. Python (pandas, matplotlib) would need either a server, which breaks the privacy model, or Pyodide, a download of tens of megabytes that renders charts as images, which are hard to make accessible. The colours follow a validated colour-blind-safe set: graphite for single series, four hues for parts of a whole.
 - **Exact over fast:**
   - Every count covers the whole file.
   - Duplicate detection uses a hash per row, then confirms matches with an exact comparison.
@@ -136,6 +151,7 @@ scripts/        sample generator
   - semantic tables and fieldsets
   - full keyboard access, including the drop zone
   - status announced through live regions
-  - 44px targets and WCAG AA contrast in light and dark
+  - 44px targets and WCAG AA contrast
+  - every chart has a table view, keyboard reading of each value, and a text summary of what it leaves out
   - reduced motion respected
-- **Design:** "The Exposure Record", dark-first with a light theme that follows your system. Your requirements are always in magenta and what the file contains stays neutral; hatching marks every place the data misses the target, so the verdict reads at a glance even without colour. Fonts (Barlow Condensed, Manrope, JetBrains Mono) are self-hosted, and all motion is CSS that stops under reduced motion. The full system is in [DESIGN.md](DESIGN.md).
+- **Design:** "The Exposure Record", light only. Your requirements are always in magenta and what the file contains stays neutral; hatching marks every place the data misses the target, so the verdict reads at a glance even without colour. Fonts (Barlow Condensed, Manrope, JetBrains Mono) are self-hosted, and all motion is CSS that stops under reduced motion. The full system is in [DESIGN.md](DESIGN.md).

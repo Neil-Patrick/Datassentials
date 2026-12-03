@@ -27,6 +27,11 @@ async function showEverything(page: Page) {
   await page.getByLabel("Not allowed").check();
   await page.getByRole("button", { name: "Check fit" }).click();
   await expect(page.getByRole("region", { name: "Fit report" })).toContainText("Does not fit");
+  // Charts: the suggestions drawn, plus one built chart with its Remove button.
+  const suggested = page.getByRole("region", { name: "Suggested charts" });
+  await expect(suggested.getByRole("figure")).toHaveCount(3);
+  await page.getByRole("region", { name: "Make a chart" }).getByRole("button", { name: "Add chart" }).click();
+  await expect(page.getByRole("region", { name: "Your charts" }).getByRole("figure")).toHaveCount(1);
 }
 
 function collectConsoleErrors(page: Page) {

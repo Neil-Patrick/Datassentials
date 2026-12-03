@@ -37,7 +37,7 @@ export function ChartFrame({ title, notes, table, children, noToggle, actions }:
   const showTable = !noToggle && asTable;
 
   return (
-    <figure className="flex h-full min-w-0 flex-col gap-3 rounded-card border border-line bg-surface p-4 sm:p-5">
+    <figure className="flex h-full min-w-0 flex-col gap-3 rounded-card bg-surface-a p-4 sm:p-5">
       <div className="flex flex-wrap items-start justify-between gap-x-4 gap-y-2">
         <figcaption className="min-w-0 pt-2 font-semibold break-words">{title}</figcaption>
         {(!noToggle || actions) && (
@@ -72,7 +72,7 @@ export function DataTable({ title, table, cellClass }: { title: string; table: C
       role="region"
       aria-label={t.tableLabel(title)}
       tabIndex={0}
-      className="max-h-96 max-w-full overflow-auto rounded-control border border-line"
+      className="max-h-96 max-w-full overflow-auto rounded-control border border-line bg-surface"
     >
       <table className="w-full border-collapse text-sm">
         <thead>
