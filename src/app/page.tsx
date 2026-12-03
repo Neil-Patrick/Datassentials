@@ -4,6 +4,7 @@ import { reveal } from "@/components/reveal";
 import { RevealOnScroll } from "@/components/RevealOnScroll";
 import { DatasetChecker } from "@/components/DatasetChecker";
 import { Faq } from "@/components/Faq";
+import { Logo } from "@/components/Logo";
 import { Hero, HowItWorks } from "@/components/Hero";
 import type { ReactNode } from "react";
 import { copy } from "@/content/copy";
@@ -27,14 +28,17 @@ function LockIcon() {
 
 const shell = "mx-auto w-full max-w-6xl px-4 sm:px-6";
 
-/** "Datassentials" in display caps with the magenta "ss". */
+/** The mark, then "Datassentials" in display caps with the magenta "ss". */
 function Wordmark() {
   const w = copy.page.wordmark;
   return (
-    <p className="font-display text-2xl font-bold tracking-rule uppercase">
-      {w.before}
-      <span className="text-accent">{w.mark}</span>
-      {w.after}
+    <p className="flex items-center gap-2.5 font-display text-2xl font-bold tracking-rule uppercase">
+      <Logo />
+      <span>
+        {w.before}
+        <span className="text-accent">{w.mark}</span>
+        {w.after}
+      </span>
     </p>
   );
 }
@@ -67,7 +71,7 @@ export default function Home() {
     <>
       {/* Decorative glow behind the top of the page; breathes slowly. */}
       <div aria-hidden="true" className="hero-glow pointer-events-none absolute inset-x-0 top-0 -z-10 h-160 animate-breathe" />
-      {/* Slim header: the wordmark only. */}
+      {/* Slim header: the logo and wordmark only. */}
       <header className={`${shell} flex h-header items-center`}>
         <Wordmark />
       </header>
