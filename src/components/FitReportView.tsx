@@ -114,16 +114,6 @@ export function FitReportView({ report, stale = false }: { report: FitReport; st
             );
           })}
         </ul>
-        <p className="mt-3 flex flex-wrap gap-x-5 gap-y-1 text-sm text-muted">
-          <span className="inline-flex items-center gap-2">
-            <span aria-hidden="true" className="h-1 w-4 rounded-full bg-spec" />
-            {t.legend.need}
-          </span>
-          <span className="inline-flex items-center gap-2">
-            <span aria-hidden="true" className="h-1 w-4 rounded-full bg-ink" />
-            {t.legend.found}
-          </span>
-        </p>
       </div>
 
       {unchecked.length > 0 && (

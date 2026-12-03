@@ -271,7 +271,6 @@ export const copy = {
       fits_with_warnings: "Accepted with notes",
       does_not_fit: "Rejected",
     } satisfies Record<Verdict, string>,
-    legend: { need: "Magenta: what you asked for", found: "Plain text: what the file contains" },
   },
   export: {
     heading: "Export",
