@@ -61,7 +61,9 @@ export function smoothScrollTo(top: number, onDone?: () => void) {
  * not already fully on screen.
  */
 export function scrollToElement(element: Element, block: "start" | "center" | "nearest" = "start", onDone?: () => void) {
-  const box = element.getBoundingClientRect();
+  const measured = element.getBoundingClientRect();
+  const lift = revealOffset(element);
+  const box = { top: measured.top - lift, bottom: measured.bottom - lift, height: measured.height };
   const margin = parseFloat(getComputedStyle(element).scrollMarginTop) || 0;
   const y = window.scrollY;
   let top: number;
@@ -77,4 +79,15 @@ export function scrollToElement(element: Element, block: "start" | "center" | "n
     top = y + box.top - margin;
   }
   smoothScrollTo(top, onDone);
+}
+
+/**
+ * How far a scroll-reveal ancestor still sits below its resting place
+ * (RevealOnScroll), so a jump aims where the element will settle.
+ */
+function revealOffset(element: Element): number {
+  const host = element.closest("[data-reveal]");
+  if (!host) return 0;
+  const [, y] = getComputedStyle(host).translate.split(" ");
+  return parseFloat(y ?? "0") || 0;
 }

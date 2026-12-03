@@ -255,6 +255,8 @@ test("the footer underline grows on hover", async ({ page, isMobile }) => {
 });
 
 test("screenshots at every width", async ({ page }) => {
+  // Reduced motion, so sections below the fold aren't waiting to rise in.
+  await page.emulateMedia({ reducedMotion: "reduce" });
   await showEverything(page);
   for (const width of WIDTHS) {
     await page.setViewportSize({ width, height: 900 });

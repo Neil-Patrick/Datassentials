@@ -3,6 +3,7 @@
 import { copy } from "@/content/copy";
 import { useToolActions } from "./ToolActions";
 import { buttonPrimary, buttonSecondary } from "./ui";
+import { reveal } from "./reveal";
 
 const t = copy.hero;
 
@@ -87,14 +88,14 @@ function UploadIcon() {
 }
 
 /**
- * "How it works": three numbered steps down a vertical line. Each step rises
- * in as it scrolls into view (the `reveal` utility in globals.css); without
- * support for scroll-driven animation, or with reduced motion, they simply show.
+ * "How it works": three numbered steps down a vertical line. The heading and
+ * then each step rise in as they scroll into view (RevealOnScroll).
  */
 export function HowItWorks() {
   return (
     <section aria-labelledby="how-it-works" className="mx-auto mt-section w-full max-w-2xl">
       <h2
+        {...reveal(0)}
         id="how-it-works"
         className="mb-8 text-center font-display text-display font-bold tracking-display uppercase"
       >
@@ -104,7 +105,8 @@ export function HowItWorks() {
         {t.steps.map((step, i) => (
           <li
             key={step.title}
-            className="group/step reveal relative grid grid-cols-[auto_minmax(0,1fr)] gap-x-5 pb-10 last:pb-0 before:absolute before:top-12 before:bottom-1 before:left-5.25 before:w-0.5 before:rounded-full before:bg-line last:before:hidden"
+            {...reveal(i + 1)}
+            className="group/step relative grid grid-cols-[auto_minmax(0,1fr)] gap-x-5 pb-10 last:pb-0 before:absolute before:top-12 before:bottom-1 before:left-5.25 before:w-0.5 before:rounded-full before:bg-line last:before:hidden"
           >
             <span
               aria-hidden="true"

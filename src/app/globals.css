@@ -248,18 +248,22 @@
 }
 
 /*
- * Scroll reveal: the element rises in as it enters the viewport, driven by
- * scroll position rather than time (no JavaScript). Only applied where the
- * browser supports view timelines and the user allows motion; everywhere
- * else the element is simply visible.
+ * Scroll reveal (RevealOnScroll.tsx): elements marked data-reveal wait
+ * faded and a little low until they scroll into view, then rise in, each
+ * --reveal-i x 80ms after its neighbours. Only once the script is ready and
+ * only when motion is allowed; otherwise they are simply shown.
  */
-@utility reveal {
-  @media (prefers-reduced-motion: no-preference) {
-    @supports (animation-timeline: view()) {
-      animation: rise linear both;
-      animation-timeline: view();
-      animation-range: entry 10% cover 30%;
-    }
+@media (prefers-reduced-motion: no-preference) {
+  /* Only the reveal animates; hiding (when the script starts) is instant. */
+  html[data-reveal-ready] [data-reveal][data-revealed] {
+    transition:
+      opacity 600ms var(--ease-settle),
+      translate 600ms var(--ease-settle);
+    transition-delay: calc(var(--reveal-i, 0) * 80ms);
+  }
+  html[data-reveal-ready] [data-reveal]:not([data-revealed]) {
+    opacity: 0;
+    translate: 0 var(--reveal-y, 24px);
   }
 }
 

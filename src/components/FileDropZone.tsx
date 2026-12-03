@@ -4,6 +4,7 @@ import { useEffect, useId, useRef, useState, type DragEvent, type ReactNode, typ
 import { copy } from "@/content/copy";
 import { FILE_INPUT_ACCEPT } from "@/lib/parse/format";
 import { buttonSecondary, sheet, sheetHeading } from "./ui";
+import { reveal } from "./reveal";
 
 interface FileDropZoneProps {
   onFile: (file: File, extraFilesIgnored: boolean) => void;
@@ -66,6 +67,7 @@ export function FileDropZone({ onFile, children, buttonRef }: FileDropZoneProps)
   return (
     <section
       id="load"
+      {...reveal(0)}
       aria-labelledby={`${hintId}-label`}
       onDragOver={onDragOver}
       onDragLeave={onDragLeave}

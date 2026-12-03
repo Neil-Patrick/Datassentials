@@ -37,6 +37,8 @@ test("the page is light only, even when the system prefers dark", async ({ page 
 
 test("how it works: the steps stack vertically and rise in on scroll only when motion is allowed", async ({ page }) => {
   const steps = page.getByRole("region", { name: "How it works" }).getByRole("listitem");
+  // Measure the resting layout, without steps waiting to rise in.
+  await page.emulateMedia({ reducedMotion: "reduce" });
   await expect(steps).toHaveCount(3);
   const boxes = await steps.evaluateAll((els) => els.map((el) => el.getBoundingClientRect()));
   for (let i = 1; i < boxes.length; i++) {
@@ -44,17 +46,18 @@ test("how it works: the steps stack vertically and rise in on scroll only when m
     expect(Math.abs(boxes[i].left - boxes[0].left)).toBeLessThan(1);
   }
 
+  // With motion, steps below the fold wait faded and low, then rise in when scrolled to.
   await page.emulateMedia({ reducedMotion: "no-preference" });
-  const moving = await steps.first().evaluate((el) => {
-    const s = getComputedStyle(el);
-    return { name: s.animationName, timeline: s.getPropertyValue("animation-timeline") };
-  });
-  expect(moving).toEqual({ name: "rise", timeline: "view()" });
+  await expect(page.locator("html")).toHaveAttribute("data-reveal-ready", "");
+  await expect(steps.last()).toHaveCSS("opacity", "0");
+  await steps.last().scrollIntoViewIfNeeded();
+  await expect(steps.last()).toHaveAttribute("data-revealed", "");
+  await expect(steps.last()).toHaveCSS("opacity", "1");
 
-  // Reduced motion: no animation at all, so the steps sit in their resting place.
+  // Reduced motion: nothing waits, so the steps sit in their resting place.
   await page.emulateMedia({ reducedMotion: "reduce" });
-  await expect(steps.first()).toHaveCSS("animation-name", "none");
   await expect(steps.first()).toHaveCSS("opacity", "1");
+  await expect(steps.first()).toHaveCSS("translate", "none");
 });
 
 test("Load a dataset opens the tool's file picker and analyzes the file", async ({ page }) => {
