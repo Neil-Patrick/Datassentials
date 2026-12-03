@@ -1,6 +1,6 @@
 ---
 name: Datassentials
-description: A one-time dataset checker drawn as an exposure record on contact paper, with neutral facts, the user's spec in filter magenta, hatching wherever the data misses the target, and quiet graphite charts.
+description: A one-time dataset checker drawn as an exposure record on contact paper, with neutral facts, the user's spec in filter magenta, hatching wherever the data misses the target, and charts in one calm blue.
 colors:
   contact-paper: "#fafafa"
   paper-panel: "#ffffff"
@@ -16,7 +16,6 @@ colors:
   pass-green: "#15803d"
   warn-amber: "#8a5300"
   fail-red: "#be123c"
-  chart-graphite: "#3f3d45"
   chart-blue: "#257de0"
   chart-orange: "#f47230"
   chart-violet: "#6a4ce2"
@@ -85,6 +84,8 @@ spacing:
   panel-padding-wide: "24px"
   page-gutter: "16px"
   page-gutter-wide: "24px"
+  section-gap: "clamp(6rem, 50svh, 36rem)"
+  header-height: "4rem"
 components:
   button-primary:
     backgroundColor: "{colors.filter-magenta}"
@@ -125,10 +126,14 @@ components:
     typography: "{typography.data}"
     rounded: "{rounded.chip}"
     padding: "2px 6px"
-  privacy-badge:
+  privacy-facts:
     textColor: "{colors.paper-smoke}"
-    rounded: "{rounded.pill}"
-    padding: "4px 12px"
+    typography: "{typography.body}"
+  back-to-top:
+    backgroundColor: "{colors.paper-raised}"
+    textColor: "{colors.print-black}"
+    rounded: "{rounded.control}"
+    size: "48px"
 ---
 
 # Design System: Datassentials
@@ -149,8 +154,8 @@ This system replaced the "Field book" direction (yellow cover band, grid paper, 
 - Hatching means "off target": warn single, fail crossed, missing values hatched bars.
 - Barlow Condensed caps for headings, the verdict and numbers; Manrope for reading; JetBrains Mono only for values from the file.
 - Status is never colour alone: always an icon and a word, and hatching where there is a mark.
-- Charts are graphite by default; colour appears only to tell parts of a whole apart.
-- Motion is soft and settles: a breathing glow, panels rising in, steps revealed on scroll, meters filling; all still under reduced motion.
+- Single-series charts are chart blue; more hues appear only to tell parts of a whole apart.
+- Motion is soft and settles: a breathing glow, panels rising in, steps revealed on scroll, meters filling, small hover lifts, eased page jumps; all still under reduced motion.
 
 ## Colors
 
@@ -173,7 +178,7 @@ A near-white neutral record with one filtration colour, three status inks, and a
 
 ### Charts
 Checked with the dataviz palette validator against the white surface (adjacent pairs, including the donut's wrap-around: worst colour-blind ΔE 12.6, worst normal-vision ΔE 23.0).
-- **Chart Graphite** (`chart-graphite`, 10:1 on white): every single-series mark: bars, histogram columns, lines, scatter dots.
+- **Chart Blue** (`chart-blue`, 4.1:1 on white, 4.0:1 on the Panel Inset chart cards): every single-series mark: bars, histogram columns, lines and their wash, scatter dots. It replaced graphite on 2026-12-03 so charts read as colour, not grey.
 - **Parts, in fixed order** (`chart-blue`, `chart-orange`, `chart-violet`, `chart-aqua`): the parts of a whole in the part-to-whole bar and the donut. At most four named parts; the rest fold into **Other** (`chart-other`, light gray, always last).
 - **Sequential blues** (`seq-1` to `seq-5`): pivot-table cells, light to dark by count.
 - Text inside a coloured fill uses Print Black on blue, orange, aqua, Other and seq 1–3, and white on violet and seq 4–5.
@@ -183,7 +188,7 @@ Checked with the dataviz palette validator against the white surface (adjacent p
 
 **The Hatch Rule.** Off target is hatched, not just tinted: warn is a single 45° hatch, fail a cross-hatch, missing values a single 135° hatch in fail red. Pass stays solid. A mark must read in greyscale.
 
-**The Graphite First Rule.** A chart with one series is graphite. Chart hues are assigned in fixed order to parts of a whole, never cycled, never generated past four, and never used for text: labels, values and legends stay in the text inks beside a coloured swatch.
+**The One Blue Series Rule.** A chart with one series is Chart Blue, the first hue of the parts order, so it never competes with magenta or the status inks. Chart hues are assigned in fixed order to parts of a whole, never cycled, never generated past four, and never used for text: labels, values and legends stay in the text inks beside a coloured swatch.
 
 **The Contrast Floor.** Every text pair meets 4.5:1 and every control outline 3:1. Check new pairs by calculation before using them; new chart colours go through the palette validator.
 
@@ -215,14 +220,14 @@ Checked with the dataviz palette validator against the white surface (adjacent p
 A single centred column, at most 72rem wide (`max-w-6xl`), with 16px gutters on phones and 24px from 40rem up. The page runs: header, hero, how it works, the tool, the FAQ, then the footer.
 
 - **Header:** the wordmark only.
-- **Hero:** one centred column: the magenta rule, the headline, the lead, the two buttons, and the privacy badge under them.
+- **Hero:** fills the first screen below the header, content centred: the magenta rule, the headline, the lead, the two buttons, and the three privacy facts under them.
 - **How it works:** a vertical timeline, at most 42rem wide: numbered circles joined by a hairline, each step's card beside its number.
-- **Tool:** one column in task order, nothing sticky: the load panel; the "Set requirements" button (requirements open in a popup); the fit report (or its placeholder) and export; the dataset summary; then Visualize.
+- **Tool:** one column in task order, nothing sticky: the load panel; the Set requirements section (heading, a line on what it does, a notice that every field is optional, and the button that opens the popup); the fit report and export, which only appear after a fit check; the dataset summary; then Visualize.
 - **Visualize:** chart cards in one column, two from 64rem; cards in a row share its height.
 - **Popup:** full screen on phones; from 40rem a centred panel up to 42rem wide with a scrolling body.
 - **FAQ:** a centred list at most 48rem wide.
 - **Tables** never make the page scroll sideways: wide tables (the column profile, chart tables) scroll inside their own labelled region, with a sticky header and first column.
-- **Rhythm:** panels sit 20px apart with 16–24px padding; chart cards 16px apart; fields and groups are spaced 4–28px.
+- **Rhythm:** page sections (hero, how it works, the tool, the FAQ) are about half a screen apart (`section-gap`, never under 6rem or over 36rem); inside the tool, panels sit 20px apart with 16–24px padding; chart cards 16px apart; fields and groups are spaced 4–28px.
 
 ## Elevation & Depth
 
@@ -231,14 +236,14 @@ Depth comes from tonal steps and a soft lift, not heavy shadows. The main action
 ### Shadow Vocabulary
 - **Panel** (`0 1px 2px rgb(11 11 13 / 0.05), 0 12px 30px -16px rgb(11 11 13 / 0.15)`): every tool panel, the popup, the FAQ list, and chart tooltips.
 - **Glow** (`0 8px 24px rgb(176 18 127 / 0.22)`): the primary button, and the drop zone while a file is dragged over it.
-- **Live dot** (`0 0 10px` pass green): the dot in the privacy badge.
+- **Hover lift:** chart cards gain the panel shadow when hovered; How it works cards and buttons lift 1–2px.
 
 ### Named Rules
 **The No Nesting Rule.** A panel never contains another bordered card. Inside a panel, group with a tint (the verdict, chart cards), hairlines (stat tiles, check rows) or spacing. A table keeps its own outline.
 
 ## Shapes
 
-Gently rounded throughout, in three steps: 6px chips and badges, 10px controls (buttons, fields, the drop zone, tables, tooltips), 16px panels, the verdict tint and chart cards. Pills (full radius) only for the privacy badge, skipped-requirement chips and meter tracks. Bars start square at their baseline and round only at the data end (4px). Borders are 1px hairlines; the drop zone is a 2px dashed outline that turns solid magenta while dragging.
+Gently rounded throughout, in three steps: 6px chips and badges, 10px controls (buttons, fields, the drop zone, tables, tooltips), 16px panels, the verdict tint and chart cards. Pills (full radius) only for skipped-requirement chips, meter tracks and the scrollbar thumb. Bars start square at their baseline and round only at the data end (4px). Borders are 1px hairlines; the drop zone is a 2px dashed outline that turns solid magenta while dragging.
 
 ## Components
 
@@ -253,6 +258,7 @@ Lifted and precise: rounded panels, hairline edges, one glowing action.
 ### Inputs / Fields
 - **Style:** Panel Raised fill, Edge Gray outline, 10px radius, 44px tall; what the user types or picks is in Spec Magenta, semibold.
 - **Hover:** the outline darkens to Smoke Gray.
+- **Selects:** native selects drop the browser arrow for the same chevron as the FAQ, inside the field on the right. The chart builder's Chart type is a custom select-only combobox (ARIA pattern) so each type can show its icon: a white list with the panel shadow, 44px rows, the chosen type in Spec Magenta with a check, unavailable types dimmed with their reason and skipped by the arrow keys. It opens above the field when there is no room below.
 - **Error:** a 2px Fail Red outline, plus a Fail Red message under the field that starts with the word "Error:", so it never relies on colour. The chart builder's one error ("Pick two different columns.") sits beside "Add chart" in Fail Red, with the second column marked invalid.
 
 ### Panels
@@ -278,19 +284,25 @@ Stat tiles are open (a hairline above, no box) with the label in small caps and 
 ### Charts
 Custom SVG and HTML, no chart library. Each chart is a `<figure>` on a borderless Panel Inset card: the title as its caption (semibold body), a "Show as table" toggle, the chart, then notes in Smoke Gray on what it leaves out (missing values, values of the wrong type, "Other", sampling).
 - **Forms:** histogram, horizontal bars (labels wrap; negative values grow left of a zero line), part-to-whole bar, donut (total in the centre, every share in the legend), line over time, scatter, and a shaded pivot table.
-- **Marks:** bars 20px thick, 2px gaps between columns, blocks and slices; lines 2px; dots 4px radius with a white ring; the line's last point marked. Gridlines are Hairline, axis text Smoke Gray, at most about five ticks. A soft graphite wash sits under count and total lines only.
+- **Marks:** bars 20px thick, 2px gaps between columns, blocks and slices; lines 2px; dots 4px radius with a white ring; the line's last point marked. Gridlines are Hairline, axis text Smoke Gray, at most about five ticks. A soft blue wash sits under count and total lines only.
 - **Labels:** every bar prints its value; part blocks print their share inside when it fits. Axis labels thin out instead of colliding. Chart numbers show at most 2 decimals; the table view keeps 4.
 - **Interaction:** a tooltip (value first, label after) on hover, and an arrow-key cursor on the focused chart that announces each value through a polite live region. Hit areas are at least 24px, larger than the marks.
 - **Accessibility:** the chart is `role="img"` named by its title; the table view holds every number; part identity is in the legend and the table, never colour alone.
 
 ### Navigation and Shell
-A slim header with only the wordmark in condensed caps with a magenta "ss". The privacy badge (pill, Edge Gray outline, live green dot) sits centred under the hero buttons. The footer carries the wordmark, the full privacy sentence with a lock icon, and a "Source on GitHub" link. There is no other navigation; the hero's two buttons lead into the tool.
+A slim header with only the wordmark in condensed caps with a magenta "ss". Under the hero buttons, three privacy facts ("In your browser", "No uploads", "Nothing saved") sit in one row, each with a small line icon, split by hairlines from 40rem and wrapping on phones; no pill, no glowing dot. The footer carries the wordmark, the full privacy sentence with a lock icon, the copyright line, and a Contact list (email, LinkedIn, GitHub, portfolio) with icons; each label has a 1px Edge Gray underline that grows into a 2px Spec Magenta one from the left on hover or keyboard focus. There is no other navigation; the hero's two buttons lead into the tool.
+
+### Back to Top
+A 48px secondary-style button, fixed bottom right, with the panel shadow and an up arrow; its accessible name is "Back to top". It rises in once the visitor is past halfway down the page and is hidden (and out of the tab order) above that. It glides to the top, then moves focus to the headline. The footer leaves room under its links so the button never covers one.
+
+### Scrollbar
+A 12px scrollbar with no arrow buttons: a Contact Paper track and a rounded Edge Gray thumb inset 3px, darkening to Smoke Gray on hover; the same inside scrolling tables. Firefox gets `scrollbar-width: thin` in the same colours. Never set `scrollbar-color` where the webkit styles apply: Chromium then ignores them.
 
 ### FAQ
-A white list of native `<details>` rows separated by hairlines, each with a chevron that turns when open; questions are semibold and turn magenta-ink on hover, answers are Smoke Gray prose. Keyboard and screen readers get the browser's own disclosure behaviour.
+A white list of native `<details>` rows separated by hairlines, each with a chevron that turns when open; questions are semibold and on hover turn magenta-ink on a light tint while the chevron nudges right, answers are Smoke Gray prose. Keyboard and screen readers get the browser's own disclosure behaviour.
 
 ### Motion
-One easing curve (`cubic-bezier(0.2, 0.8, 0.2, 1)`). Panels and the popup rise in (600ms, opacity and 12px); "How it works" steps rise as they scroll into view (CSS scroll-driven, where supported; elsewhere they are simply shown); meter parts fill from the left (900ms, 120ms apart); the hero glow breathes (8s); buttons, toggles and chart highlights ease over 150–200ms. Every animation ends on the resting look, and reduced motion removes durations, delays and the scroll reveal.
+One easing curve (`cubic-bezier(0.2, 0.8, 0.2, 1)`). Panels and the popup rise in (600ms, opacity and 12px); "How it works" steps rise as they scroll into view (CSS scroll-driven, where supported; elsewhere they are simply shown); meter parts fill from the left (900ms, 120ms apart); the hero glow breathes (8s); buttons, toggles and chart highlights ease over 150–200ms. Hover effects are decorative, never needed to use anything: chart and How it works cards lift 2px (the step number fills Print Black, not magenta), sample buttons slide in an arrow, table rows and FAQ rows tint, footer underlines grow, the privacy-fact icons lift. The page's own jumps (Back to top, the hero buttons, the jump to a new report, a new chart) glide with ease-in-out over 600–1400ms by distance; wheel, touch and keyboard scrolling are never altered, and any of them cancels a jump. Every animation ends on the resting look, and reduced motion removes durations, delays, the scroll reveal and every hover movement, and makes page jumps instant.
 
 ## Do's and Don'ts
 
@@ -299,7 +311,7 @@ One easing curve (`cubic-bezier(0.2, 0.8, 0.2, 1)`). Panels and the popup rise i
 - **Do** hatch every off-target mark: warn single, fail crossed, missing values at 135°.
 - **Do** pair every status with an icon and a word; a bar or meter always sits beside its number in text.
 - **Do** keep one Filter Magenta button on screen at a time.
-- **Do** draw single-series charts in graphite, and give every chart a table view and notes on what it leaves out.
+- **Do** draw single-series charts in Chart Blue, and give every chart a table view and notes on what it leaves out.
 - **Do** check new colour pairs by calculation: 4.5:1 for text, 3:1 for control outlines; run new chart colours through the validator.
 - **Do** end every animation on the resting look and let reduced motion show it at once.
 
@@ -308,7 +320,8 @@ One easing curve (`cubic-bezier(0.2, 0.8, 0.2, 1)`). Panels and the popup rise i
 - **Don't** use status colours in charts, or chart hues for text.
 - **Don't** use JetBrains Mono outside dataset values.
 - **Don't** put a bordered card inside a panel.
-- **Don't** bring back a dark theme, the sticky report, or the hero example card without discussing it.
+- **Don't** bring back a dark theme, the sticky report, the hero example card, or the pill privacy badge without discussing it.
+- **Don't** scroll-jack the wheel or touch, or make hover the only way to reach anything.
 - **Don't** reuse the portfolio's teal, Saira Condensed, IBM Plex, notched corners or pulse-grid background.
 - **Don't** bring back the Field book's yellow band, grid paper or system-font-only type.
 - **Don't** add eyebrow or kicker labels above headings, gradient text, or one-sided border stripes on rounded boxes.

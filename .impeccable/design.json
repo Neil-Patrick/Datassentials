@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-03T07:26:06.496Z",
+  "generatedAt": "2026-12-03T09:12:16.732Z",
   "title": "Design System: Datassentials",
   "extensions": {
     "colorMeta": {
@@ -214,21 +214,6 @@
           "#ffe8e8"
         ]
       },
-      "chart-graphite": {
-        "role": "data",
-        "displayName": "Chart Graphite",
-        "canonical": "oklch(36.5% 0.014 297.1)",
-        "tonalRamp": [
-          "#0b0b0c",
-          "#252429",
-          "#424148",
-          "#626068",
-          "#83818a",
-          "#a6a4ac",
-          "#c9c8ce",
-          "#eeeef0"
-        ]
-      },
       "chart-blue": {
         "role": "data",
         "displayName": "Chart Blue",
@@ -424,11 +409,6 @@
         "name": "glow",
         "value": "0 8px 24px rgb(176 18 127 / 0.22)",
         "purpose": "The primary button and the drop zone while dragging."
-      },
-      {
-        "name": "live",
-        "value": "0 0 10px var(--color-pass)",
-        "purpose": "The privacy badge's live dot."
       }
     ],
     "motion": [
@@ -460,12 +440,17 @@
       {
         "name": "state",
         "value": "150-200ms ease-settle",
-        "purpose": "Button lift and press, field and toggle changes, chart highlights."
+        "purpose": "Button lift and press, field and toggle changes, chart highlights, and decorative hover effects (card lifts, row tints, growing underlines)."
       },
       {
         "name": "reduced-motion",
         "value": "durations 0.01ms, delays 0s, one iteration",
-        "purpose": "Everything shows its resting state at once; the scroll reveal is off."
+        "purpose": "Everything shows its resting state at once; the scroll reveal and hover movement are off, and page jumps are instant."
+      },
+      {
+        "name": "page-jump",
+        "value": "600-1400ms by distance, ease-in-out cubic (requestAnimationFrame)",
+        "purpose": "The page's own scroll jumps: Back to top, the hero buttons, a new report, a new chart. Wheel, touch or a key cancels it."
       }
     ],
     "breakpoints": [
@@ -548,19 +533,28 @@
       "css": ".ds-miss{display:grid;gap:6px;width:96px;font:400 1rem Manrope, system-ui, sans-serif;color:var(--color-ink,#0b0b0d)}.ds-miss-track{display:block;height:8px;border-radius:0 2px 2px 0;background:var(--color-line,#e5e4e8)}.ds-miss-fill{display:block;height:100%;min-width:4px;border-radius:0 2px 2px 0;background:repeating-linear-gradient(135deg,var(--color-fail,#be123c) 0 2px,transparent 2px 4px)}"
     },
     {
-      "name": "Privacy Badge",
-      "kind": "nav",
-      "description": "Under the hero buttons: the privacy promise with a live green dot.",
-      "html": "<p class=\"ds-badge\"><span class=\"ds-dot\" aria-hidden=\"true\"></span>Runs in your browser · nothing uploaded</p>",
-      "css": ".ds-badge{display:inline-flex;align-items:center;gap:8px;margin:0;padding:4px 12px;border:1px solid var(--color-line-strong,#8c8a90);border-radius:9999px;color:var(--color-muted,#55525a);font:400 .875rem Manrope, system-ui, sans-serif}.ds-dot{width:8px;height:8px;border-radius:9999px;background:var(--color-pass,#15803d);box-shadow:0 0 10px var(--color-pass,#15803d)}"
+      "name": "Privacy Facts",
+      "kind": "list",
+      "refersTo": "privacy-facts",
+      "description": "Under the hero buttons: three short privacy facts in one row, each with a line icon, split by hairlines; wraps on phones.",
+      "html": "<ul class=\"ds-facts\"><li><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M3 5h18v14H3zM3 9h18\"/></svg>In your browser</li><li><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M12 15V5m0 0L8 9m4-4 4 4M5 19h14M4 4l16 16\"/></svg>No uploads</li><li><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M12 3c4.4 0 8 1.3 8 3s-3.6 3-8 3-8-1.3-8-3 3.6-3 8-3ZM4 6v12c0 1.7 3.6 3 8 3s8-1.3 8-3V6M4 4l16 16\"/></svg>Nothing saved</li></ul>",
+      "css": ".ds-facts{display:flex;flex-wrap:wrap;justify-content:center;margin:0;padding:0;list-style:none;color:var(--color-muted,#55525a);font:400 .875rem Manrope, system-ui, sans-serif}.ds-facts li{display:inline-flex;align-items:center;gap:8px;padding:0 16px;border-left:1px solid var(--color-line,#e5e4e8)}.ds-facts li:first-child{border-left:0}.ds-facts svg{width:16px;height:16px;fill:none;stroke:var(--color-ink,#0b0b0d);stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}"
     },
     {
       "name": "Chart Card",
       "kind": "card",
       "refersTo": "chart-card",
-      "description": "A chart inside the Visualize panel: a borderless inset tint, caption, table toggle, graphite bars with printed values, and notes.",
+      "description": "A chart inside the Visualize panel: a borderless inset tint, caption, table toggle, chart-blue bars with printed values, and notes. Lifts 2px with the panel shadow on hover.",
       "html": "<figure class=\"ds-chart\"><div class=\"ds-chart-top\"><figcaption>Average monthly_charges by contract</figcaption><button class=\"ds-chart-btn\">Show as table</button></div><ul class=\"ds-bars\" aria-hidden=\"true\"><li><span>Month-to-month</span><i style=\"width:95%\"></i><b>66.78</b></li><li><span>One year</span><i style=\"width:100%\"></i><b>70.29</b></li><li><span>Two year</span><i style=\"width:97%\"></i><b>68.35</b></li></ul><figcaption class=\"ds-chart-note\">Based on 1,894 rows.</figcaption></figure>",
-      "css": ".ds-chart{margin:0;display:flex;flex-direction:column;gap:12px;padding:20px;border-radius:16px;background:var(--color-surface-a,#fafafa);color:var(--color-ink,#0b0b0d);font:400 1rem/1.5 Manrope, system-ui, sans-serif}.ds-chart-top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-start;gap:8px 16px}.ds-chart-top figcaption{padding-top:8px;font-weight:600}.ds-chart-btn{min-height:44px;padding:8px 16px;border:1px solid var(--color-line-strong,#8c8a90);border-radius:10px;background:var(--color-surface-b,#f4f4f5);color:var(--color-ink,#0b0b0d);font:600 .875rem Manrope, system-ui, sans-serif;cursor:pointer}.ds-bars{margin:0;padding:0;list-style:none;display:grid;gap:4px}.ds-bars li{display:grid;grid-template-columns:minmax(6rem,10rem) 1fr auto;align-items:center;gap:12px;font-size:.875rem;padding:6px 4px}.ds-bars i{display:block;height:20px;border-radius:0 4px 4px 0;background:var(--color-data,#3f3d45)}.ds-bars b{font-weight:600}.ds-chart-note{font-size:.875rem;color:var(--color-muted,#55525a)}"
+      "css": ".ds-chart{margin:0;display:flex;flex-direction:column;gap:12px;padding:20px;border-radius:16px;background:var(--color-surface-a,#fafafa);color:var(--color-ink,#0b0b0d);font:400 1rem/1.5 Manrope, system-ui, sans-serif}.ds-chart-top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-start;gap:8px 16px}.ds-chart-top figcaption{padding-top:8px;font-weight:600}.ds-chart-btn{min-height:44px;padding:8px 16px;border:1px solid var(--color-line-strong,#8c8a90);border-radius:10px;background:var(--color-surface-b,#f4f4f5);color:var(--color-ink,#0b0b0d);font:600 .875rem Manrope, system-ui, sans-serif;cursor:pointer}.ds-bars{margin:0;padding:0;list-style:none;display:grid;gap:4px}.ds-bars li{display:grid;grid-template-columns:minmax(6rem,10rem) 1fr auto;align-items:center;gap:12px;font-size:.875rem;padding:6px 4px}.ds-bars i{display:block;height:20px;border-radius:0 4px 4px 0;background:var(--color-data-1,#257de0)}.ds-bars b{font-weight:600}.ds-chart-note{font-size:.875rem;color:var(--color-muted,#55525a)}"
+    },
+    {
+      "name": "Back to Top",
+      "kind": "button",
+      "refersTo": "back-to-top",
+      "description": "Fixed bottom right once the visitor is past halfway down: a 48px raised button with an up arrow that glides to the top and moves focus to the headline.",
+      "html": "<button class=\"ds-up\" aria-label=\"Back to top\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M12 19V5m0 0-6 6m6-6 6 6\"/></svg></button>",
+      "css": ".ds-up{display:inline-flex;align-items:center;justify-content:center;width:48px;height:48px;border:1px solid var(--color-line-strong,#8c8a90);border-radius:10px;background:var(--color-surface-b,#f4f4f5);color:var(--color-ink,#0b0b0d);box-shadow:0 1px 2px rgb(11 11 13/.05),0 12px 30px -16px rgb(11 11 13/.15);cursor:pointer;transition:translate .2s cubic-bezier(.2,.8,.2,1),border-color .2s}.ds-up:hover{translate:0 -2px;border-color:var(--color-accent,#b0127f)}.ds-up svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}"
     }
   ],
   "narrative": {
@@ -572,8 +566,8 @@
       "Hatching means \"off target\": warn single, fail crossed, missing values hatched bars.",
       "Barlow Condensed caps for headings, the verdict and numbers; Manrope for reading; JetBrains Mono only for values from the file.",
       "Status is never colour alone: always an icon and a word, and hatching where there is a mark.",
-      "Charts are graphite by default; colour appears only to tell parts of a whole apart.",
-      "Motion is soft and settles: a breathing glow, panels rising in, steps revealed on scroll, meters filling; all still under reduced motion."
+      "Single-series charts are chart blue; more hues appear only to tell parts of a whole apart.",
+      "Motion is soft and settles: a breathing glow, panels rising in, steps revealed on scroll, meters filling, small hover lifts, eased page jumps; all still under reduced motion."
     ],
     "rules": [
       {
@@ -587,8 +581,8 @@
         "section": "colors"
       },
       {
-        "name": "The Graphite First Rule",
-        "body": "A chart with one series is graphite. Chart hues are assigned in fixed order to parts of a whole, never cycled, never generated past four, and never used for text: labels, values and legends stay in the text inks beside a coloured swatch.",
+        "name": "The One Blue Series Rule",
+        "body": "A chart with one series is Chart Blue, the first hue of the parts order, so it never competes with magenta or the status inks. Chart hues are assigned in fixed order to parts of a whole, never cycled, never generated past four, and never used for text: labels, values and legends stay in the text inks beside a coloured swatch.",
         "section": "colors"
       },
       {
@@ -617,7 +611,7 @@
       "hatch every off-target mark: warn single, fail crossed, missing values at 135°.",
       "pair every status with an icon and a word; a bar or meter always sits beside its number in text.",
       "keep one Filter Magenta button on screen at a time.",
-      "draw single-series charts in graphite, and give every chart a table view and notes on what it leaves out.",
+      "draw single-series charts in Chart Blue, and give every chart a table view and notes on what it leaves out.",
       "check new colour pairs by calculation: 4.5:1 for text, 3:1 for control outlines; run new chart colours through the validator.",
       "end every animation on the resting look and let reduced motion show it at once."
     ],
@@ -626,7 +620,8 @@
       "use status colours in charts, or chart hues for text.",
       "use JetBrains Mono outside dataset values.",
       "put a bordered card inside a panel.",
-      "bring back a dark theme, the sticky report, or the hero example card without discussing it.",
+      "bring back a dark theme, the sticky report, the hero example card, or the pill privacy badge without discussing it.",
+      "scroll-jack the wheel or touch, or make hover the only way to reach anything.",
       "reuse the portfolio's teal, Saira Condensed, IBM Plex, notched corners or pulse-grid background.",
       "bring back the Field book's yellow band, grid paper or system-font-only type.",
       "add eyebrow or kicker labels above headings, gradient text, or one-sided border stripes on rounded boxes."

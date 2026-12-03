@@ -7,14 +7,14 @@ Check a dataset in your browser. Datassentials profiles a file and tells you whe
 ## What it does
 
 1. **Load a file**: drop it, choose it, or try one of three sample datasets.
-2. **Say what you need** in the requirements popup (every field is optional):
+2. **Say what you need** in the Set requirements section, which opens the requirements popup. Every field is optional, and the step can be skipped:
    - a minimum number of rows
    - required columns
    - expected column types
    - the most missing values allowed, overall and per column
    - the biggest class imbalance you'll accept for a target column
    - whether duplicate rows are allowed
-3. **Get a fit report**: the verdict is *Fits*, *Fits with warnings*, or *Does not fit*.
+3. **Get a fit report** after a fit check (the report and export appear only then): the verdict is *Fits*, *Fits with warnings*, or *Does not fit*.
    - Each check shows what you asked for, what the file contains, and the result.
    - Status is always shown with an icon and a word, never by color alone.
 4. **Read the dataset profile**: row, column, duplicate and missing-cell counts. Each column gets:
@@ -22,13 +22,13 @@ Check a dataset in your browser. Datassentials profiles a file and tells you whe
    - numeric statistics or a date range
    - its most common values
    - example values, plus examples of values that don't match the type
-5. **Download the report** as Markdown or JSON.
+5. **Download the report** as Markdown or JSON, once a fit check has run.
 6. **Visualize the data**:
    - suggested charts, one per suitable column: a histogram for numbers, a part-to-whole bar or a bar chart for categories, a line over time for dates
    - a builder for more: bar, part-to-whole bar, pie, histogram, line over time (count, total or average), scatter, and pivot table
    - every chart has a table view and notes on the rows it leaves out
 
-A short FAQ at the bottom of the page answers common questions with the app's real limits.
+A short FAQ at the bottom of the page answers common questions with the app's real limits. The footer has the author's contact links, and a Back to top button appears once you're halfway down the page.
 
 ## Privacy model
 
@@ -141,7 +141,7 @@ scripts/        sample generator
 - **Parsing runs in a Web Worker.** It keeps the page responsive on large files and shows progress. Each file gets a fresh worker. After the profile is shown the worker stays alive, holding the parsed table for charts; it is terminated on Clear or when a new file is loaded. That's how cancelling and freeing memory work. If the worker runs out of memory after the profile is shown, the profile stays and only the charts stop, with a message.
 - **The engine is pure functions.** Rows go in and a profile and report come out, deterministic and independent of the UI. That makes every metric unit-testable in Node.
 - **The fit check runs on the profile, not on the raw rows.** Requirements are evaluated on the page from the profile alone; only the worker holds rows, for charts.
-- **Charts are custom SVG and HTML in TypeScript, with no chart library.** The charts only need counts, bins and averages, which the existing engine computes. Python (pandas, matplotlib) would need either a server, which breaks the privacy model, or Pyodide, a download of tens of megabytes that renders charts as images, which are hard to make accessible. The colours follow a validated colour-blind-safe set: graphite for single series, four hues for parts of a whole.
+- **Charts are custom SVG and HTML in TypeScript, with no chart library.** The charts only need counts, bins and averages, which the existing engine computes. Python (pandas, matplotlib) would need either a server, which breaks the privacy model, or Pyodide, a download of tens of megabytes that renders charts as images, which are hard to make accessible. The colours follow a validated colour-blind-safe set: chart blue for single series, four hues for parts of a whole.
 - **Exact over fast:**
   - Every count covers the whole file.
   - Duplicate detection uses a hash per row, then confirms matches with an exact comparison.
@@ -154,4 +154,4 @@ scripts/        sample generator
   - 44px targets and WCAG AA contrast
   - every chart has a table view, keyboard reading of each value, and a text summary of what it leaves out
   - reduced motion respected
-- **Design:** "The Exposure Record", light only. Your requirements are always in magenta and what the file contains stays neutral; hatching marks every place the data misses the target, so the verdict reads at a glance even without colour. Fonts (Barlow Condensed, Manrope, JetBrains Mono) are self-hosted, and all motion is CSS that stops under reduced motion. The full system is in [DESIGN.md](DESIGN.md).
+- **Design:** "The Exposure Record", light only. Your requirements are always in magenta and what the file contains stays neutral; hatching marks every place the data misses the target, so the verdict reads at a glance even without colour. Fonts (Barlow Condensed, Manrope, JetBrains Mono) are self-hosted, and motion stops under reduced motion. Motion is CSS, except the page's own scroll jumps (Back to top, the hero buttons, a new report or chart), which glide over 600–1400ms by distance and are cancelled by any wheel, touch or key input; normal scrolling is never altered. The full system is in [DESIGN.md](DESIGN.md).
