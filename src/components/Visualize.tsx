@@ -17,7 +17,9 @@ import { suggestCharts, type Aggregate, type ChartForm, type ChartQuery, type Ch
 import type { DatasetProfile } from "@/lib/types";
 import { ChartView, chartTitle } from "./charts/ChartView";
 import { scrollBehavior } from "./ToolActions";
-import { buttonSecondary, field, hint, ruling, sheetHeading } from "./ui";
+import { ChartTypeSelect } from "./ChartTypeSelect";
+import { Select } from "./Select";
+import { buttonSecondary, hint, ruling, sheetHeading } from "./ui";
 
 const v = copy.visualize;
 
@@ -267,23 +269,16 @@ function Builder({ profile, query, onAdd, addRef }: BuilderProps) {
       </h3>
       <form onSubmit={submit} noValidate className="flex flex-col gap-4">
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          <Field id={`${id}-type`} label={f.type}>
-            <select
-              id={`${id}-type`}
-              className={field}
-              value={d.type}
-              onChange={(e) => set({ type: e.target.value as BuilderDraft["type"] })}
-            >
-              {BUILDER_TYPES.map((type) => {
-                const need = missingNeed(type, cols);
-                return (
-                  <option key={type} value={type} disabled={need !== null}>
-                    {need === null ? v.types[type] : v.typeUnavailable(v.types[type], v.needs[need])}
-                  </option>
-                );
-              })}
-            </select>
-          </Field>
+          <ChartTypeSelect
+            id={`${id}-type`}
+            label={f.type}
+            value={d.type}
+            onChange={(type) => set({ type })}
+            options={BUILDER_TYPES.map((type) => {
+              const need = missingNeed(type, cols);
+              return { value: type, label: v.types[type], reason: need === null ? null : v.needs[need] };
+            })}
+          />
 
           {options.first.length > 0 && (
             <ColumnSelect id={`${id}-first`} label={firstLabel} value={d.first} options={options.first} onChange={(first) => set({ first })} />
@@ -302,9 +297,8 @@ function Builder({ profile, query, onAdd, addRef }: BuilderProps) {
 
           {d.type === "line" && (
             <Field id={`${id}-unit`} label={f.unit}>
-              <select
+              <Select
                 id={`${id}-unit`}
-                className={field}
                 value={d.unit}
                 onChange={(e) => set({ unit: e.target.value as TimeUnit | "auto" })}
               >
@@ -313,15 +307,14 @@ function Builder({ profile, query, onAdd, addRef }: BuilderProps) {
                     {v.units[u]}
                   </option>
                 ))}
-              </select>
+              </Select>
             </Field>
           )}
 
           {aggregates && (
             <Field id={`${id}-show`} label={f.show}>
-              <select
+              <Select
                 id={`${id}-show`}
-                className={field}
                 value={d.aggregate}
                 onChange={(e) => set({ aggregate: e.target.value as Aggregate })}
               >
@@ -330,7 +323,7 @@ function Builder({ profile, query, onAdd, addRef }: BuilderProps) {
                     {v.shows[a]}
                   </option>
                 ))}
-              </select>
+              </Select>
             </Field>
           )}
           {aggregates && d.aggregate !== "count" && (
@@ -382,9 +375,8 @@ function ColumnSelect({
 }) {
   return (
     <Field id={id} label={label}>
-      <select
+      <Select
         id={id}
-        className={field}
         value={value}
         onChange={(e) => onChange(e.target.value)}
         aria-invalid={invalid || undefined}
@@ -395,7 +387,7 @@ function ColumnSelect({
             {name}
           </option>
         ))}
-      </select>
+      </Select>
     </Field>
   );
 }

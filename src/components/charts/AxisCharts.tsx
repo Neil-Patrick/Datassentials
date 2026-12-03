@@ -6,7 +6,7 @@ import { columnPath, estimateTextWidth, formatTick, linear, nearestIndex, niceTi
 
 /*
  * Charts on x/y axes, drawn in SVG at the frame's measured width:
- * histogram, line and scatter. One series each, in graphite. Gridlines are
+ * histogram, line and scatter. One series each, in chart blue. Gridlines are
  * hairlines in the line colour; axis text is muted; nothing uses the data
  * colour for text. The plot is focusable: arrow keys step through the
  * marks (see useMarkCursor) and the tooltip follows hover and focus.
@@ -78,7 +78,7 @@ export function Histogram({ width, bins, formatCount, formatRange, label }: Hist
             <g key={i}>
               <path
                 d={columnPath(x0, top, w, y(0) - top)}
-                className={`fill-data transition-opacity duration-150 ${active !== null && active !== i ? "opacity-60" : ""}`}
+                className={`fill-data-1 transition-opacity duration-150 ${active !== null && active !== i ? "opacity-60" : ""}`}
               />
               {/* Hit area: the whole column slot, taller and wider than the mark. */}
               <rect
@@ -187,20 +187,20 @@ export function LineChart({ width, points, formatValue, noValue, label, wash: wa
         {wash && (
           <path
             d={`${segments[0]}L${xs[xs.length - 1].toFixed(1)},${y(0)}L${xs[0].toFixed(1)},${y(0)}Z`}
-            className="fill-data opacity-10"
+            className="fill-data-1 opacity-10"
           />
         )}
         {segments.map((d, i) => (
-          <path key={i} d={d} fill="none" className="stroke-data" strokeWidth={2} strokeLinejoin="round" strokeLinecap="round" />
+          <path key={i} d={d} fill="none" className="stroke-data-1" strokeWidth={2} strokeLinejoin="round" strokeLinecap="round" />
         ))}
         {/* Lone points (a value between two gaps) still show as a dot. */}
         {points.map((p, i) =>
           p.value !== null && (points[i - 1]?.value ?? null) === null && (points[i + 1]?.value ?? null) === null ? (
-            <circle key={i} cx={xs[i]} cy={y(p.value)} r={3} className="fill-data" />
+            <circle key={i} cx={xs[i]} cy={y(p.value)} r={3} className="fill-data-1" />
           ) : null,
         )}
         {lastIndex >= 0 && (
-          <circle cx={xs[lastIndex]} cy={y(points[lastIndex].value!)} r={4} className="fill-data stroke-surface" strokeWidth={2} />
+          <circle cx={xs[lastIndex]} cy={y(points[lastIndex].value!)} r={4} className="fill-data-1 stroke-surface" strokeWidth={2} />
         )}
         <g aria-hidden="true">
           {labelIndexes.map((i, k) => (
@@ -219,7 +219,7 @@ export function LineChart({ width, points, formatValue, noValue, label, wash: wa
           <g aria-hidden="true">
             <line x1={xs[active]} x2={xs[active]} y1={M.top} y2={height - M.bottom} className="stroke-line-strong" strokeWidth={1} />
             {points[active].value !== null && (
-              <circle cx={xs[active]} cy={y(points[active].value!)} r={4} className="fill-data stroke-surface" strokeWidth={2} />
+              <circle cx={xs[active]} cy={y(points[active].value!)} r={4} className="fill-data-1 stroke-surface" strokeWidth={2} />
             )}
           </g>
         )}
@@ -324,12 +324,12 @@ export function ScatterPlot({ width, points, xName, yName, formatValue, label }:
             cx={x(a)}
             cy={y(b)}
             r={4}
-            className={`fill-data ${dense ? "opacity-40" : "stroke-surface"}`}
+            className={`fill-data-1 ${dense ? "opacity-40" : "stroke-surface"}`}
             strokeWidth={dense ? 0 : 2}
           />
         ))}
         {active !== null && (
-          <circle cx={x(points[active][0])} cy={y(points[active][1])} r={6} className="fill-data stroke-surface" strokeWidth={2} />
+          <circle cx={x(points[active][0])} cy={y(points[active][1])} r={6} className="fill-data-1 stroke-surface" strokeWidth={2} />
         )}
       </svg>
       {active !== null && (

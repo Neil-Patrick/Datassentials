@@ -9,6 +9,7 @@ import {
   type FieldKey,
   type RequirementsDraft,
 } from "@/lib/requirements";
+import { Select } from "./Select";
 import { buttonPrimary, buttonSecondary, field, hint, ruling, sheetHeading } from "./ui";
 
 const t = copy.requirements;
@@ -145,13 +146,12 @@ export function RequirementsForm({
                           <label htmlFor={`${id}-et-${i}-type`} className="sr-only">
                             {t.columns.type(i + 1)}
                           </label>
-                          <select
+                          <Select
                             id={`${id}-et-${i}-type`}
                             value={row.type}
                             onChange={(e) => setRow(i, { type: e.target.value as ExpectableType | "" })}
                             aria-invalid={typeError ? true : undefined}
                             aria-describedby={typeError ? `${id}-et-${i}-type-error` : undefined}
-                            className={field}
                           >
                             <option value="">{t.columns.chooseType}</option>
                             {EXPECTABLE_TYPES.map((type) => (
@@ -159,7 +159,7 @@ export function RequirementsForm({
                                 {copy.profile.typeLabels[type]}
                               </option>
                             ))}
-                          </select>
+                          </Select>
                           {typeError && <ErrorText id={`${id}-et-${i}-type-error`} error={typeError} />}
                         </div>
                         <button

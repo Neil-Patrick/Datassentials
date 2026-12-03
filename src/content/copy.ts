@@ -370,7 +370,6 @@ export const copy = {
       twoNumbers: "needs two columns of numbers",
       twoCategories: "needs two columns with categories",
     },
-    typeUnavailable: (type: string, need: string) => `${type} (${need})`,
     shows: { count: "Number of rows", sum: "Total", mean: "Average" },
     units: { auto: "Automatic", day: "Day", month: "Month", year: "Year" },
     fitHint: "Only columns that fit this chart are listed.",

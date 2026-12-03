@@ -5,7 +5,7 @@ import { Tooltip, useMarkCursor } from "./ChartFrame";
 import { donutSlice, estimateTextWidth, share } from "./scale";
 
 /*
- * Charts of categories: horizontal bars (one series, graphite), and two
+ * Charts of categories: horizontal bars (one series, chart blue), and two
  * part-to-whole forms (a tall segmented bar and a donut) in the four chart
  * hues, always in the same order, with "Other" in light gray. Text never
  * takes a data colour: legends and values use the text inks, and a label
@@ -120,7 +120,7 @@ export function BarChart({ items, formatValue, noValue, label }: BarChartProps) 
               <span className="relative col-span-2 col-start-1 row-start-2 h-5 sm:col-span-1 sm:col-start-2 sm:row-start-1">
                 {v !== null && width > 0 && (
                   <span
-                    className={`absolute inset-y-0 ${item.other ? "bg-data-other" : "bg-data"} ${v >= 0 ? "rounded-r" : "rounded-l"}`}
+                    className={`absolute inset-y-0 ${item.other ? "bg-data-other" : "bg-data-1"} ${v >= 0 ? "rounded-r" : "rounded-l"}`}
                     style={{ left: `${left}%`, width: `max(2px, ${width}%)` }}
                   />
                 )}

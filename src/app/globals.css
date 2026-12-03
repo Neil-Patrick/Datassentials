@@ -36,9 +36,9 @@
 
   /*
    * Chart inks (file data, so never magenta or a status colour).
-   * data: graphite for every single-series chart (10:1 on white).
    * data-1..4: parts of a whole, in this order only (blue, orange, violet,
-   * aqua). Checked with the dataviz validator on #ffffff, adjacent pairs
+   * aqua). data-1 (blue) also draws every single-series chart: 4.1:1 on
+   * white, 3.9:1 on the chart cards' inset tint, above the 3:1 for marks. Checked with the dataviz validator on #ffffff, adjacent pairs
    * including the pie's wrap-around: worst colour-blind ΔE 12.6, worst
    * normal ΔE 23.0. Orange and aqua sit under 3:1, so every chart that
    * uses them prints its labels and has a table view.
@@ -46,7 +46,6 @@
    * seq-1..5: one blue ramp (steps 100/250/400/550/700), light to dark, for
    * pivot-table shading; numbers on 1-3 in ink, on 4-5 in white.
    */
-  --color-data: #3f3d45;
   --color-data-1: #257de0;
   --color-data-2: #f47230;
   --color-data-3: #6a4ce2;
