@@ -34,6 +34,11 @@ export interface AnalysisOptions {
   progressIntervalMs?: number;
   /** Clock, injectable for tests. */
   now?: () => number;
+  /**
+   * Receives the parsed table just before the result is emitted, so the
+   * worker can keep it for chart queries. Not called on error.
+   */
+  onTable?: (table: Table) => void;
 }
 
 const DEFAULT_PROGRESS_INTERVAL_MS = 100;
@@ -83,6 +88,7 @@ export async function runAnalysis(
       progress(step === "columns" ? "profiling" : "duplicates", fraction),
     );
 
+    options.onTable?.(parsed.table);
     emit({ type: "result", profile });
   } catch (error) {
     if (error instanceof AnalysisError) {

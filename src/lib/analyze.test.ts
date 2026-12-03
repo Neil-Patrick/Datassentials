@@ -62,6 +62,30 @@ describe("runAnalysis: success", () => {
   });
 });
 
+describe("runAnalysis: onTable", () => {
+  it("hands the parsed table over just before the result, for chart queries", async () => {
+    const order: string[] = [];
+    let rows: unknown[][] = [];
+    await runAnalysis(input("a,b\n1,2\n3,4"), (e) => order.push(e.type), {
+      onTable: (table) => {
+        order.push("table");
+        rows = table.rows;
+      },
+    });
+    expect(order.slice(-2)).toEqual(["table", "result"]);
+    expect(rows).toEqual([
+      ["1", "2"],
+      ["3", "4"],
+    ]);
+  });
+
+  it("is not called when the analysis fails", async () => {
+    const onTable = vi.fn();
+    await runAnalysis(input("", "csv"), () => {}, { onTable });
+    expect(onTable).not.toHaveBeenCalled();
+  });
+});
+
 describe("runAnalysis: errors", () => {
   it("rejects a file over the size limit without reading it", async () => {
     const readText = vi.fn(async () => "a\n1");
@@ -117,7 +141,11 @@ describe("createProgressThrottle", () => {
   function setup(intervalMs = 100) {
     let time = 0;
     const events: AnalysisEvent[] = [];
-    const progress = createProgressThrottle((e) => events.push(e), intervalMs, () => time);
+    const progress = createProgressThrottle(
+      (e) => events.push(e),
+      intervalMs,
+      () => time,
+    );
     const fractions = () => events.map((e) => (e.type === "progress" ? `${e.phase}:${e.fraction}` : ""));
     return { progress, fractions, advance: (ms: number) => (time += ms) };
   }
