@@ -1,5 +1,6 @@
 import { useId, type Ref } from "react";
 import { copy } from "@/content/copy";
+import { Chevron } from "./Chevron";
 import { SAMPLES, type Sample } from "@/content/samples";
 import { buttonSecondary, hint } from "./ui";
 
@@ -48,19 +49,7 @@ export function SamplePicker({ onPick, disabled, collapsed, ref }: SamplePickerP
       <details ref={ref as Ref<HTMLDetailsElement>} className="group">
         {/* Our own chevron replaces the browser marker: points right when closed, down when open. */}
         <summary className="inline-flex min-h-11 cursor-pointer list-none items-center gap-2 font-semibold transition-colors duration-200 hover:text-spec [&::-webkit-details-marker]:hidden">
-          <svg
-            viewBox="0 0 24 24"
-            className="size-5 shrink-0 text-spec transition-[rotate] duration-200 ease-settle group-open:rotate-90"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth={2.4}
-            strokeLinecap="round"
-            strokeLinejoin="round"
-            aria-hidden="true"
-            focusable="false"
-          >
-            <path d="m9 6 6 6-6 6" />
-          </svg>
+          <Chevron />
           {copy.samples.collapsed}
         </summary>
         {list}

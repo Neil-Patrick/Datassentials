@@ -1,0 +1,26 @@
+import { copy } from "@/content/copy";
+import { Chevron } from "./Chevron";
+
+const t = copy.faq;
+
+/** Questions and answers under the tool. Native <details>: keyboard-ready, no script. */
+export function Faq() {
+  return (
+    <section aria-labelledby="faq" className="mx-auto w-full max-w-3xl pt-16">
+      <h2 id="faq" className="mb-6 text-center font-display text-display font-bold tracking-display uppercase">
+        {t.heading}
+      </h2>
+      <div className="rounded-card border border-line bg-surface shadow-panel">
+        {t.items.map((item) => (
+          <details key={item.question} className="group border-b border-line last:border-b-0">
+            <summary className="flex min-h-11 cursor-pointer list-none items-center gap-3 px-4 py-3 font-semibold transition-colors duration-200 hover:text-spec sm:px-6 [&::-webkit-details-marker]:hidden">
+              <Chevron />
+              {item.question}
+            </summary>
+            <p className="max-w-prose px-4 pb-5 pl-12 text-muted sm:px-6 sm:pl-14">{item.answer}</p>
+          </details>
+        ))}
+      </div>
+    </section>
+  );
+}

@@ -1,6 +1,7 @@
 import type { AnalysisPhase } from "@/lib/analyze";
 import { formatCount } from "@/lib/format";
-import { MAX_FILE_BYTES } from "@/lib/limits";
+import { CATEGORICAL_MAX_DISTINCT, MAX_FILE_BYTES, TYPE_THRESHOLD } from "@/lib/limits";
+import { MISSING_TOKENS } from "@/lib/missing";
 import type { CheckStatus, ColumnType, SourceFormat, ValueKind, Verdict } from "@/lib/types";
 
 /** UI strings. Keep user-facing text here, not in components. */
@@ -13,6 +14,48 @@ export const copy = {
     wordmark: { before: "Data", mark: "ss", after: "entials" },
     badge: "Runs in your browser · nothing uploaded",
     privacy: "Your file stays on this device. Nothing is uploaded or saved.",
+    source: { label: "Source on GitHub", href: "https://github.com/Neil-Patrick/Datassentials" },
+  },
+  /**
+   * FAQ. Every answer describes current behaviour; the numbers and the
+   * missing-value list come from the engine's own constants.
+   */
+  faq: {
+    heading: "Frequently asked questions",
+    items: [
+      {
+        question: "Is my file uploaded anywhere?",
+        answer:
+          "No. Your browser reads and analyzes the file on this page. Its contents are never sent to a server, and the site runs no analytics or third-party scripts.",
+      },
+      {
+        question: "Is anything saved?",
+        answer:
+          "No. Nothing goes into cookies, local storage or the address bar. Press Clear or close the tab and the data is gone.",
+      },
+      {
+        question: "Which files can I check?",
+        answer: `CSV, TSV and JSON, up to ${maxMb} MB. JSON should be a list of objects, one per row. Excel files aren't supported yet.`,
+      },
+      {
+        question: "What counts as a missing value?",
+        answer: `An empty cell, a cell with only spaces, or exactly one of: ${MISSING_TOKENS.join(", ")}. Values like 0, -, None or ? count as real values.`,
+      },
+      {
+        question: "How are column types decided?",
+        answer: `A column gets a type (integer, decimal, boolean or date) when at least ${Math.round(TYPE_THRESHOLD * 100)}% of its non-missing values match it. Text with at most ${CATEGORICAL_MAX_DISTINCT} distinct values, and no more than half of them distinct, is categorical; other text is text. Anything else is mixed.`,
+      },
+      {
+        question: "What do the three verdicts mean?",
+        answer:
+          "Each requirement you set becomes a check that passes, warns or fails. Any failure means Does not fit. No failures but a warning, such as a column that only matches when you ignore upper and lower case, means Fits with warnings. All passing means Fits.",
+      },
+      {
+        question: "Can I keep the results?",
+        answer:
+          "Yes. Download them as Markdown or JSON. Both include the dataset profile, and the fit report if you ran a check.",
+      },
+    ],
   },
   hero: {
     /** The headline splits around the one magenta word. */
