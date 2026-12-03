@@ -54,23 +54,38 @@ function UploadIcon() {
   );
 }
 
-/** "How it works": three numbered steps leading into the tool. */
+/**
+ * "How it works": three numbered steps down a vertical line. Each step rises
+ * in as it scrolls into view (the `reveal` utility in globals.css); without
+ * support for scroll-driven animation, or with reduced motion, they simply show.
+ */
 export function HowItWorks() {
   return (
-    <section aria-labelledby="how-it-works" className="pb-10">
-      <h2 id="how-it-works" className="sr-only">
+    <section aria-labelledby="how-it-works" className="mx-auto w-full max-w-2xl pb-14">
+      <h2
+        id="how-it-works"
+        className="mb-8 text-center font-display text-display font-bold tracking-display uppercase"
+      >
         {t.stepsHeading}
       </h2>
-      <ol className="grid gap-4 md:grid-cols-3">
+      <ol>
         {t.steps.map((step, i) => (
-          <li key={step.title} className="rounded-card border border-line bg-surface-a p-5">
-            <span aria-hidden="true" className="font-display text-lg font-bold tracking-rule text-muted">
+          <li
+            key={step.title}
+            className="reveal relative grid grid-cols-[auto_minmax(0,1fr)] gap-x-5 pb-10 last:pb-0 before:absolute before:top-12 before:bottom-1 before:left-5.25 before:w-0.5 before:rounded-full before:bg-line last:before:hidden"
+          >
+            <span
+              aria-hidden="true"
+              className="grid size-11 place-items-center rounded-full border-2 border-accent bg-surface font-display text-lg font-bold text-spec shadow-panel"
+            >
               {String(i + 1).padStart(2, "0")}
             </span>
-            <h3 className="mt-1 font-display text-2xl leading-tight font-bold tracking-display uppercase">
-              {step.title}
-            </h3>
-            <p className="mt-1 text-muted">{step.body}</p>
+            <div className="min-w-0 rounded-card border border-line bg-surface p-5 shadow-panel">
+              <h3 className="font-display text-2xl leading-tight font-bold tracking-display uppercase">
+                {step.title}
+              </h3>
+              <p className="mt-1 text-muted">{step.body}</p>
+            </div>
           </li>
         ))}
       </ol>

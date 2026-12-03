@@ -35,6 +35,28 @@ test("the page is light only, even when the system prefers dark", async ({ page 
   expect(bg).toBe("rgb(250, 250, 250)");
 });
 
+test("how it works: the steps stack vertically and rise in on scroll only when motion is allowed", async ({ page }) => {
+  const steps = page.getByRole("region", { name: "How it works" }).getByRole("listitem");
+  await expect(steps).toHaveCount(3);
+  const boxes = await steps.evaluateAll((els) => els.map((el) => el.getBoundingClientRect()));
+  for (let i = 1; i < boxes.length; i++) {
+    expect(boxes[i].top).toBeGreaterThanOrEqual(boxes[i - 1].bottom - 1);
+    expect(Math.abs(boxes[i].left - boxes[0].left)).toBeLessThan(1);
+  }
+
+  await page.emulateMedia({ reducedMotion: "no-preference" });
+  const moving = await steps.first().evaluate((el) => {
+    const s = getComputedStyle(el);
+    return { name: s.animationName, timeline: s.getPropertyValue("animation-timeline") };
+  });
+  expect(moving).toEqual({ name: "rise", timeline: "view()" });
+
+  // Reduced motion: no animation at all, so the steps sit in their resting place.
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await expect(steps.first()).toHaveCSS("animation-name", "none");
+  await expect(steps.first()).toHaveCSS("opacity", "1");
+});
+
 test("Load a dataset opens the tool's file picker and analyzes the file", async ({ page }) => {
   const chooser = page.waitForEvent("filechooser");
   await page.getByRole("button", { name: "Load a dataset" }).click();

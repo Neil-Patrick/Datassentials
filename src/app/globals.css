@@ -154,6 +154,22 @@
   background-image: radial-gradient(50rem 28rem at 50% -4rem, var(--color-glow), transparent 60%);
 }
 
+/*
+ * Scroll reveal: the element rises in as it enters the viewport, driven by
+ * scroll position rather than time (no JavaScript). Only applied where the
+ * browser supports view timelines and the user allows motion; everywhere
+ * else the element is simply visible.
+ */
+@utility reveal {
+  @media (prefers-reduced-motion: no-preference) {
+    @supports (animation-timeline: view()) {
+      animation: rise linear both;
+      animation-timeline: view();
+      animation-range: entry 10% cover 30%;
+    }
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
