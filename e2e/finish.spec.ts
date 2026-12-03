@@ -1,5 +1,6 @@
 import path from "node:path";
 import { expect, test, type Page } from "@playwright/test";
+import { expectLoaded, openRequirements } from "./helpers";
 
 /** Fixes from the impeccable finish review, kept from regressing. */
 
@@ -8,7 +9,7 @@ const SMALL_CSV = path.join(__dirname, "fixtures", "small.csv");
 async function load(page: Page) {
   await page.goto("/");
   await page.locator('input[type="file"]').setInputFiles(SMALL_CSV);
-  await expect(page.getByRole("button", { name: "Check fit" })).toBeVisible();
+  await expectLoaded(page);
 }
 
 test("samples fold away after a load, and still work from the toggle", async ({ page }) => {
@@ -16,7 +17,7 @@ test("samples fold away after a load, and still work from the toggle", async ({ 
   await expect(page.getByRole("button", { name: "Customer churn (CSV)" })).toBeVisible();
 
   await page.locator('input[type="file"]').setInputFiles(SMALL_CSV);
-  await expect(page.getByRole("button", { name: "Check fit" })).toBeVisible();
+  await expectLoaded(page);
   await expect(page.getByRole("button", { name: "Customer churn (CSV)" })).toBeHidden();
 
   await page.getByText("Try a sample instead").click();
@@ -24,19 +25,19 @@ test("samples fold away after a load, and still work from the toggle", async ({ 
   await expect(page.getByRole("status").first()).toContainText("Analyzed customer_churn.csv");
 });
 
-test("on desktop the requirements start in the first viewport after a load", async ({ page, isMobile }) => {
+test("on desktop Set requirements is in the first viewport after a load", async ({ page, isMobile }) => {
   test.skip(isMobile, "desktop layout");
   await page.setViewportSize({ width: 1440, height: 900 });
   await load(page);
   // The hero sits above the tool; "Load a dataset" scrolls the tool to the top.
   await page.locator("#load").evaluate((el) => el.scrollIntoView({ block: "start" }));
-  const heading = page.getByRole("heading", { name: "What do you need from this dataset?" });
-  const box = await heading.boundingBox();
+  const box = await page.getByRole("button", { name: "Set requirements" }).boundingBox();
   expect(box!.y + box!.height).toBeLessThan(900);
 });
 
 test("the user's own column name in a check is written in the spec colour", async ({ page }) => {
   await load(page);
+  await openRequirements(page);
   await page.getByLabel("Required columns").fill("City");
   await page.getByRole("button", { name: "Check fit" }).click();
   const report = page.getByRole("region", { name: "Fit report" });
@@ -69,7 +70,8 @@ test("the folded sample toggle shows whether it is open", async ({ page }) => {
 
 test("form groups have headings, but a single field has none", async ({ page }) => {
   await load(page);
-  const form = page.locator("form");
+  await openRequirements(page);
+  const form = page.getByRole("dialog").locator("form:not([method])");
   await expect(form.locator("legend", { hasText: "Missing values" })).toBeVisible();
   await expect(form.locator("legend", { hasText: /^Size$/ })).toHaveCount(0);
   await expect(page.getByLabel("Minimum number of rows")).toBeVisible();
@@ -91,7 +93,7 @@ test("the column table says it scrolls only when it does", async ({ page }) => {
 test("after a load, a placeholder says where the report will appear", async ({ page }) => {
   await page.goto("/");
   const placeholder = page.getByText(
-    "Say what you need from this dataset and press Check fit. Your verdict and every check will appear here.",
+    "Press Set requirements to say what you need. Your verdict and every check will appear here.",
   );
   // Nothing to check before a file is in, so no placeholder yet.
   await expect(placeholder).toHaveCount(0);
@@ -99,6 +101,7 @@ test("after a load, a placeholder says where the report will appear", async ({ p
   await expect(placeholder).toBeVisible();
   // Not a "Fit report" region until there is a real report.
   await expect(page.getByRole("region", { name: "Fit report" })).toHaveCount(0);
+  await openRequirements(page);
   await page.getByLabel("Minimum number of rows").fill("1");
   await page.getByRole("button", { name: "Check fit" }).click();
   await expect(page.getByRole("region", { name: "Fit report" })).toBeVisible();
@@ -108,6 +111,7 @@ test("after a load, a placeholder says where the report will appear", async ({ p
 test("the report sits above the dataset summary, in one column, and nothing sticks", async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 900 });
   await load(page);
+  await openRequirements(page);
   await page.getByLabel("Minimum number of rows").fill("10");
   await page.getByRole("button", { name: "Check fit" }).click();
   const report = page.getByRole("region", { name: "Fit report" });

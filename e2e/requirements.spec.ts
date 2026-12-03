@@ -1,21 +1,59 @@
 import path from "node:path";
 import { expect, test, type Page } from "@playwright/test";
+import { expectLoaded, openRequirements } from "./helpers";
 
 const SMALL_CSV = path.join(__dirname, "fixtures", "small.csv");
 
 async function loadSmall(page: Page) {
   await page.goto("/");
   await page.locator('input[type="file"]').setInputFiles(SMALL_CSV);
-  await expect(page.getByRole("heading", { name: "What do you need from this dataset?" })).toBeVisible();
+  await expectLoaded(page);
+  await openRequirements(page);
 }
 
 const checkFit = (page: Page) => page.getByRole("button", { name: "Check fit" }).click();
 
-test("shows the form only after a dataset is loaded", async ({ page }) => {
+test("shows the Set requirements button only after a dataset is loaded", async ({ page }) => {
   await page.goto("/");
-  await expect(page.getByRole("button", { name: "Check fit" })).toHaveCount(0);
+  await expect(page.getByRole("button", { name: "Set requirements" })).toHaveCount(0);
   await page.locator('input[type="file"]').setInputFiles(SMALL_CSV);
-  await expect(page.getByRole("button", { name: "Check fit" })).toBeVisible();
+  await expect(page.getByRole("button", { name: "Set requirements" })).toBeVisible();
+  // The form itself waits in the closed popup.
+  await expect(page.getByRole("button", { name: "Check fit" })).toBeHidden();
+});
+
+test("the popup is a modal dialog: opens on the first field, Esc closes it and keeps the entries", async ({ page }) => {
+  await page.goto("/");
+  await page.locator('input[type="file"]').setInputFiles(SMALL_CSV);
+  const open = page.getByRole("button", { name: "Set requirements" });
+  await open.click();
+  const dialog = page.getByRole("dialog", { name: "What do you need from this dataset?" });
+  await expect(dialog).toBeVisible();
+  const minRows = dialog.getByLabel("Minimum number of rows");
+  await expect(minRows).toBeFocused();
+  await minRows.fill("7");
+
+  await page.keyboard.press("Escape");
+  await expect(dialog).toBeHidden();
+  await expect(open).toBeFocused();
+  await open.click();
+  await expect(minRows).toHaveValue("7");
+
+  // The Close button closes it too.
+  await dialog.getByRole("button", { name: "Close" }).click();
+  await expect(dialog).toBeHidden();
+});
+
+test("a valid check closes the popup, announces the verdict and moves focus to the report", async ({ page }) => {
+  await loadSmall(page);
+  await page.getByLabel("Minimum number of rows").fill("3");
+  await checkFit(page);
+  await expect(page.getByRole("dialog")).toBeHidden();
+  const report = page.getByRole("region", { name: "Fit report" });
+  await expect(report.getByRole("heading", { level: 2 })).toBeFocused();
+  await expect(page.getByRole("status").nth(1)).toHaveText("Fit report: Fits. 1 passed, 0 warnings, 0 failed.");
+  // Reopening is now "Edit requirements".
+  await expect(page.getByRole("button", { name: "Edit requirements" })).toBeVisible();
 });
 
 test("asks for at least one requirement when the form is empty", async ({ page }) => {
@@ -81,9 +119,12 @@ test("Clear resets the form", async ({ page }) => {
   await loadSmall(page);
   await page.getByLabel("Minimum number of rows").fill("abc");
   await checkFit(page);
+  await page.keyboard.press("Escape");
   await page.getByRole("button", { name: "Clear" }).click();
 
   await page.locator('input[type="file"]').setInputFiles(SMALL_CSV);
+  await expectLoaded(page);
+  await openRequirements(page);
   await expect(page.getByLabel("Minimum number of rows")).toHaveValue("");
   await expect(page.getByText(/^Error:/)).toHaveCount(0);
 });
@@ -91,8 +132,10 @@ test("Clear resets the form", async ({ page }) => {
 test("keeps the form when another file is loaded without Clear", async ({ page }) => {
   await loadSmall(page);
   await page.getByLabel("Minimum number of rows").fill("2");
+  await page.keyboard.press("Escape");
   await page.locator('input[type="file"]').setInputFiles(SMALL_CSV);
   await expect(page.getByRole("status").first()).toContainText("Analyzed");
+  await openRequirements(page);
   await expect(page.getByLabel("Minimum number of rows")).toHaveValue("2");
 });
 

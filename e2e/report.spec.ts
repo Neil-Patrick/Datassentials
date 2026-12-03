@@ -1,5 +1,6 @@
 import path from "node:path";
 import { expect, test, type Page } from "@playwright/test";
+import { expectLoaded, openRequirements } from "./helpers";
 
 // small.csv: 4 rows (1 duplicate), columns id, city, score, joined; 2 of 16 cells missing.
 const SMALL_CSV = path.join(__dirname, "fixtures", "small.csv");
@@ -7,12 +8,13 @@ const SMALL_CSV = path.join(__dirname, "fixtures", "small.csv");
 async function loadSmall(page: Page) {
   await page.goto("/");
   await page.locator('input[type="file"]').setInputFiles(SMALL_CSV);
-  await expect(page.getByRole("button", { name: "Check fit" })).toBeVisible();
+  await expectLoaded(page);
+  await openRequirements(page);
 }
 
 const checkFit = (page: Page) => page.getByRole("button", { name: "Check fit" }).click();
 const report = (page: Page) => page.getByRole("region", { name: "Fit report" });
-/** The requirements form's status message (the analysis status comes first). */
+/** The verdict announcement (the analysis status comes first). */
 const formStatus = (page: Page) => page.getByRole("status").nth(1);
 
 test("reports Fits when every check passes", async ({ page }) => {
@@ -77,6 +79,7 @@ test("removes the report when the form has errors, is emptied, or a new file loa
   await checkFit(page);
   await expect(report(page)).toBeVisible();
 
+  await openRequirements(page);
   await minRows.fill("x");
   await checkFit(page);
   await expect(report(page)).toHaveCount(0);
@@ -84,6 +87,7 @@ test("removes the report when the form has errors, is emptied, or a new file loa
   await minRows.fill("3");
   await checkFit(page);
   await expect(report(page)).toBeVisible();
+  await openRequirements(page);
   await minRows.fill("");
   await checkFit(page);
   await expect(report(page)).toHaveCount(0);
@@ -140,11 +144,13 @@ test("says what to do next for each verdict, using exact counts", async ({ page 
   await expect(report(page)).toContainText("Everything you asked for checks out.");
 
   // "City" only matches "city" ignoring case: one warning.
+  await openRequirements(page);
   await rows.fill("");
   await page.getByLabel("Required columns").fill("City");
   await checkFit(page);
   await expect(report(page)).toContainText("It can work. Read the warning below first.");
 
+  await openRequirements(page);
   await rows.fill("10");
   await page.getByLabel("Not allowed").check();
   await checkFit(page);

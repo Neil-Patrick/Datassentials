@@ -1,0 +1,17 @@
+import { expect, type Page } from "@playwright/test";
+
+/**
+ * Opens the requirements popup if it is not already open. The button reads
+ * "Set requirements" before a report and "Edit requirements" after one.
+ */
+export async function openRequirements(page: Page) {
+  const checkFit = page.getByRole("button", { name: "Check fit" });
+  if (await checkFit.isVisible()) return;
+  await page.getByRole("button", { name: /^(Set|Edit) requirements$/ }).click();
+  await expect(checkFit).toBeVisible();
+}
+
+/** Waits until a loaded file has been analyzed and the popup can be opened. */
+export async function expectLoaded(page: Page) {
+  await expect(page.getByRole("button", { name: /^(Set|Edit) requirements$/ })).toBeVisible();
+}

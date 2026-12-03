@@ -1,5 +1,6 @@
 import path from "node:path";
 import { expect, test } from "@playwright/test";
+import { expectLoaded, openRequirements } from "./helpers";
 
 // The data visuals are decorative twins of numbers printed beside them:
 // they must match those numbers and stay hidden from screen readers.
@@ -9,10 +10,11 @@ const SMALL_CSV = path.join(__dirname, "fixtures", "small.csv");
 test.beforeEach(async ({ page }) => {
   await page.goto("/");
   await page.locator('input[type="file"]').setInputFiles(SMALL_CSV);
-  await expect(page.getByRole("button", { name: "Check fit" })).toBeVisible();
+  await expectLoaded(page);
 });
 
 test("the verdict meter splits by the same counts as the summary", async ({ page }) => {
+  await openRequirements(page);
   await page.getByLabel("Minimum number of rows").fill("10");
   await page.getByLabel("Required columns").fill("City");
   await page.getByLabel("Maximum missing across all cells (%)").fill("20");

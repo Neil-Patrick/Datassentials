@@ -1,13 +1,14 @@
 import { readFileSync } from "node:fs";
 import path from "node:path";
 import { expect, test, type Page } from "@playwright/test";
+import { expectLoaded, openRequirements } from "./helpers";
 
 const SMALL_CSV = path.join(__dirname, "fixtures", "small.csv");
 
 async function load(page: Page, files: Parameters<ReturnType<Page["locator"]>["setInputFiles"]>[0]) {
   await page.goto("/");
   await page.locator('input[type="file"]').setInputFiles(files);
-  await expect(page.getByRole("button", { name: "Check fit" })).toBeVisible();
+  await expectLoaded(page);
 }
 
 async function downloadText(page: Page, button: "Download Markdown" | "Download JSON") {
@@ -37,6 +38,7 @@ test("exports the profile alone before a fit check", async ({ page }) => {
 
 test("full flow: requirements, report, and both downloads", async ({ page }) => {
   await load(page, SMALL_CSV);
+  await openRequirements(page);
   await page.getByLabel("Minimum number of rows").fill("10");
   await page.getByLabel("Not allowed").check();
   await page.getByRole("button", { name: "Check fit" }).click();

@@ -1,4 +1,5 @@
 import { expect, test } from "@playwright/test";
+import { openRequirements } from "./helpers";
 import { SAMPLES } from "../src/content/samples";
 
 const status = (page: import("@playwright/test").Page) => page.getByRole("status").first();
@@ -29,6 +30,7 @@ test("explains when a sample can't be downloaded", async ({ page }) => {
 test("a sample can be checked like any file", async ({ page }) => {
   await page.goto("/");
   await page.getByRole("button", { name: "Customer churn (CSV)" }).click();
+  await openRequirements(page);
   await page.getByLabel("Target column").fill("churned");
   await page.getByLabel("Maximum class imbalance ratio").fill("4");
   await page.getByLabel("Not allowed").check();

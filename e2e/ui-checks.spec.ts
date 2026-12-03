@@ -1,5 +1,6 @@
 import path from "node:path";
 import { expect, test, type Page } from "@playwright/test";
+import { openRequirements } from "./helpers";
 
 /**
  * Layout and accessibility checks from the verify-ui skill, run on the full
@@ -19,6 +20,7 @@ test.beforeEach(({ isMobile }) => {
 async function showEverything(page: Page) {
   await page.goto("/");
   await page.locator('input[type="file"]').setInputFiles(SMALL_CSV);
+  await openRequirements(page);
   await page.getByLabel("Minimum number of rows").fill("10");
   await page.getByLabel("Required columns").fill("City");
   await page.getByLabel("Maximum missing across all cells (%)").fill("20");
@@ -85,8 +87,9 @@ test("layout holds at every width: no sideways scroll, 44px targets, no overlap"
     expect.soft(result.hscroll, `page scrolls sideways at ${width}px`).toBeLessThanOrEqual(0);
     expect.soft(result.small, `targets under ${MIN_TARGET}px at ${width}px`).toEqual([]);
     expect.soft(result.overlaps, `overlapping sections at ${width}px`).toEqual([]);
-    expect(result.sections, "expected load, requirements, report, export and profile sections").toBeGreaterThanOrEqual(5);
-    expect(result.measured, "the target check must actually measure the controls").toBeGreaterThanOrEqual(12);
+    expect(result.sections, "expected how it works, load, report, export and profile sections").toBeGreaterThanOrEqual(5);
+    // The requirements fields live in the closed popup; the popup test below measures them.
+    expect(result.measured, "the target check must actually measure the controls").toBeGreaterThanOrEqual(8);
   }
 
   expect(errors).toEqual([]);
@@ -112,7 +115,7 @@ test("keyboard: every control is reached in page order, with a visible focus rin
     all.forEach((el, i) => el.setAttribute("data-tab-order", String(i)));
     return all.length;
   });
-  expect(expected).toBeGreaterThan(10);
+  expect(expected).toBeGreaterThan(6);
 
   // Start tabbing from the top: clicking the header moves the browser's
   // sequential focus starting point there (body.focus() does not).
@@ -139,6 +142,48 @@ test("keyboard: every control is reached in page order, with a visible focus rin
   expect(unringed, "controls without a visible focus ring").toEqual([]);
   expect(reached, "every control reached once, in page order").toEqual([...Array(expected).keys()]);
   expect(errors).toEqual([]);
+});
+
+test("the requirements popup fits every width, with 44px targets, and keeps focus inside", async ({ page }) => {
+  await page.goto("/");
+  await page.locator('input[type="file"]').setInputFiles(SMALL_CSV);
+  await openRequirements(page);
+  await page.getByRole("button", { name: "Add expected type" }).click();
+  const dialog = page.getByRole("dialog");
+
+  for (const width of WIDTHS) {
+    await page.setViewportSize({ width, height: 800 });
+    const result = await dialog.evaluate((root, min) => {
+      const box = root.getBoundingClientRect();
+      const small: string[] = [];
+      let measured = 0;
+      for (const el of root.querySelectorAll("button, input, select, textarea")) {
+        const r = el.getBoundingClientRect();
+        if (r.width === 0 || r.height === 0) continue;
+        measured++;
+        const target = (el.closest("label") ?? el).getBoundingClientRect();
+        if (target.height < min - 0.5 || target.width < min - 0.5) small.push(`${el.id || el.textContent} (${Math.round(target.width)}x${Math.round(target.height)})`);
+      }
+      return {
+        inside: box.left >= 0 && box.right <= innerWidth + 0.5 && box.top >= 0 && box.bottom <= innerHeight + 0.5,
+        // The fields scroll inside the popup, never the popup sideways.
+        hscroll: root.scrollWidth - root.clientWidth + Math.max(...[...root.querySelectorAll("div")].map((d) => d.scrollWidth - d.clientWidth)),
+        small,
+        measured,
+      };
+    }, MIN_TARGET);
+    expect.soft(result.inside, `popup inside the viewport at ${width}px`).toBe(true);
+    expect.soft(result.hscroll, `popup scrolls sideways at ${width}px`).toBeLessThanOrEqual(0);
+    expect.soft(result.small, `popup targets under ${MIN_TARGET}px at ${width}px`).toEqual([]);
+    expect(result.measured).toBeGreaterThanOrEqual(10);
+  }
+
+  // Modal: tabbing past the last control wraps within the popup, never to the page behind.
+  for (let i = 0; i < 30; i++) {
+    await page.keyboard.press("Tab");
+    const inside = await page.evaluate(() => !!document.activeElement?.closest("dialog") || document.activeElement === document.body);
+    expect(inside).toBe(true);
+  }
 });
 
 test("reduced motion: no element animates or transitions", async ({ page }) => {

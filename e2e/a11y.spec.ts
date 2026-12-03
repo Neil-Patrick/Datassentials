@@ -1,5 +1,6 @@
 import path from "node:path";
 import { expect, test, type Page } from "@playwright/test";
+import { expectLoaded, openRequirements } from "./helpers";
 
 const SMALL_CSV = path.join(__dirname, "fixtures", "small.csv");
 const STALE = /changed the requirements since this report/;
@@ -7,7 +8,7 @@ const STALE = /changed the requirements since this report/;
 async function load(page: Page) {
   await page.goto("/");
   await page.locator('input[type="file"]').setInputFiles(SMALL_CSV);
-  await expect(page.getByRole("button", { name: "Check fit" })).toBeVisible();
+  await expectLoaded(page);
 }
 
 /** Dispatch a synthetic file drag event on the element matched by selector; returns whether it was handled. */
@@ -26,6 +27,7 @@ function dispatchFileDrag(page: Page, selector: string, type: "dragover" | "drop
 
 test("flags the report as out of date after the requirements change", async ({ page }) => {
   await load(page);
+  await openRequirements(page);
   const rows = page.getByLabel("Minimum number of rows");
   await rows.fill("10");
   await page.getByRole("button", { name: "Check fit" }).click();
@@ -33,6 +35,8 @@ test("flags the report as out of date after the requirements change", async ({ p
   await expect(report).toContainText("Does not fit");
   await expect(report.getByText(STALE)).toHaveCount(0);
 
+  // Editing in the popup marks the report behind it as out of date.
+  await openRequirements(page);
   await rows.fill("3");
   await expect(report.getByText(STALE)).toBeVisible();
   // Changing it back to what was checked clears the note again.

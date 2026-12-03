@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef, useState, type ReactNode } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 import { copy } from "@/content/copy";
 import type { Sample } from "@/content/samples";
 import { useAnalysisWorker } from "@/hooks/useAnalysisWorker";
@@ -22,7 +22,7 @@ import { RequirementsForm } from "./RequirementsForm";
 import { SamplePicker } from "./SamplePicker";
 import { StatusRegion } from "./StatusRegion";
 import { scrollBehavior, ToolActionsContext, type ToolActions } from "./ToolActions";
-import { buttonSecondary, sheet } from "./ui";
+import { buttonPrimary, buttonSecondary, sheet } from "./ui";
 
 /**
  * The tool: file input, analysis status, requirements, results, and Clear.
@@ -39,6 +39,12 @@ export function DatasetChecker({ intro }: { intro?: ReactNode }) {
   const [report, setReport] = useState<FitReport | null>(null);
   // The form values that produced the current report, to spot later edits.
   const [reportDraft, setReportDraft] = useState<RequirementsDraft | null>(null);
+  // The page-level announcement of a new verdict (the popup closes, so its
+  // own status line would go unheard).
+  const [announcement, setAnnouncement] = useState("");
+  const dialogRef = useRef<HTMLDialogElement>(null);
+  const reportRef = useRef<HTMLDivElement>(null);
+  const focusReport = useRef(false);
   const chooseRef = useRef<HTMLButtonElement>(null);
   const samplesRef = useRef<HTMLElement>(null);
   // Bumped on every new file, sample or Clear, so a slow sample download
@@ -66,15 +72,37 @@ export function DatasetChecker({ intro }: { intro?: ReactNode }) {
     const next = evaluate(state.profile, result.requirements, new Date().toISOString());
     setReport(next);
     setReportDraft(draft);
-    // Announced once through the form's status message.
-    setFormMessage(
+    setFormMessage(null);
+    setAnnouncement(
       copy.report.announcement(copy.report.verdicts[next.verdict], copy.report.summary(countByStatus(next.checks))),
     );
+    // Close the popup and take keyboard users to the new report.
+    dialogRef.current?.close();
+    focusReport.current = true;
+  }
+
+  useEffect(() => {
+    if (!focusReport.current || !report) return;
+    focusReport.current = false;
+    const heading = reportRef.current?.querySelector<HTMLElement>("h2");
+    if (!heading) return;
+    heading.tabIndex = -1;
+    heading.focus({ preventScroll: true });
+    reportRef.current?.scrollIntoView({ behavior: scrollBehavior(), block: "start" });
+  }, [report]);
+
+  function openRequirements() {
+    const dialog = dialogRef.current;
+    if (!dialog || dialog.open) return;
+    dialog.showModal();
+    // Start on the first field rather than the Close button.
+    dialog.querySelector<HTMLElement>("form:not([method]) input, form:not([method]) textarea")?.focus();
   }
 
   function start(file: File, note: string | null) {
     setNote(note);
     setFormMessage(null);
+    setAnnouncement("");
     setReport(null);
     analyze(file);
   }
@@ -103,6 +131,7 @@ export function DatasetChecker({ intro }: { intro?: ReactNode }) {
     setDraft(EMPTY_DRAFT);
     setErrors({});
     setFormMessage(null);
+    setAnnouncement("");
     setSubmitCount(0);
     setReport(null);
     setReportDraft(null);
@@ -131,8 +160,9 @@ export function DatasetChecker({ intro }: { intro?: ReactNode }) {
     },
   };
 
-  // One column, in task order: load, requirements, the fit report (or its
-  // placeholder once a file is in) with export, then the dataset summary.
+  // One column, in task order: load, the button that opens the requirements
+  // popup, the fit report (or its placeholder once a file is in) with export,
+  // then the dataset summary.
   return (
     <ToolActionsContext value={actions}>
       {intro}
@@ -161,7 +191,16 @@ export function DatasetChecker({ intro }: { intro?: ReactNode }) {
 
         {done && (
           <>
+            <div className="flex flex-wrap items-center gap-3">
+              <button type="button" onClick={openRequirements} className={buttonPrimary}>
+                {report ? copy.requirements.edit : copy.requirements.open}
+              </button>
+            </div>
+            <p role="status" className="sr-only">
+              {announcement}
+            </p>
             <RequirementsForm
+              dialogRef={dialogRef}
               columnNames={state.profile.columns.map((c) => c.name)}
               draft={draft}
               onChange={setDraft}
@@ -172,7 +211,7 @@ export function DatasetChecker({ intro }: { intro?: ReactNode }) {
             />
             {report ? (
               // Keyed by time, so every Check fit replays the rise.
-              <div key={report.generatedAt} className={`${sheet} animate-rise`}>
+              <div ref={reportRef} key={report.generatedAt} className={`${sheet} scroll-mt-4 animate-rise`}>
                 <FitReportView report={report} stale={stale} />
               </div>
             ) : (

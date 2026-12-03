@@ -107,6 +107,11 @@
     scrollbar-color: var(--color-line-strong) var(--color-bg);
   }
 
+  /* The page behind an open popup does not scroll. */
+  html:has(dialog[open]:modal) {
+    overflow: hidden;
+  }
+
   ::selection {
     background-color: color-mix(in srgb, var(--color-spec) 30%, transparent);
     color: inherit;

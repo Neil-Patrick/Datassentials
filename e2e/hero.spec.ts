@@ -72,7 +72,7 @@ test("Try a sample moves focus to the first sample, even after the samples fold 
   await expect(page.getByRole("button", { name: "Customer churn (CSV)" })).toBeFocused();
 
   await page.locator('input[type="file"]').setInputFiles(SMALL_CSV);
-  await expect(page.getByRole("button", { name: "Check fit" })).toBeVisible();
+  await expect(page.getByRole("button", { name: "Set requirements" })).toBeVisible();
   await page.getByRole("button", { name: "Try a sample", exact: true }).click();
   const first = page.getByRole("button", { name: "Customer churn (CSV)" });
   await expect(first).toBeFocused();
