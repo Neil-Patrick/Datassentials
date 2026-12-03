@@ -47,10 +47,10 @@ function PrivacyFacts() {
   return (
     <ul className="mt-6 flex flex-wrap justify-center gap-x-5 gap-y-2 text-sm text-muted sm:gap-x-0">
       {facts.map(({ text, icon }) => (
-        <li key={text} className="inline-flex items-center gap-2 sm:border-l sm:border-line sm:px-4 sm:first:border-l-0">
+        <li key={text} className="group/fact inline-flex items-center gap-2 sm:border-l sm:border-line sm:px-4 sm:first:border-l-0">
           <svg
             viewBox="0 0 24 24"
-            className="size-4 shrink-0 text-ink"
+            className="size-4 shrink-0 text-ink transition-[translate] duration-200 ease-settle motion-safe:group-hover/fact:-translate-y-0.5"
             fill="none"
             stroke="currentColor"
             strokeWidth={1.75}
@@ -104,15 +104,15 @@ export function HowItWorks() {
         {t.steps.map((step, i) => (
           <li
             key={step.title}
-            className="reveal relative grid grid-cols-[auto_minmax(0,1fr)] gap-x-5 pb-10 last:pb-0 before:absolute before:top-12 before:bottom-1 before:left-5.25 before:w-0.5 before:rounded-full before:bg-line last:before:hidden"
+            className="group/step reveal relative grid grid-cols-[auto_minmax(0,1fr)] gap-x-5 pb-10 last:pb-0 before:absolute before:top-12 before:bottom-1 before:left-5.25 before:w-0.5 before:rounded-full before:bg-line last:before:hidden"
           >
             <span
               aria-hidden="true"
-              className="grid size-11 place-items-center rounded-full border-2 border-accent bg-surface font-display text-lg font-bold text-spec shadow-panel"
+              className="grid size-11 place-items-center rounded-full border-2 border-accent bg-surface font-display text-lg font-bold text-spec shadow-panel transition-colors duration-200 ease-settle group-hover/step:border-ink group-hover/step:bg-ink group-hover/step:text-surface"
             >
               {String(i + 1).padStart(2, "0")}
             </span>
-            <div className="min-w-0 rounded-card border border-line bg-surface p-5 shadow-panel">
+            <div className="min-w-0 rounded-card border border-line bg-surface p-5 shadow-panel transition-[translate,border-color] duration-200 ease-settle group-hover/step:border-line-strong motion-safe:group-hover/step:-translate-y-0.5">
               <h3 className="font-display text-2xl leading-tight font-bold tracking-display uppercase">
                 {step.title}
               </h3>

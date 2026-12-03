@@ -134,7 +134,6 @@
     font-variant-numeric: tabular-nums;
     caret-color: var(--color-spec);
     accent-color: var(--color-accent); /* checkboxes and radios */
-    scrollbar-color: var(--color-line-strong) var(--color-bg);
   }
 
   /* The page behind an open popup does not scroll. */
@@ -154,6 +153,56 @@
 
   a {
     text-underline-offset: 0.2em;
+  }
+
+  /*
+   * Scrollbars in the paper palette: a rounded Edge Gray thumb, inset on a
+   * Contact Paper track, darkening on hover. Covers the page and every
+   * scrolling table. Chromium ignores these if scrollbar-color is set, so
+   * the standard properties are only used where the webkit ones aren't
+   * supported (Firefox).
+   */
+  ::-webkit-scrollbar {
+    width: 12px;
+    height: 12px;
+  }
+  ::-webkit-scrollbar-button {
+    display: none;
+  }
+  ::-webkit-scrollbar-track,
+  ::-webkit-scrollbar-corner {
+    background-color: var(--color-bg);
+  }
+  ::-webkit-scrollbar-thumb {
+    background-color: var(--color-line-strong);
+    border: 3px solid var(--color-bg);
+    border-radius: 9999px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background-color: var(--color-muted);
+  }
+  @supports not selector(::-webkit-scrollbar) {
+    html {
+      scrollbar-width: thin;
+      scrollbar-color: var(--color-line-strong) var(--color-bg);
+    }
+  }
+}
+
+/*
+ * A link label whose underline grows from the left on hover or keyboard
+ * focus: a 1px Edge Gray rule at rest, a 2px spec-magenta rule over it.
+ * Put it on a span inside the <a>, so the icon beside it stays un-underlined.
+ */
+@utility grow-underline {
+  padding-bottom: 2px;
+  background-image: linear-gradient(var(--color-spec), var(--color-spec)), linear-gradient(var(--color-line-strong), var(--color-line-strong));
+  background-repeat: no-repeat;
+  background-position: 0 100%, 0 100%;
+  background-size: 0% 2px, 100% 1px;
+  transition: background-size 250ms var(--ease-settle);
+  :where(a:hover, a:focus-visible) > & {
+    background-size: 100% 2px, 100% 1px;
   }
 }
 

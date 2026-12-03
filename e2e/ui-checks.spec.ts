@@ -224,6 +224,36 @@ test("reduced motion: no element animates or transitions", async ({ page }) => {
   expect(moving).toEqual([]);
 });
 
+test("hover effects: decorative lift with motion, none with reduced motion", async ({ page, isMobile }) => {
+  test.skip(isMobile, "hover needs a mouse");
+  const lifted = async () => {
+    const step = page.getByRole("heading", { level: 3 }).first().locator("..");
+    await step.hover();
+    const card = await step.evaluate((el) => getComputedStyle(el).translate);
+    const chart = page.locator("figure").first();
+    await chart.scrollIntoViewIfNeeded();
+    await chart.hover();
+    const figure = await chart.evaluate((el) => getComputedStyle(el).translate);
+    return [card, figure];
+  };
+  await page.emulateMedia({ reducedMotion: "no-preference" });
+  await showEverything(page);
+  // Mid-transition or settled, a hovered card has moved off its rest position.
+  expect((await lifted()).every((t) => t !== "none")).toBe(true);
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  expect(await lifted()).toEqual(["none", "none"]);
+});
+
+test("the footer underline grows on hover", async ({ page, isMobile }) => {
+  test.skip(isMobile, "hover needs a mouse");
+  await page.goto("/");
+  const label = page.getByRole("contentinfo").getByRole("link", { name: "LinkedIn" }).locator(".grow-underline");
+  const size = () => label.evaluate((el) => getComputedStyle(el).backgroundSize);
+  expect(await size()).toMatch(/^0% 2px/);
+  await label.hover();
+  await expect.poll(size).toMatch(/^100% 2px/);
+});
+
 test("screenshots at every width", async ({ page }) => {
   await showEverything(page);
   for (const width of WIDTHS) {

@@ -172,8 +172,8 @@ function ColumnTable({ columns }: { columns: ColumnProfile[] }) {
 function ColumnRow({ column }: { column: ColumnProfile }) {
   const renamed = column.originalName !== column.name;
   return (
-    <tr className="border-b border-line align-top last:border-b-0">
-      <th scope="row" className="sticky left-0 z-10 max-w-48 bg-surface p-2 font-semibold break-words">
+    <tr className="group/row border-b border-line align-top transition-colors duration-200 last:border-b-0 hover:bg-surface-a">
+      <th scope="row" className="sticky left-0 z-10 max-w-48 bg-surface p-2 font-semibold break-words transition-colors duration-200 group-hover/row:bg-surface-a">
         <span className="font-mono text-sm">{column.name}</span>
         {renamed && (
           <span className="block text-xs font-normal text-muted">

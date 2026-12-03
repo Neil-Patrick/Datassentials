@@ -99,10 +99,10 @@ export default function Home() {
                 <li key={link.kind}>
                   <a
                     href={link.href}
-                    className="inline-flex min-h-11 items-center gap-2 font-semibold text-ink underline decoration-line-strong underline-offset-4 transition-colors duration-200 hover:text-spec hover:decoration-spec"
+                    className="inline-flex min-h-11 items-center gap-2 font-semibold text-ink transition-colors duration-200 hover:text-spec"
                   >
                     <ContactIcon kind={link.kind} />
-                    {link.label}
+                    <span className="grow-underline">{link.label}</span>
                   </a>
                 </li>
               ))}

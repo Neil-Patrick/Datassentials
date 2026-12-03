@@ -30,9 +30,10 @@ export function SamplePicker({ onPick, disabled, collapsed, ref }: SamplePickerP
               onClick={() => onPick(sample)}
               disabled={disabled}
               aria-describedby={`${id}-${sample.id}`}
-              className={`${buttonSecondary} self-start disabled:opacity-60`}
+              className={`${buttonSecondary} group/sample self-start hover:bg-surface disabled:opacity-60`}
             >
               {sample.title}
+              <ArrowIcon />
             </button>
             <p id={`${id}-${sample.id}`} className={hint}>
               {sample.description}
@@ -64,5 +65,24 @@ export function SamplePicker({ onPick, disabled, collapsed, ref }: SamplePickerP
       </h3>
       {list}
     </div>
+  );
+}
+
+/** Slides in beside a sample's name on hover; the space is kept, so nothing shifts. */
+function ArrowIcon() {
+  return (
+    <svg
+      viewBox="0 0 24 24"
+      className="size-4 shrink-0 text-spec opacity-0 transition-[opacity,translate] duration-200 ease-settle group-hover/sample:opacity-100 group-focus-visible/sample:opacity-100 group-disabled/sample:opacity-0 motion-safe:-translate-x-1 motion-safe:group-hover/sample:translate-x-0 motion-safe:group-focus-visible/sample:translate-x-0"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth={2.2}
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+      focusable="false"
+    >
+      <path d="M5 12h14m0 0-6-6m6 6-6 6" />
+    </svg>
   );
 }

@@ -13,8 +13,8 @@ export function Faq() {
       <div className="rounded-card border border-line bg-surface shadow-panel">
         {t.items.map((item) => (
           <details key={item.question} className="group border-b border-line last:border-b-0">
-            <summary className="flex min-h-11 cursor-pointer list-none items-center gap-3 px-4 py-3 font-semibold transition-colors duration-200 hover:text-spec sm:px-6 [&::-webkit-details-marker]:hidden">
-              <Chevron />
+            <summary className="group/q flex min-h-11 cursor-pointer list-none items-center gap-3 px-4 py-3 font-semibold transition-colors duration-200 hover:bg-surface-a hover:text-spec sm:px-6 [:first-child>&]:rounded-t-card [:last-child:not([open])>&]:rounded-b-card [&::-webkit-details-marker]:hidden">
+              <Chevron className="motion-safe:group-hover/q:translate-x-0.5" />
               {item.question}
             </summary>
             <p className="max-w-prose px-4 pb-5 pl-12 text-muted sm:px-6 sm:pl-14">{item.answer}</p>
