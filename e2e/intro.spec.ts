@@ -67,7 +67,11 @@ test("a key skips it", async ({ page }, testInfo) => {
   await page.goto("/");
   const state = await page.evaluate(() => document.documentElement.dataset.intro);
   test.skip(state !== "play", "The page loaded too slowly to see the intro playing.");
-  await page.keyboard.press("Shift");
+  // A lone modifier and a held-down key (a refresh shortcut's auto-repeat) don't skip it.
+  await page.keyboard.press("Control");
+  await page.evaluate(() => window.dispatchEvent(new KeyboardEvent("keydown", { key: "F5", repeat: true })));
+  expect(await page.evaluate(() => document.documentElement.dataset.intro)).toBe("play");
+  await page.keyboard.press("Escape");
   await expect(page.locator("html")).toHaveAttribute("data-intro", "done", { timeout: 1000 });
 });
 
