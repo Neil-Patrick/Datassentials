@@ -22,7 +22,7 @@ export const copy = {
         { kind: "email", label: "neilpatrick.dev@gmail.com", href: "mailto:neilpatrick.dev@gmail.com" },
         { kind: "linkedin", label: "LinkedIn", href: "https://www.linkedin.com/in/neil-patrick-pajadan/" },
         { kind: "github", label: "GitHub", href: "https://github.com/Neil-Patrick" },
-        { kind: "portfolio", label: "Portfolio", href: "https://pajadan-portfolio.vercel.app/" },
+        { kind: "portfolio", label: "Portfolio", href: "https://pajadan.is-a.dev/" },
       ],
     },
   },
@@ -63,7 +63,7 @@ export const copy = {
       {
         question: "Can I keep the results?",
         answer:
-          "Yes. Download them as Markdown or JSON. Both include the dataset profile, and the fit report if you ran a check.",
+          "Yes. After a fit check, download them as Markdown or JSON. Both include the dataset profile and the fit report.",
       },
     ],
   },
@@ -171,6 +171,13 @@ export const copy = {
   },
   requirements: {
     heading: "What do you need from this dataset?",
+    /** The requirements section on the page, which opens the popup. */
+    section: {
+      heading: "Set requirements",
+      body: "Say what you need from this dataset, such as rows, columns, types or missing values, and get a fit report with a reason for every check.",
+      notice:
+        "Every field is optional. Leave blank anything you don't need, or skip this step and go straight to the summary and charts.",
+    },
     /** The button that opens the requirements popup, before and after a report. */
     open: "Set requirements",
     edit: "Edit requirements",
@@ -263,15 +270,10 @@ export const copy = {
       does_not_fit: "Rejected",
     } satisfies Record<Verdict, string>,
     legend: { need: "Magenta: what you asked for", found: "Plain text: what the file contains" },
-    placeholder: {
-      heading: "Fit report",
-      body: "Press Set requirements to say what you need. Your verdict and every check will appear here.",
-    },
   },
   export: {
     heading: "Export",
     withReport: "Downloads include the dataset profile and the fit report.",
-    withoutReport: "Downloads include the dataset profile. Press Check fit first if you want the fit report in them too.",
     markdown: "Download Markdown",
     json: "Download JSON",
   },

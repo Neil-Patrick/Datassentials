@@ -11,6 +11,14 @@ async function load(page: Page, files: Parameters<ReturnType<Page["locator"]>["s
   await expectLoaded(page);
 }
 
+/** Exports appear with the fit report, so set one requirement and check. */
+async function checkFit(page: Page) {
+  await openRequirements(page);
+  await page.getByLabel("Minimum number of rows").fill("1");
+  await page.getByRole("button", { name: "Check fit" }).click();
+  await expect(page.getByRole("region", { name: "Fit report" })).toBeVisible();
+}
+
 async function downloadText(page: Page, button: "Download Markdown" | "Download JSON") {
   const pending = page.waitForEvent("download");
   await page.getByRole("button", { name: button }).click();
@@ -19,21 +27,13 @@ async function downloadText(page: Page, button: "Download Markdown" | "Download 
   return { name: download.suggestedFilename(), text: readFileSync(file, "utf8") };
 }
 
-test("exports the profile alone before a fit check", async ({ page }) => {
+test("no export until a fit check: then downloads appear with the report", async ({ page }) => {
   await load(page, SMALL_CSV);
-  await expect(page.getByText("Press Check fit first if you want the fit report in them too.")).toBeVisible();
-
-  const md = await downloadText(page, "Download Markdown");
-  expect(md.name).toBe("datassentials-small.md");
-  expect(md.text.startsWith("# Datassentials report: `small.csv`\n")).toBe(true);
-  expect(md.text).toContain("No fit report: no requirements were checked.");
-  expect(md.text).toContain("- Rows: 4");
-
-  const json = await downloadText(page, "Download JSON");
-  expect(json.name).toBe("datassentials-small.json");
-  const data = JSON.parse(json.text);
-  expect(data.report).toBeNull();
-  expect(data.profile).toMatchObject({ rowCount: 4, columnCount: 4, duplicateRowCount: 1 });
+  await expect(page.getByRole("button", { name: "Download Markdown" })).toHaveCount(0);
+  await expect(page.getByRole("button", { name: "Download JSON" })).toHaveCount(0);
+  await checkFit(page);
+  await expect(page.getByRole("button", { name: "Download Markdown" })).toBeVisible();
+  await expect(page.getByRole("button", { name: "Download JSON" })).toBeVisible();
 });
 
 test("full flow: requirements, report, and both downloads", async ({ page }) => {
@@ -70,6 +70,7 @@ test("neutralizes hostile values in Markdown but keeps them exact in JSON", asyn
     mimeType: "text/csv",
     buffer: Buffer.from('v\n"=HYPERLINK(""http://evil.example"")"\n<img src=x onerror=alert(1)>\nok\n'),
   });
+  await checkFit(page);
   const md = await downloadText(page, "Download Markdown");
   expect(md.text).toContain('`\'=HYPERLINK("http://evil.example")`');
   expect(md.text).toContain("`<img src=x onerror=alert(1)>`");
@@ -83,6 +84,7 @@ test("neutralizes hostile values in Markdown but keeps them exact in JSON", asyn
 
 test("exports without any network request off the page", async ({ page, baseURL }) => {
   await load(page, SMALL_CSV);
+  await checkFit(page);
   const foreign: string[] = [];
   page.on("request", (request) => {
     const url = request.url();
@@ -95,6 +97,7 @@ test("exports without any network request off the page", async ({ page, baseURL 
 
 test("Clear removes the export section", async ({ page }) => {
   await load(page, SMALL_CSV);
+  await checkFit(page);
   await expect(page.getByRole("button", { name: "Download Markdown" })).toBeVisible();
   await page.getByRole("button", { name: "Clear" }).click();
   await expect(page.getByRole("button", { name: "Download Markdown" })).toHaveCount(0);

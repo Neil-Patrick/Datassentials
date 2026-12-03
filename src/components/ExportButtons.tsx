@@ -13,7 +13,7 @@ const t = copy.export;
  * put in a Blob and saved through a temporary blob: link, so nothing is
  * sent over the network.
  */
-export function ExportButtons({ profile, report }: { profile: DatasetProfile; report: FitReport | null }) {
+export function ExportButtons({ profile, report }: { profile: DatasetProfile; report: FitReport }) {
   const id = useId();
 
   function download(kind: "md" | "json") {
@@ -36,7 +36,7 @@ export function ExportButtons({ profile, report }: { profile: DatasetProfile; re
       <h2 id={`${id}-heading`} className={sheetHeading}>
         {t.heading}
       </h2>
-      <p className={`mt-1 ${hint}`}>{report ? t.withReport : t.withoutReport}</p>
+      <p className={`mt-1 ${hint}`}>{t.withReport}</p>
       <div className="mt-3 flex flex-wrap gap-3">
         <button type="button" onClick={() => download("md")} className={buttonSecondary}>
           <DownloadIcon />

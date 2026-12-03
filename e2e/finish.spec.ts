@@ -90,22 +90,23 @@ test("the column table says it scrolls only when it does", async ({ page }) => {
   await expect(hint).toHaveCount(0);
 });
 
-test("after a load, a placeholder says where the report will appear", async ({ page }) => {
+test("after a load, the requirements section explains the step; the report appears only after a check", async ({ page }) => {
   await page.goto("/");
-  const placeholder = page.getByText(
-    "Press Set requirements to say what you need. Your verdict and every check will appear here.",
-  );
-  // Nothing to check before a file is in, so no placeholder yet.
-  await expect(placeholder).toHaveCount(0);
+  const section = page.getByRole("region", { name: "Set requirements" });
+  // Nothing to check before a file is in.
+  await expect(section).toHaveCount(0);
   await load(page);
-  await expect(placeholder).toBeVisible();
-  // Not a "Fit report" region until there is a real report.
+  await expect(section).toContainText("Every field is optional.");
+  await expect(section.getByRole("button", { name: "Set requirements" })).toBeVisible();
+  // No report, placeholder or export until requirements are checked.
   await expect(page.getByRole("region", { name: "Fit report" })).toHaveCount(0);
+  await expect(page.getByRole("region", { name: "Export" })).toHaveCount(0);
   await openRequirements(page);
   await page.getByLabel("Minimum number of rows").fill("1");
   await page.getByRole("button", { name: "Check fit" }).click();
   await expect(page.getByRole("region", { name: "Fit report" })).toBeVisible();
-  await expect(placeholder).toHaveCount(0);
+  await expect(page.getByRole("region", { name: "Export" })).toBeVisible();
+  await expect(section.getByRole("button", { name: "Edit requirements" })).toBeVisible();
 });
 
 test("the report sits above the dataset summary, in one column, and nothing sticks", async ({ page }) => {

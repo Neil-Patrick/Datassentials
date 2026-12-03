@@ -45,5 +45,5 @@ test("the FAQ sits under the tool, and the footer closes the page with contact l
     "https://www.linkedin.com/in/neil-patrick-pajadan/",
   );
   await expect(contact.getByRole("link", { name: "GitHub" })).toHaveAttribute("href", "https://github.com/Neil-Patrick");
-  await expect(contact.getByRole("link", { name: "Portfolio" })).toHaveAttribute("href", "https://pajadan-portfolio.vercel.app/");
+  await expect(contact.getByRole("link", { name: "Portfolio" })).toHaveAttribute("href", "https://pajadan.is-a.dev/");
 });

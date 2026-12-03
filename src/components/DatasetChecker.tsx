@@ -17,12 +17,11 @@ import { ExportButtons } from "./ExportButtons";
 import { FileDropZone } from "./FileDropZone";
 import { FitReportView } from "./FitReportView";
 import { ProfileView } from "./ProfileView";
-import { ReportPlaceholder } from "./ReportPlaceholder";
 import { RequirementsForm } from "./RequirementsForm";
 import { SamplePicker } from "./SamplePicker";
 import { StatusRegion } from "./StatusRegion";
 import { scrollBehavior, ToolActionsContext, type ToolActions } from "./ToolActions";
-import { buttonPrimary, buttonSecondary, sheet } from "./ui";
+import { buttonPrimary, buttonSecondary, sheet, sheetHeading } from "./ui";
 import { Visualize } from "./Visualize";
 
 /**
@@ -161,9 +160,9 @@ export function DatasetChecker({ intro }: { intro?: ReactNode }) {
     },
   };
 
-  // One column, in task order: load, the button that opens the requirements
-  // popup, the fit report (or its placeholder once a file is in) with export,
-  // then the dataset summary and the charts.
+  // One column, in task order: load; the requirements section (its button
+  // opens the popup); the fit report and export, once requirements are
+  // checked; then the dataset summary and the charts.
   return (
     <ToolActionsContext value={actions}>
       {intro}
@@ -192,11 +191,19 @@ export function DatasetChecker({ intro }: { intro?: ReactNode }) {
 
         {done && (
           <>
-            <div className="flex flex-wrap items-center gap-3">
-              <button type="button" onClick={openRequirements} className={buttonPrimary}>
+            <section aria-labelledby="requirements-heading" className={`${sheet} flex flex-col gap-4 animate-rise`}>
+              <h2 id="requirements-heading" className={sheetHeading}>
+                {copy.requirements.section.heading}
+              </h2>
+              <p className="max-w-prose">{copy.requirements.section.body}</p>
+              <p className="flex max-w-prose items-start gap-2 text-muted">
+                <InfoIcon />
+                {copy.requirements.section.notice}
+              </p>
+              <button type="button" onClick={openRequirements} className={`${buttonPrimary} self-start`}>
                 {report ? copy.requirements.edit : copy.requirements.open}
               </button>
-            </div>
+            </section>
             <p role="status" className="sr-only">
               {announcement}
             </p>
@@ -210,15 +217,15 @@ export function DatasetChecker({ intro }: { intro?: ReactNode }) {
               onSubmit={checkFit}
               submitCount={submitCount}
             />
-            {report ? (
-              // Keyed by time, so every Check fit replays the rise.
-              <div ref={reportRef} key={report.generatedAt} className={`${sheet} scroll-mt-4 animate-rise`}>
-                <FitReportView report={report} stale={stale} />
-              </div>
-            ) : (
-              <ReportPlaceholder />
+            {report && (
+              <>
+                {/* Keyed by time, so every Check fit replays the rise. */}
+                <div ref={reportRef} key={report.generatedAt} className={`${sheet} scroll-mt-4 animate-rise`}>
+                  <FitReportView report={report} stale={stale} />
+                </div>
+                <ExportButtons profile={state.profile} report={report} />
+              </>
             )}
-            <ExportButtons profile={state.profile} report={report} />
             <div className={`${sheet} min-w-0 animate-rise`}>
               <ProfileView profile={state.profile} />
             </div>
@@ -229,5 +236,24 @@ export function DatasetChecker({ intro }: { intro?: ReactNode }) {
         )}
       </div>
     </ToolActionsContext>
+  );
+}
+
+/** The "optional" notice's icon: an i in a circle. */
+function InfoIcon() {
+  return (
+    <svg
+      viewBox="0 0 24 24"
+      className="mt-0.5 size-5 shrink-0"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth={2}
+      strokeLinecap="round"
+      aria-hidden="true"
+      focusable="false"
+    >
+      <circle cx="12" cy="12" r="9" />
+      <path d="M12 11v5M12 8h.01" />
+    </svg>
   );
 }
