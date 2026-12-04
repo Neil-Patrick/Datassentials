@@ -23,7 +23,6 @@ export const copy = {
       links: [
         { kind: "email", label: "neilpatrick.dev@gmail.com", href: "mailto:neilpatrick.dev@gmail.com" },
         { kind: "linkedin", label: "LinkedIn", href: "https://www.linkedin.com/in/neil-patrick-pajadan/" },
-        { kind: "github", label: "GitHub", href: "https://github.com/Neil-Patrick" },
         { kind: "portfolio", label: "Portfolio", href: "https://pajadan.is-a.dev/" },
       ],
     },

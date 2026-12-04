@@ -38,12 +38,11 @@ test("the FAQ sits under the tool, and the footer closes the page with contact l
   await expect(footer).toContainText("© 2026 Neil Patrick Pajadan");
   const contact = footer.getByRole("navigation", { name: "Contact" });
   const links = contact.getByRole("link");
-  await expect(links).toHaveText(["neilpatrick.dev@gmail.com", "LinkedIn", "GitHub", "Portfolio"]);
+  await expect(links).toHaveText(["neilpatrick.dev@gmail.com", "LinkedIn", "Portfolio"]);
   await expect(links.first()).toHaveAttribute("href", "mailto:neilpatrick.dev@gmail.com");
   await expect(contact.getByRole("link", { name: "LinkedIn" })).toHaveAttribute(
     "href",
     "https://www.linkedin.com/in/neil-patrick-pajadan/",
   );
-  await expect(contact.getByRole("link", { name: "GitHub" })).toHaveAttribute("href", "https://github.com/Neil-Patrick");
   await expect(contact.getByRole("link", { name: "Portfolio" })).toHaveAttribute("href", "https://pajadan.is-a.dev/");
 });
